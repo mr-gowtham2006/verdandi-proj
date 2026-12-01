@@ -255,6 +255,10 @@ def export(
             last_obs = [None] * config.N_MACHINES
             down_counts = [0] * config.N_MACHINES
             steps_since_tput = [0] * config.N_MACHINES
+            # Per-station material accounting totals (episode-level, constant).
+            _lbm = rec["flow_stats"].get("lost_by_machine", {}) or {}
+            _rbm = rec["flow_stats"].get("reject_by_machine", {}) or {}
+            _dbm = rec["flow_stats"].get("defect_by_machine", {}) or {}
             recent_stale = [0] * T_ep
             recent_degrades = [0] * T_ep
             recent_rejects = [0] * T_ep
@@ -659,6 +663,17 @@ def export(
                     row[f"wstate_{m_name}"] = float(wstate_vec[m_idx])
                     if include_currents:
                         row[f"current_{m_name}"] = float(rec["currents"][m_idx][t_step])
+                    # Per-station material accounting (episode totals, constant
+                    # across steps). Observability fix for loss/quality roots.
+                    row[f"lost_by_machine_{m_name}"] = int(
+                        _lbm.get(m_name, 0)
+                    )
+                    row[f"reject_by_machine_{m_name}"] = int(
+                        _rbm.get(m_name, 0)
+                    )
+                    row[f"defect_by_machine_{m_name}"] = int(
+                        _dbm.get(m_name, 0)
+                    )
                 if effective_schema_version >= 6:
                     for gap_i, gap_name in enumerate(config.BUFFERS):
                         row[f"buffer_{gap_name}"] = int(rec["buffers"][gap_i][t_step])

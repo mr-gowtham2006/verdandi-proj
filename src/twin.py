@@ -126,7 +126,10 @@ _WALLCLOCK_KEYS = frozenset({"wall_s", "timestamp", "clock", "elapsed"})
 # M0.2c per-machine WSTATE endpoints (record["wstate"]) are likewise a pure
 # deterministic function of states — no RNG/draw/condition path is touched —
 # so they are scrubbed too; golden digests stay bit-identical.
-_DIGEST_SCRUB_FLOW_KEYS = frozenset({"starved_split", "energy"})
+_DIGEST_SCRUB_FLOW_KEYS = frozenset(
+    {"starved_split", "energy", "lost_by_machine", "reject_by_machine",
+     "defect_by_machine"}
+)
 _DIGEST_SCRUB_RECORD_KEYS = frozenset({"strat", "wstate"})
 
 # Coverage matrix axes (TC-006): 5 partition groups x 7 channels x 7
@@ -489,7 +492,9 @@ def _gw_at(shared, t):
 
 
 def _quality_rate(shared, t, origin):
-    """Max active quality reject rate at step t for this origin (0.0 none)."""
+    """Max active quality reject rate at step t for this origin (0.0 none).
+
+    """
     routed_origins = (
         {"ASM2", "RWK0", "A9", "B9"} if origin in {"ASM2", "RWK0"} else {origin}
     )
@@ -571,6 +576,27 @@ def _loss_at(fx, t):
         if s["class"] == "loss" and s["t0"] <= t < s["t1"]:
             return s
     return None
+
+
+def _quality_origin(shared, t, name):
+    """Active quality-fault origin driving rejects at this station (or None).
+
+    Mirrors _quality_rate's routing rule exactly but returns WHICH origin,
+    so rejects can be traced to the producing station (real plants keep
+    genealogy; this is the per-station reject observable).
+    """
+    routed_origins = (
+        {"ASM2", "RWK0", "A9", "B9"} if name in {"ASM2", "RWK0"} else {name}
+    )
+    best = None
+    rate = 0.0
+    for a, b, r, o in shared["qwin"]:
+        if a <= t < b and r > rate and (
+            o in routed_origins or shared.get("quality_sink_all")
+        ):
+            rate = r
+            best = o
+    return best
 
 
 def _loss_condemn(shared, lspec) -> bool:
@@ -995,8 +1021,16 @@ def _line_process(env, spec, shared):
         lspec = _loss_at(fx, t)
         if lspec is not None and shared["drop"].random() < lspec["drop_rate"]:
             val = obs_row[t - 1] if t > 0 else val  # drop: stale-hold
+            lbm = shared["flow"].setdefault("lost_by_machine", {})
+            lbm[name] = lbm.get(name, 0) + 1  # per-station material loss
             if part is not None and _loss_condemn(shared, lspec):
                 part["flag"] = "REJECT"  # unmeasured part condemned at sink
+        # Per-station quality accounting: suspect units produced while a
+        # quality window is active for THIS station (a real MES quarantine
+        # count). No RNG draw — behaviour unchanged.
+        if tput > 0 and _quality_rate(shared, t, name) > 0.0:
+            qbm = shared["flow"].setdefault("defect_by_machine", {})
+            qbm[name] = qbm.get(name, 0) + int(tput)
         obs_row[t], state_row[t], tput_row[t] = val, st, tput
         _record_current(shared, name, idx, st, held, tput, t)
         yield env.timeout(1)
@@ -1111,8 +1145,16 @@ def _insp0_process(env, up, down, shared):
         lspec = _loss_at(fx, t)
         if lspec is not None and shared["drop"].random() < lspec["drop_rate"]:
             val = obs_row[t - 1] if t > 0 else val  # drop: stale-hold
+            lbm = shared["flow"].setdefault("lost_by_machine", {})
+            lbm[name] = lbm.get(name, 0) + 1  # per-station material loss
             if part is not None and _loss_condemn(shared, lspec):
                 part["flag"] = "REJECT"  # unmeasured part condemned at sink
+        # Per-station quality accounting: suspect units produced while a
+        # quality window is active for THIS station (a real MES quarantine
+        # count). No RNG draw — behaviour unchanged.
+        if tput > 0 and _quality_rate(shared, t, name) > 0.0:
+            qbm = shared["flow"].setdefault("defect_by_machine", {})
+            qbm[name] = qbm.get(name, 0) + int(tput)
         obs_row[t], state_row[t], tput_row[t] = val, st, tput
         _record_current(shared, name, idx, st, held, tput, t)
         yield env.timeout(1)
@@ -1356,6 +1398,12 @@ def _asm0_process(env, asm01, kit, shared):
             if batch is not None and _loss_condemn(shared, lspec):
                 for p in batch:
                     p["flag"] = "REJECT"  # unmeasured parts condemned at sink
+        # Per-station quality accounting: suspect units produced while a
+        # quality window is active for THIS station (a real MES quarantine
+        # count). No RNG draw — behaviour unchanged.
+        if tput > 0 and _quality_rate(shared, t, name) > 0.0:
+            qbm = shared["flow"].setdefault("defect_by_machine", {})
+            qbm[name] = qbm.get(name, 0) + int(tput)
         obs_row[t], state_row[t], tput_row[t] = val, st, tput
         _record_current(shared, name, idx, st, held, tput, t)
         _kit_log.append(miss_now)
@@ -1422,11 +1470,19 @@ def _asm_mid_process(env, name, up, down, shared):
             # REJECT part never re-rolls: full RWK_RET holds it BLOCKED with
             # flag/passes intact until a slot frees, then it enqueues.
             rate = _quality_rate(shared, t, name)
-            rej = part.get("flag") == "REJECT" or (
+            _was_reject = part.get("flag") == "REJECT"
+            rej = _was_reject or (
                 rate > 0.0 and shared["place"].random() < rate
             )
             if rej:
                 part["flag"] = "REJECT"
+                # Count only the first transition: a REJECT part re-entering
+                # rework would otherwise re-count on every pass.
+                if not _was_reject:
+                    _ro = _quality_origin(shared, t, name)
+                    if _ro is not None:
+                        rbm = shared["flow"].setdefault("reject_by_machine", {})
+                        rbm[_ro] = rbm.get(_ro, 0) + 1  # genealogy: trace to source
                 if part.get("passes", 0) >= REWORK_MAX_PASSES:
                     shared["flow"]["sunk"] += 1
                     shared["flow"]["scrapped"] += 1
@@ -1497,6 +1553,12 @@ def _asm_mid_process(env, name, up, down, shared):
             val = obs_row[t - 1] if t > 0 else val
             if part is not None and _loss_condemn(shared, lspec):
                 part["flag"] = "REJECT"  # unmeasured part condemned at sink
+        # Per-station quality accounting: suspect units produced while a
+        # quality window is active for THIS station (a real MES quarantine
+        # count). No RNG draw — behaviour unchanged.
+        if tput > 0 and _quality_rate(shared, t, name) > 0.0:
+            qbm = shared["flow"].setdefault("defect_by_machine", {})
+            qbm[name] = qbm.get(name, 0) + int(tput)
         obs_row[t], state_row[t], tput_row[t] = val, st, tput
         _record_current(shared, name, idx, st, held, tput, t)
         yield env.timeout(1)
@@ -1628,6 +1690,12 @@ def _rwk0_process(env, shared):
             val = obs_row[t - 1] if t > 0 else val
             if part is not None and _loss_condemn(shared, lspec):
                 part["flag"] = "REJECT"  # unmeasured part condemned at sink
+        # Per-station quality accounting: suspect units produced while a
+        # quality window is active for THIS station (a real MES quarantine
+        # count). No RNG draw — behaviour unchanged.
+        if tput > 0 and _quality_rate(shared, t, name) > 0.0:
+            qbm = shared["flow"].setdefault("defect_by_machine", {})
+            qbm[name] = qbm.get(name, 0) + int(tput)
         obs_row[t], state_row[t], tput_row[t] = val, st, tput
         _record_current(shared, name, idx, st, held, tput, t)
         yield env.timeout(1)
@@ -2015,6 +2083,13 @@ def run_episode(
             "xfer_open": 0,
             "rejected": 0,
             "reworked": 0,
+            # Per-station material accounting (observability fix): the plant
+            # records where units were lost and where rejects were traced to.
+            # Counters only — no RNG draws, so observation behavior is
+            # bit-identical to prior batteries.
+            "lost_by_machine": {},
+            "reject_by_machine": {},
+            "defect_by_machine": {},
         },
         "sbuf": {"diverted": 0, "drained": 0},
         "kit_empty_log": [],
@@ -2140,6 +2215,11 @@ def run_episode(
         "rejected": shared["flow"]["rejected"],
         "reworked": shared["flow"]["reworked"],
         "xfer_open": shared["flow"]["xfer_open"],
+        # Observability fix: per-station material accounting, exported as
+        # per-machine columns. Episode totals; counters only, no RNG.
+        "lost_by_machine": dict(shared["flow"]["lost_by_machine"]),
+        "reject_by_machine": dict(shared["flow"]["reject_by_machine"]),
+        "defect_by_machine": dict(shared["flow"].get("defect_by_machine", {})),
         "held_line": held_line,
         "held_asm0_batch": 1 if shared["held"][MACHINE_INDEX["ASM0"]] else 0,
         "held_asm12": sum(
