@@ -15,6 +15,11 @@
   z-index: 10;
 }
 
+/* Tiles never squish: narrow screens scroll the strip instead of clipping. */
+.vd-kpi-strip > * {
+  flex-shrink: 0;
+}
+
 @media (max-width: 1500px) {
   .vd-kpi-strip {
     min-height: 58px;
@@ -97,19 +102,19 @@
 }
 
 .vd-strip-block.is-run {
-  background: var(--run);
+  background: var(--state-run);
 }
 
 .vd-strip-block.is-starved {
-  background: var(--starved);
+  background: var(--state-starved);
 }
 
 .vd-strip-block.is-blocked {
-  background: var(--blocked);
+  background: var(--state-blocked);
 }
 
 .vd-strip-block.is-down {
-  background: var(--down);
+  background: var(--state-down);
 }
 
 /* Tile: Waiting / Blocked / Down Counts */
@@ -134,15 +139,15 @@
 }
 
 .vd-state-indicator.is-starved {
-  background: var(--starved);
+  background: var(--state-starved);
 }
 
 .vd-state-indicator.is-blocked {
-  background: var(--blocked);
+  background: var(--state-blocked);
 }
 
 .vd-state-indicator.is-down {
-  background: var(--down);
+  background: var(--state-down);
 }
 
 .vd-state-label {
@@ -160,7 +165,7 @@
 }
 
 .vd-state-num.is-alert {
-  color: var(--down-ink);
+  color: var(--state-down-ink);
 }
 
 /* Tile: Throughput moving average */
@@ -183,7 +188,7 @@
 }
 
 .vd-tile-sbuf.is-warn {
-  border-color: var(--blocked-ink);
+  border-color: var(--state-blocked-ink);
 }
 
 .vd-sbuf-gauge-wrap {
@@ -201,12 +206,12 @@
 
 .vd-sbuf-gauge-fill {
   height: 100%;
-  background: var(--starved);
+  background: var(--series-sensor);
   transition: width 0.1s steps(4);
 }
 
 .vd-sbuf-gauge-fill.is-high {
-  background: var(--blocked);
+  background: var(--state-blocked);
 }
 
 .vd-sbuf-marker-80 {
@@ -297,7 +302,7 @@
   box-shadow: 6px 6px 0 var(--ink-900);
   width: 440px;
   max-width: 90vw;
-  padding: var(--space-16);
+  padding: 16px;
 }
 
 .vd-popover-header {
@@ -305,13 +310,13 @@
   justify-content: space-between;
   align-items: center;
   border-bottom: 2px solid var(--ink-950);
-  padding-bottom: var(--space-8);
-  margin-bottom: var(--space-12);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .vd-popover-header h3 {
   margin: 0;
-  font-size: var(--text-base);
+  font-size: 20px;
 }
 
 .vd-popover-close {
@@ -323,27 +328,34 @@
 }
 
 .vd-popover-close:hover {
-  background: var(--down);
+  background: var(--state-down);
   color: var(--paper-50);
 }
 
 .vd-details-dl {
   display: grid;
   grid-template-columns: 140px 1fr;
-  gap: var(--space-8);
+  gap: 8px 12px;
   margin: 0;
-  font-size: var(--text-sm);
+  font-size: 13px;
+}
+
+/* Row wrappers must not become grid items themselves — dt/dd join the dl grid. */
+.vd-details-dl > div {
+  display: contents;
 }
 
 .vd-details-dl dt {
   color: var(--text-muted);
   font-weight: bold;
+  margin: 0;
 }
 
 .vd-details-dl dd {
   margin: 0;
   color: var(--text);
   word-break: break-all;
+  min-width: 0;
 }
 
 .vd-digest-code {
@@ -352,3 +364,9 @@
   background: var(--paper-200);
   padding: 2px 4px;
 }
+
+/* State-colored counts: number carries the same meaning as its dot. */
+.vd-state-num.is-starved { color: var(--state-starved-ink); }
+.vd-state-num.is-blocked { color: var(--state-blocked-ink); }
+.vd-state-num.is-down { color: var(--state-down-ink); }
+.vd-tile-val.is-run { color: var(--state-run-ink); }

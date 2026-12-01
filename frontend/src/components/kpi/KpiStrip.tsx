@@ -133,7 +133,7 @@ export function KpiStrip({
         <div className="vd-kpi-tile vd-tile-running" title="Running machines out of 26 total">
           <div className="vd-tile-header">
             <span className="vd-tile-label">MACHINES RUNNING</span>
-            <span className="vd-tile-val font-press-start">
+            <span className="vd-tile-val font-press-start is-run">
               {line?.run ?? 0}<span className="vd-tile-denom">/26</span>
             </span>
           </div>
@@ -161,17 +161,17 @@ export function KpiStrip({
           <div className="vd-state-stat" title="Waiting for input parts from upstream">
             <span className="vd-state-indicator is-starved" />
             <span className="vd-state-label">WAITING</span>
-            <span className="vd-state-num font-press-start">{line?.starved ?? 0}</span>
+            <span className="vd-state-num font-press-start is-starved">{line?.starved ?? 0}</span>
           </div>
           <div className="vd-state-stat" title="Downstream buffer full; cannot release">
             <span className="vd-state-indicator is-blocked" />
             <span className="vd-state-label">FULL</span>
-            <span className="vd-state-num font-press-start">{line?.blocked ?? 0}</span>
+            <span className="vd-state-num font-press-start is-blocked">{line?.blocked ?? 0}</span>
           </div>
           <div className="vd-state-stat" title="Machine broken down or faulted">
             <span className="vd-state-indicator is-down" />
             <span className="vd-state-label">BROKEN</span>
-            <span className="vd-state-num font-press-start is-alert">{line?.down ?? 0}</span>
+            <span className="vd-state-num font-press-start is-alert is-down">{line?.down ?? 0}</span>
           </div>
         </div>
 

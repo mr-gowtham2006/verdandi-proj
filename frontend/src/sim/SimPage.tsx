@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { ControlsBar } from "../components/controls/ControlsBar";
 import { EventFeed } from "../components/events/EventFeed";
 import {
@@ -42,21 +41,9 @@ export function SimPage(): React.JSX.Element {
 
   const showSeedError = episodeId === null && seedError;
 
-  // ADDITIVE (Task 9): card/dossier components + fixture demo (live
-  // fetch owed). The artifact is episode-level, parsed once per episode
-  // inside DiagnosisLoader (useMemo on the artifact JSON, never on
-  // tick/cursor). Null by design in /sim: default-off, the loader renders
-  // nothing and subscribes to nothing. TwinStreamProvider value is
-  // untouched (no new keys: rail consumers never re-render).
-  const diagnosisArtifact = useMemo(
-    () => ({
-      packetJson: null as unknown,
-      decisionJson: null as unknown,
-      verdict: null as "decided" | "abstain" | null,
-    }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [episodeId],
-  );
+  // Diagnosis artifact is episode-level: DiagnosisLoader fetches
+  // GET /episode/{id}/diagnosis once per episodeId (no store
+  // subscription, no polling). Null/unreachable renders nothing.
 
   return (
     <div className="sim-shell" data-testid="sim-shell">
@@ -108,8 +95,7 @@ export function SimPage(): React.JSX.Element {
                 onStepTo={source.stepTo}
               />
               <DiagnosisLoader
-                packetJson={diagnosisArtifact.packetJson}
-                decisionJson={diagnosisArtifact.decisionJson}
+                episodeId={episodeId}
                 selectedId={selectedId ?? undefined}
                 onSelect={setSelectedId}
                 onStepTo={source.stepTo}
@@ -122,7 +108,6 @@ export function SimPage(): React.JSX.Element {
         tick={source.panelTick}
         faults={faults}
         onSelectMachine={setSelectedId}
-        diagnosisVerdict={diagnosisArtifact.verdict}
       />
       <footer className="sim-shell__dock sim-box" data-testid="sim-dock" aria-label="control dock">
         <ControlsBar external={{ source, onEpisode: setEpisodeId }} />

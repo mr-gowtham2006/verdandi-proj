@@ -1,6 +1,6 @@
-import { memo, useMemo, useState } from "react";
+import { memo, useMemo } from "react";
 import { capFeed, familyOf, filterEvents, labelFor, summarizeFeedAnomalies, UNKNOWN_FAMILY, warnUnknown } from "./feed";
-import { downKindOf, EVENT_FAMILIES, type TwinEvent } from "./types";
+import { downKindOf, type TwinEvent } from "./types";
 import { findStepGaps, gapRangeLabel, type StepGap } from "../charts/gaps";
 import "./events.css";
 import "./feed-gaps.css";
@@ -68,25 +68,24 @@ export function interleaveFeedGaps(
 }
 
 /**
- * Global + per-machine channel-7 feed (T9 owns). DOWN/UP rows render the
- * !-glyph kind tag (! FAULT injected vs ! NATURAL natural) so color is
- * never the only signal. Rows cap at `cap` with a "…+N more" badge.
+ * Global + per-machine channel-7 feed (T9 owns). Pure telemetry: STEP /
+ * STATION / EVENT. Status and classification live on the Detection page;
+ * this feed never renders verdicts. Rows cap at `cap` with a "…+N more" badge.
  */
 export function EventFeed(props: EventFeedProps): React.JSX.Element {
   const cap = props.cap ?? FEED_CAP_DEFAULT;
-  const [family, setFamily] = useState<string>("ALL");
 
   const rows = useMemo(() => {
     const filtered = filterEvents(props.events, {
       machine: props.machineId,
-      family: family === "ALL" ? undefined : family,
+      family: undefined,
     });
     const capped = capFeed(filtered, cap);
-    // FE-6: warn on fresh unknown families; the header count indicator and
-    // the row ! UNKNOWN glyph below make them explicit, never OK.
+    // FE-6: warn on fresh unknown families; the header count indicator
+    // makes them explicit, never OK.
     warnUnknown(filtered, props.machineId ?? "global");
     return { ...capped, summary: summarizeFeedAnomalies(filtered, capped.visible, capped.overflow) };
-  }, [props.events, props.machineId, family, cap]);
+  }, [props.events, props.machineId, cap]);
 
   // FE-11 gap rows: markers for non-contiguous covered steps, interleaved
   // at the position where the missing steps would have rendered. The cap
@@ -105,23 +104,6 @@ export function EventFeed(props: EventFeedProps): React.JSX.Element {
     <section data-testid={testId} aria-label={props.machineId ?? "global event feed"} className="sim-box px-panel scada-event-feed-panel">
       <h2 className="px-h2 panel-title">{props.machineId ? `Events: ${props.machineId}` : "Ch.07 Event Telemetry"}</h2>
       <div className="event-filter-bar">
-        <label>
-          Family{" "}
-          <select
-            data-testid="feed-family-filter"
-            value={family}
-            onChange={(e) => setFamily(e.target.value)}
-          >
-            <option value="ALL">ALL</option>
-            {EVENT_FAMILIES.map((f) => (
-              <option key={f} value={f}>
-                {f}
-              </option>
-            ))}
-            {/* FE-6: isolate unallowlisted rows as an explicit state. */}
-            <option value={UNKNOWN_FAMILY}>{UNKNOWN_FAMILY}</option>
-          </select>
-        </label>
         {rows.overflow > 0 && (
           <span data-testid="feed-overflow">…+{rows.overflow} more</span>
         )}
@@ -140,7 +122,6 @@ export function EventFeed(props: EventFeedProps): React.JSX.Element {
         <span className="evt-th evt-col-step">STEP</span>
         <span className="evt-th evt-col-station">STATION</span>
         <span className="evt-th evt-col-event">EVENT</span>
-        <span className="evt-th evt-col-kind">STATUS / CLASSIFICATION</span>
       </div>
       <ul
         className="evt-feed"
@@ -192,9 +173,8 @@ const FeedGapRow = memo(function FeedGapRow({
       <span className="evt-col-station">—</span>
       <span className="evt-col-event">
         <span className="feed-gap-glyph" aria-hidden="true">⚠</span>
-        <span>gap</span>
+        <span>gap — {label} missing</span>
       </span>
-      <span className="evt-col-kind">{label} missing</span>
     </li>
   );
 });
@@ -225,19 +205,6 @@ const FeedRow = memo(function FeedRow({ ev }: { readonly ev: TwinEvent }): React
       <span className="evt-col-station">{ev.machine}</span>
       <span className="evt-col-event">
         <span className={`evt-badge evt-badge-${familyAttr.toLowerCase()}`}>{ev.event}</span>
-      </span>
-      <span className="evt-col-kind">
-        {unknown ? (
-          <span className="row-kind row-kind-unknown" data-testid="event-unknown-glyph">
-            ! UNKNOWN
-          </span>
-        ) : (
-          kind !== null && (
-            <span className="row-kind" data-testid="event-kind-glyph">
-              ! {kind === "injected" ? "FAULT" : "NATURAL"}
-            </span>
-          )
-        )}
         <span className="evt-raw-label" style={{ display: "none" }}>{labelFor(ev)}</span>
       </span>
     </li>

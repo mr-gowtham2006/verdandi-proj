@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useTwinStream } from "../../sim/TwinStreamProvider";
 import { lineStatsFor, episodeStatsFor } from "../panels/selectors";
 import { computeEpisodeAnomalies } from "../anomalies/anomalyAnalysis";
+import { SystemMetricsSection } from "./SystemMetricsSection";
 
 const LINE_A_IDS = ["A0", "A1", "A2", "A7", "A8", "A9"];
 const LINE_B_IDS = ["B0", "B1", "B2", "B7P", "B7S", "B8", "B9"];
@@ -73,12 +74,12 @@ export function MetricsPage(): React.JSX.Element {
       className="metrics-page-container font-pixel"
       data-testid="metrics-page"
       style={{
-        padding: 16,
+        padding: 12,
         height: "100%",
         overflowY: "auto",
         display: "flex",
         flexDirection: "column",
-        gap: 16,
+        gap: 12,
         boxSizing: "border-box",
         fontFamily: "var(--font-mono, 'VT323', monospace)",
       }}
@@ -102,7 +103,7 @@ export function MetricsPage(): React.JSX.Element {
             Continuous factory line throughput, honest utilization, yield distribution, and apparent energy analysis.
           </p>
         </div>
-        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
           <span className="px-badge" style={{ background: "var(--paper-100)", border: "2px solid var(--ink-900)", fontFamily: "var(--font-mono, 'VT323', monospace)", fontSize: 14 }}>
             EP: {episodeId?.slice(0, 8) ?? "none"}
           </span>
@@ -128,8 +129,8 @@ export function MetricsPage(): React.JSX.Element {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-          gap: 12,
+          gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
+          gap: 8,
         }}
       >
         <div
@@ -137,17 +138,17 @@ export function MetricsPage(): React.JSX.Element {
           style={{
             background: "var(--paper-100)",
             border: "2px solid var(--ink-900)",
-            padding: 12,
+            padding: 8,
             boxShadow: "var(--shadow-card)",
           }}
         >
           <div style={{ fontSize: 12, fontWeight: "bold", color: "var(--text-muted)", fontFamily: "var(--font-mono, 'VT323', monospace)", letterSpacing: "0.5px" }}>
             LIVE PLANT THROUGHPUT
           </div>
-          <div style={{ fontFamily: "var(--font-mono, 'VT323', monospace)", fontSize: 26, marginTop: 4, fontWeight: "bold", color: "var(--state-run-ink)" }}>
-            {line?.tputSum ?? 0} <span style={{ fontSize: 16 }}>parts/tick</span>
+          <div style={{ fontFamily: "var(--font-mono, 'VT323', monospace)", fontSize: 22, marginTop: 2, fontWeight: "bold", color: "var(--state-run-ink)" }}>
+            {line?.tputSum ?? 0} <span style={{ fontSize: 14 }}>parts/tick</span>
           </div>
-          <div style={{ fontSize: 14, color: "var(--text-muted)", marginTop: 2, fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
+          <div style={{ fontSize: 13, color: "var(--text-muted)", marginTop: 2, fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
             Active Machines: {line?.run ?? 0}/26
           </div>
         </div>
@@ -157,17 +158,17 @@ export function MetricsPage(): React.JSX.Element {
           style={{
             background: "var(--paper-100)",
             border: "2px solid var(--ink-900)",
-            padding: 12,
+            padding: 8,
             boxShadow: "var(--shadow-card)",
           }}
         >
           <div style={{ fontSize: 12, fontWeight: "bold", color: "var(--text-muted)", fontFamily: "var(--font-mono, 'VT323', monospace)", letterSpacing: "0.5px" }}>
             TOTAL PRODUCTION YIELD (FINAL)
           </div>
-          <div style={{ fontFamily: "var(--font-mono, 'VT323', monospace)", fontSize: 26, marginTop: 4, fontWeight: "bold" }}>
-            {ep.sunk ?? 0} <span style={{ fontSize: 16 }}>units shipped</span>
+          <div style={{ fontFamily: "var(--font-mono, 'VT323', monospace)", fontSize: 22, marginTop: 2, fontWeight: "bold" }}>
+            {ep.sunk ?? 0} <span style={{ fontSize: 14 }}>units shipped</span>
           </div>
-          <div style={{ fontSize: 14, color: "var(--text-muted)", marginTop: 2, fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
+          <div style={{ fontSize: 13, color: "var(--text-muted)", marginTop: 2, fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
             Scrapped: {ep.scrapped ?? 0} · Reworked: {ep.reworked ?? 0}
           </div>
         </div>
@@ -177,18 +178,18 @@ export function MetricsPage(): React.JSX.Element {
           style={{
             background: "var(--paper-100)",
             border: "2px solid var(--ink-900)",
-            padding: 12,
+            padding: 8,
             boxShadow: "var(--shadow-card)",
           }}
         >
           <div style={{ fontSize: 12, fontWeight: "bold", color: "var(--text-muted)", fontFamily: "var(--font-mono, 'VT323', monospace)", letterSpacing: "0.5px" }}>
             APPARENT ENERGY (CH9)
           </div>
-          <div style={{ fontFamily: "var(--font-mono, 'VT323', monospace)", fontSize: 26, marginTop: 4, fontWeight: "bold", color: "var(--series-sensor)" }}>
+          <div style={{ fontFamily: "var(--font-mono, 'VT323', monospace)", fontSize: 22, marginTop: 2, fontWeight: "bold", color: "var(--series-sensor)" }}>
             {energy?.sumKVAh ? energy.sumKVAh.toFixed(1) : "—"}{" "}
-            <span style={{ fontSize: 16 }}>kVAh</span>
+            <span style={{ fontSize: 14 }}>kVAh</span>
           </div>
-          <div style={{ fontSize: 14, color: "var(--text-muted)", marginTop: 2, fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
+          <div style={{ fontSize: 13, color: "var(--text-muted)", marginTop: 2, fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
             Intensity: {energy?.perUnit ? energy.perUnit.toFixed(1) : "—"} kVAh/unit
           </div>
         </div>
@@ -198,7 +199,7 @@ export function MetricsPage(): React.JSX.Element {
           style={{
             background: "var(--paper-100)",
             border: "2px solid var(--ink-900)",
-            padding: 12,
+            padding: 8,
             boxShadow: "var(--shadow-card)",
           }}
         >
@@ -208,18 +209,18 @@ export function MetricsPage(): React.JSX.Element {
           <div
             style={{
               fontFamily: "var(--font-mono, 'VT323', monospace)",
-              fontSize: 26,
-              marginTop: 4,
+              fontSize: 22,
+              marginTop: 2,
               fontWeight: "bold",
               color: line?.sbufHigh ? "var(--state-down-ink)" : "var(--text-main)",
             }}
           >
             {line?.sbufLevel ?? 0} / 30{" "}
-            <span style={{ fontSize: 16 }}>
+            <span style={{ fontSize: 14 }}>
               {line?.sbufHigh ? "HIGH (≥80%)" : "NOMINAL"}
             </span>
           </div>
-          <div style={{ fontSize: 14, color: "var(--text-muted)", marginTop: 2, fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
+          <div style={{ fontSize: 13, color: "var(--text-muted)", marginTop: 2, fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
             Peak Occupancy: {ep.sbufMax ?? "—"} / 30 units
           </div>
         </div>
@@ -231,27 +232,27 @@ export function MetricsPage(): React.JSX.Element {
         style={{
           background: "var(--paper-100)",
           border: "2px solid var(--ink-900)",
-          padding: 16,
+          padding: 10,
           boxShadow: "var(--shadow-card)",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-          <h3 style={{ margin: 0, fontFamily: "var(--font-mono, 'VT323', monospace)", fontSize: 18, fontWeight: "bold", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <h3 style={{ margin: 0, fontFamily: "var(--font-mono, 'VT323', monospace)", fontSize: 15, fontWeight: "bold", textTransform: "uppercase", letterSpacing: "0.5px" }}>
             Production Line Balancing & Active Utilization
           </h3>
-          <span style={{ fontSize: 14, color: "var(--text-muted)", fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
+          <span style={{ fontSize: 13, color: "var(--text-muted)", fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
             Calculated across {summary.totalSteps} steps from live stream rows
           </span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {/* Line A */}
           <div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: "bold", fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: "bold", flexWrap: "wrap", rowGap: 2, fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
               <span>LINE A: Machining & Precision Milling (A0 - A9)</span>
-              <span style={{ fontSize: 16 }}>{lineMetrics.lineA.runPct}% RUN · {lineMetrics.lineA.starvedPct}% WAITING · {lineMetrics.lineA.downPct}% DOWN</span>
+              <span style={{ fontSize: 14 }}>{lineMetrics.lineA.runPct}% RUN · {lineMetrics.lineA.starvedPct}% WAITING · {lineMetrics.lineA.downPct}% DOWN</span>
             </div>
-            <div style={{ height: 12, background: "var(--paper-300)", border: "1px solid var(--ink-900)", marginTop: 4, display: "flex" }}>
+            <div style={{ height: 8, background: "var(--paper-300)", border: "1px solid var(--ink-900)", marginTop: 4, display: "flex" }}>
               <div style={{ height: "100%", width: `${lineMetrics.lineA.runPct}%`, background: "var(--state-run)" }} title={`RUN: ${lineMetrics.lineA.runPct}%`} />
               <div style={{ height: "100%", width: `${lineMetrics.lineA.starvedPct}%`, background: "var(--state-starved)" }} title={`STARVED: ${lineMetrics.lineA.starvedPct}%`} />
               <div style={{ height: "100%", width: `${lineMetrics.lineA.downPct}%`, background: "var(--state-down)" }} title={`DOWN: ${lineMetrics.lineA.downPct}%`} />
@@ -260,11 +261,11 @@ export function MetricsPage(): React.JSX.Element {
 
           {/* Line B */}
           <div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: "bold", fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: "bold", flexWrap: "wrap", rowGap: 2, fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
               <span>LINE B: Process & Heat Treatment (B0 - B9)</span>
-              <span style={{ fontSize: 16 }}>{lineMetrics.lineB.runPct}% RUN · {lineMetrics.lineB.starvedPct}% WAITING · {lineMetrics.lineB.downPct}% DOWN</span>
+              <span style={{ fontSize: 14 }}>{lineMetrics.lineB.runPct}% RUN · {lineMetrics.lineB.starvedPct}% WAITING · {lineMetrics.lineB.downPct}% DOWN</span>
             </div>
-            <div style={{ height: 12, background: "var(--paper-300)", border: "1px solid var(--ink-900)", marginTop: 4, display: "flex" }}>
+            <div style={{ height: 8, background: "var(--paper-300)", border: "1px solid var(--ink-900)", marginTop: 4, display: "flex" }}>
               <div style={{ height: "100%", width: `${lineMetrics.lineB.runPct}%`, background: "var(--state-run)" }} title={`RUN: ${lineMetrics.lineB.runPct}%`} />
               <div style={{ height: "100%", width: `${lineMetrics.lineB.starvedPct}%`, background: "var(--state-starved)" }} title={`STARVED: ${lineMetrics.lineB.starvedPct}%`} />
               <div style={{ height: "100%", width: `${lineMetrics.lineB.downPct}%`, background: "var(--state-down)" }} title={`DOWN: ${lineMetrics.lineB.downPct}%`} />
@@ -273,11 +274,11 @@ export function MetricsPage(): React.JSX.Element {
 
           {/* Line C */}
           <div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: "bold", fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: "bold", flexWrap: "wrap", rowGap: 2, fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
               <span>LINE C: Secondary Stamping & Coating (C0 - C7)</span>
-              <span style={{ fontSize: 16 }}>{lineMetrics.lineC.runPct}% RUN · {lineMetrics.lineC.starvedPct}% WAITING · {lineMetrics.lineC.downPct}% DOWN</span>
+              <span style={{ fontSize: 14 }}>{lineMetrics.lineC.runPct}% RUN · {lineMetrics.lineC.starvedPct}% WAITING · {lineMetrics.lineC.downPct}% DOWN</span>
             </div>
-            <div style={{ height: 12, background: "var(--paper-300)", border: "1px solid var(--ink-900)", marginTop: 4, display: "flex" }}>
+            <div style={{ height: 8, background: "var(--paper-300)", border: "1px solid var(--ink-900)", marginTop: 4, display: "flex" }}>
               <div style={{ height: "100%", width: `${lineMetrics.lineC.runPct}%`, background: "var(--state-run)" }} title={`RUN: ${lineMetrics.lineC.runPct}%`} />
               <div style={{ height: "100%", width: `${lineMetrics.lineC.starvedPct}%`, background: "var(--state-starved)" }} title={`STARVED: ${lineMetrics.lineC.starvedPct}%`} />
               <div style={{ height: "100%", width: `${lineMetrics.lineC.downPct}%`, background: "var(--state-down)" }} title={`DOWN: ${lineMetrics.lineC.downPct}%`} />
@@ -286,11 +287,11 @@ export function MetricsPage(): React.JSX.Element {
 
           {/* Assembly Cell */}
           <div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: "bold", fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: "bold", flexWrap: "wrap", rowGap: 2, fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
               <span>ASSEMBLY & REWORK CELL (ASM0 - ASM2, INSP0, RWK0)</span>
-              <span style={{ fontSize: 16 }}>{lineMetrics.assembly.runPct}% RUN · {lineMetrics.assembly.starvedPct}% WAITING · {lineMetrics.assembly.downPct}% DOWN</span>
+              <span style={{ fontSize: 14 }}>{lineMetrics.assembly.runPct}% RUN · {lineMetrics.assembly.starvedPct}% WAITING · {lineMetrics.assembly.downPct}% DOWN</span>
             </div>
-            <div style={{ height: 12, background: "var(--paper-300)", border: "1px solid var(--ink-900)", marginTop: 4, display: "flex" }}>
+            <div style={{ height: 8, background: "var(--paper-300)", border: "1px solid var(--ink-900)", marginTop: 4, display: "flex" }}>
               <div style={{ height: "100%", width: `${lineMetrics.assembly.runPct}%`, background: "var(--state-run)" }} title={`RUN: ${lineMetrics.assembly.runPct}%`} />
               <div style={{ height: "100%", width: `${lineMetrics.assembly.starvedPct}%`, background: "var(--state-starved)" }} title={`STARVED: ${lineMetrics.assembly.starvedPct}%`} />
               <div style={{ height: "100%", width: `${lineMetrics.assembly.downPct}%`, background: "var(--state-down)" }} title={`DOWN: ${lineMetrics.assembly.downPct}%`} />
@@ -299,11 +300,11 @@ export function MetricsPage(): React.JSX.Element {
 
           {/* Packaging */}
           <div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: "bold", fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: "bold", flexWrap: "wrap", rowGap: 2, fontFamily: "var(--font-mono, 'VT323', monospace)" }}>
               <span>PACKAGING & OUTBOUND SINKS (PKG0 - PKG2)</span>
-              <span style={{ fontSize: 16 }}>{lineMetrics.packaging.runPct}% RUN · {lineMetrics.packaging.starvedPct}% WAITING · {lineMetrics.packaging.downPct}% DOWN</span>
+              <span style={{ fontSize: 14 }}>{lineMetrics.packaging.runPct}% RUN · {lineMetrics.packaging.starvedPct}% WAITING · {lineMetrics.packaging.downPct}% DOWN</span>
             </div>
-            <div style={{ height: 12, background: "var(--paper-300)", border: "1px solid var(--ink-900)", marginTop: 4, display: "flex" }}>
+            <div style={{ height: 8, background: "var(--paper-300)", border: "1px solid var(--ink-900)", marginTop: 4, display: "flex" }}>
               <div style={{ height: "100%", width: `${lineMetrics.packaging.runPct}%`, background: "var(--state-run)" }} title={`RUN: ${lineMetrics.packaging.runPct}%`} />
               <div style={{ height: "100%", width: `${lineMetrics.packaging.starvedPct}%`, background: "var(--state-starved)" }} title={`STARVED: ${lineMetrics.packaging.starvedPct}%`} />
               <div style={{ height: "100%", width: `${lineMetrics.packaging.downPct}%`, background: "var(--state-down)" }} title={`DOWN: ${lineMetrics.packaging.downPct}%`} />
@@ -311,6 +312,9 @@ export function MetricsPage(): React.JSX.Element {
           </div>
         </div>
       </section>
+
+      {/* Bundled offline ML snapshot — appended, plant-ops sections above untouched */}
+      <SystemMetricsSection />
     </div>
   );
 }

@@ -127,7 +127,7 @@
 /* Feed table header */
 .evt-feed-header {
   display: grid;
-  grid-template-columns: 55px 75px 120px 1fr;
+  grid-template-columns: 55px 75px 1fr;
   padding: 4px 8px;
   background: var(--paper-300, #ded8c9);
   border: 1px solid var(--vd-border-dark, #2b303a);
@@ -157,7 +157,7 @@
 
 .evt-row {
   display: grid;
-  grid-template-columns: 55px 75px 120px 1fr;
+  grid-template-columns: 55px 75px 1fr;
   align-items: center;
   padding: 3px 8px;
   border-left: 4px solid transparent;
@@ -224,12 +224,6 @@
 .evt-col-event {
   display: flex;
   align-items: center;
-}
-
-.evt-col-kind {
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
 
 .evt-badge {

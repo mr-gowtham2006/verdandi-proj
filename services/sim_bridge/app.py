@@ -86,6 +86,45 @@ async def create_episode(req: Request) -> JSONResponse:
     )
 
 
+def _json_safe(value: Any) -> Any:
+    """Replace non-finite floats (served tau=+inf) with JSON-safe strings."""
+    if isinstance(value, float):
+        if value != value:
+            return "NaN"
+        if value == float("inf"):
+            return "+inf"
+        if value == float("-inf"):
+            return "-inf"
+        return value
+    if isinstance(value, dict):
+        return {k: _json_safe(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(v) for v in value]
+    return value
+
+
+@app.get("/episode/{episode_id}/diagnosis")
+def episode_diagnosis(episode_id: str) -> JSONResponse:
+    """Serve-time diagnosis for a finished episode (frontend pipeline contract).
+
+    Chain: cached record -> frames -> serve trigger (earliest machine
+    onset >= 100, no GT) -> measured scores -> diagnose_incident
+    (fail-closed calibration + opt-in meta-gate) -> packet/decision/card.
+    Template decision only: deterministic and offline. Computed once,
+    cached on the episode entry; repeats are byte-identical.
+    """
+    from services.sim_bridge.diagnosis import diagnose_record
+
+    entry = EPISODES.get(episode_id)
+    if entry is None or "record" not in entry:
+        return JSONResponse(status_code=404, content={"detail": "unknown episode_id"})
+    if "diagnosis" not in entry:
+        entry["diagnosis"] = diagnose_record(
+            entry["record"], seed=int(entry.get("seed", 0)))
+    return JSONResponse(status_code=200, content={
+        "episode_id": episode_id, **_json_safe(entry["diagnosis"])})
+
+
 @app.get("/stream", response_model=None)
 def stream_episode(episode_id: str, from_step: int = 0):
     """Replay the cached record as header + 300 tick SSE frames.

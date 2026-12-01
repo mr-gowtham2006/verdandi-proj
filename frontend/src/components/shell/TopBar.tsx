@@ -1,7 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useTwinStream } from "../../sim/TwinStreamProvider";
+import { Icon } from "../common/icons";
 import { SPEEDS, T_TOTAL } from "../controls/types";
+import { ScenarioDrawer } from "./ScenarioDrawer";
+import { GuideDrawer } from "./GuideDrawer";
+import type { DemoPreset } from "../controls/presets";
 import "./shell.css";
 
 export function TopBar(): React.JSX.Element {
@@ -15,6 +19,7 @@ export function TopBar(): React.JSX.Element {
     setGuideOpen,
     hasVisitedGuide,
     markGuideVisited,
+    startNewEpisode,
     jumpToStep,
     stepPrevEvent,
     stepNextEvent,
@@ -27,9 +32,15 @@ export function TopBar(): React.JSX.Element {
   const pageTitle =
     location.pathname === "/anomalies"
       ? "Anomaly Detection"
-      : location.pathname === "/metrics"
-        ? "Plant Metrics"
-        : "Live View";
+      : location.pathname === "/detection"
+        ? "Detection"
+        : location.pathname === "/reports"
+          ? "Reports"
+          : location.pathname === "/metrics"
+            ? "Plant Metrics"
+            : location.pathname === "/ml"
+              ? "ML Models"
+              : "Live View";
 
   const cursor = Math.max(0, source.cursor);
   const playing = source.playing;
@@ -50,6 +61,25 @@ export function TopBar(): React.JSX.Element {
     markGuideVisited();
     setGuideOpen(!guideOpen);
   };
+
+  const handleLaunchPreset = (seed: number, preset: DemoPreset) => {
+    void startNewEpisode(seed, [...preset.faults], true).then(() => {
+      setScenarioOpen(false);
+    });
+  };
+
+  // Esc closes whichever drawer is open.
+  useEffect(() => {
+    if (!scenarioOpen && !guideOpen) return undefined;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setScenarioOpen(false);
+        setGuideOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [scenarioOpen, guideOpen, setScenarioOpen, setGuideOpen]);
 
   const shortEpisode = episodeId ? `${episodeId.slice(0, 8)}…` : "connecting…";
 
@@ -239,7 +269,8 @@ export function TopBar(): React.JSX.Element {
           onClick={() => setScenarioOpen(!scenarioOpen)}
           aria-expanded={scenarioOpen}
         >
-          ⚙ Scenario
+          <Icon name="scenario" size={16} />
+          <span>Scenario</span>
         </button>
 
         <button
@@ -249,7 +280,8 @@ export function TopBar(): React.JSX.Element {
           onClick={handleOpenGuide}
           aria-expanded={guideOpen}
         >
-          <span>? How it works</span>
+          <Icon name="help" size={16} />
+          <span>How it works</span>
           {!hasVisitedGuide && (
             <span
               className="vd-btn-pulse-dot"
@@ -258,6 +290,27 @@ export function TopBar(): React.JSX.Element {
           )}
         </button>
       </div>
+      <ScenarioDrawer
+        open={scenarioOpen}
+        onClose={() => setScenarioOpen(false)}
+        launcher={{
+          onLaunch: (seed, preset) => handleLaunchPreset(seed, preset),
+          launching: false,
+        }}
+      />
+      <GuideDrawer open={guideOpen} onClose={() => setGuideOpen(false)} />
+      {(scenarioOpen || guideOpen) && (
+        <button
+          type="button"
+          aria-label="Close panel"
+          data-testid="drawer-backdrop"
+          className="vd-drawer-backdrop"
+          onClick={() => {
+            setScenarioOpen(false);
+            setGuideOpen(false);
+          }}
+        />
+      )}
     </header>
   );
 }

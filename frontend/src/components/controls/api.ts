@@ -10,6 +10,18 @@ export function bridgeBase(): string {
   return import.meta.env.PROD ? "" : "http://localhost:8000";
 }
 
+/** Same-origin diagnosis path (dev vite proxy + prod nginx forward it).
+
+Direct bridge URLs (VITE_BRIDGE_URL container DNS like http://api:8000)
+are unresolvable from a host browser, so diagnosis fetching never goes
+direct — it rides the same-origin proxy and only honors the ?bridge=
+override, exactly like the tick stream path. */
+export function diagnosisBase(): string {
+  const q = new URLSearchParams(window.location.search).get("bridge");
+  if (q !== null && q !== "") return q.replace(/\/$/, "");
+  return "";
+}
+
 export class EpisodeError extends Error {
   status: number;
   detail: string;

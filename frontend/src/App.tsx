@@ -6,6 +6,9 @@ import { SimPage } from "./sim/SimPage";
 import { AnomalyPage } from "./components/anomalies/AnomalyPage";
 import { lazy, Suspense } from "react";
 import { MetricsPage } from "./components/metrics/MetricsPage";
+import DetectionPage from "./components/detection/DetectionPage";
+import ReportsPage from "./components/reports/ReportsPage";
+import { MLPage } from "./components/ml/MLPage";
 
 const DiagnosisDemo = lazy(() =>
   import("./demo/DiagnosisDemo").then((m) => ({ default: m.DiagnosisDemo })),
@@ -26,7 +29,10 @@ export function App(): React.JSX.Element {
               <Route path="/live" element={<SimPage />} />
               <Route path="/sim" element={<SimRedirect />} />
               <Route path="/anomalies" element={<AnomalyPage />} />
+              <Route path="/detection" element={<DetectionPage />} />
+              <Route path="/reports" element={<ReportsPage />} />
               <Route path="/metrics" element={<MetricsPage />} />
+              <Route path="/ml" element={<MLPage />} />
               {import.meta.env.DEV && (
                 <Route
                   path="/demo/diagnosis"

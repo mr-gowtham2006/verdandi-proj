@@ -90,7 +90,16 @@
   --shadow-inset: inset 2px 2px 0 var(--paper-50), inset -2px -2px 0 var(--paper-300);
 
   /* -------------------------------------------------------------
-     9. LEGACY ALIAS BRIDGES (Maintains backward compatibility)
+     9. MOTION TOKENS (GPU-composited only: transform/opacity)
+     ------------------------------------------------------------- */
+  --motion-enter: 200ms ease-out; /* queue rows, cards, banners */
+  --motion-pulse: 1200ms steps(2) infinite; /* live dots, stage pills */
+  --motion-flow: 2400ms linear infinite; /* topology edge flow */
+  --motion-count: 600ms; /* rAF count-ups (JS-driven, token is budget) */
+  --motion-press: 100ms ease-out; /* buttons, chips */
+
+  /* -------------------------------------------------------------
+     10. LEGACY ALIAS BRIDGES (Maintains backward compatibility)
      ------------------------------------------------------------- */
   --vd-bg-base: var(--paper-200);
   --vd-bg-grid: var(--paper-300);

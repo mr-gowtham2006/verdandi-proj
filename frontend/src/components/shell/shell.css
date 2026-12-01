@@ -159,6 +159,18 @@
   font-size: 18px;
   line-height: 20px;
   margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vd-rail-icon svg {
+  display: block;
+}
+
+.vd-action-btn svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .vd-rail-label {
@@ -532,5 +544,162 @@
 @media (max-width: 1200px) {
   .vd-top-status {
     display: none;
+  }
+}
+
+/* TopBar drawers: scenario launcher + guide. Fixed right rail panel. */
+.vd-drawer {
+  position: fixed;
+  top: 60px;
+  right: 8px;
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: calc(100dvb - 76px);
+  z-index: 60;
+  background: var(--paper-100);
+  border: 2px solid var(--ink-900);
+  box-shadow: 4px 4px 0 0 var(--ink-950);
+  padding: 12px;
+  overflow-y: auto;
+  animation: vd-drawer-in var(--motion-enter, 200ms) ease-out;
+}
+
+@keyframes vd-drawer-in {
+  from { transform: translateY(-8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.vd-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.vd-drawer__lede {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+}
+
+.vd-drawer__h3 {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 14px 0 6px;
+}
+
+.vd-drawer__label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.vd-drawer__input {
+  width: 6rem;
+  font-family: var(--font-data);
+  font-size: 16px;
+  padding: 4px 6px;
+  background: var(--paper-50);
+  border: 2px solid var(--ink-900);
+  color: var(--text);
+}
+
+.vd-drawer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vd-drawer__card {
+  background: var(--paper-50);
+  border: 2px solid var(--ink-900);
+  box-shadow: 4px 4px 0 0 var(--ink-950);
+  padding: 8px;
+}
+
+.vd-drawer__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vd-drawer__title {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: bold;
+  min-width: 0;
+}
+
+.vd-drawer__badge {
+  font-size: 11px;
+  padding: 1px 6px;
+  border: 1px solid var(--ink-900);
+  background: var(--paper-300);
+  white-space: nowrap;
+}
+
+.vd-drawer__desc {
+  font-size: 13px;
+  color: var(--text);
+  margin: 6px 0 8px;
+}
+
+.vd-drawer__stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vd-drawer .vd-state-indicator {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border: 2px solid var(--ink-900);
+}
+.vd-drawer .vd-state-indicator.is-run { background: var(--state-run); }
+.vd-drawer .vd-state-indicator.is-starved { background: var(--state-starved); }
+.vd-drawer .vd-state-indicator.is-blocked { background: var(--state-blocked); }
+.vd-drawer .vd-state-indicator.is-down { background: var(--state-down); }
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-drawer { animation: none; }
+}
+
+/* Click-catcher behind an open drawer: dims the plant (overlay cue) but
+   leaves the 72px rail clickable (starts right of it). */
+.vd-drawer-backdrop {
+  position: fixed;
+  top: 0;
+  left: 72px;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  background: rgba(20, 27, 38, 0.25);
+  border: 0;
+  padding: 0;
+  cursor: default;
+}
+
+/* Small screens: drawer clears the fixed rail; TopBar scrolls sideways. */
+@media (max-width: 640px) {
+  .vd-drawer {
+    left: 80px;
+    right: 8px;
+    width: auto;
+  }
+  .vd-top-bar {
+    overflow-x: auto;
+  }
+  .vd-top-bar > * {
+    flex-shrink: 0;
   }
 }
