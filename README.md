@@ -62,6 +62,8 @@ Schema v6, `CODE_VERSION=twin-2.5.0-topology-A` (`src/config.py`). 26 machines x
 | `docs/RESULTS_LEDGER.md` | **Every measured number**, with lineage and status. Single source of truth. |
 | `docs/PAPER_OUTLINE.md` | Claims mapped to evidence; the paper's skeleton. |
 | `docs/RELATED_WORK.md` | Citations grouped by the claim each supports. |
+| `docs/PAPER_POSITIONING.md` | Thesis, SOTA comparison with fairness grades, what we do NOT claim. |
+| `docs/REPRODUCE.md` | Exact commands to regenerate every number (~35 min). |
 | `docs/DIAGNOSIS_FLOW.md` | How the diagnosis layer works. |
 | `docs/ARCHITECTURE.md` | Pipeline, contracts, ATAM scenarios. |
 | `docs/SIM_SPEC.md` | Normative 26-machine plant spec (topology-A). |
