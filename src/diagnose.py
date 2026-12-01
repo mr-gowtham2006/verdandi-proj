@@ -399,6 +399,7 @@ def diagnose_incident(
     forecast_fn=None,
     scores: dict[str, float] | None = None,
     calibrator: dict | None = None,
+    meta_gate: dict | None = None,
 ) -> dict:
     """Full gated diagnosis: onsets → radius-2 candidates → rank → path → link → report.
 
@@ -510,13 +511,27 @@ def diagnose_incident(
     # Calibration gate (Task 7/61): conf from T-scaled rank_nodes margin via
     # Platt; rank/order untouched (gate-only, never re-rank). Below tau the
     # incident abstains through the existing abstain-card path.
-    cal = calibrator if calibrator is not None else load_calibrator()
-    _T = float(cal.get("T", 1.0))
-    _tau = float(cal.get("tau", float("-inf")))
-    _conf, _margin = calibrated_conf(
-        probs, _T, float(cal.get("a", 0.0)), float(cal.get("b", 0.0)))
-    _confidence = {"top1": _conf, "T": _T, "tau": _tau,
-                   "risk_target": float(cal.get("risk_target", 0.3))}
+    # Meta-gate opt-in (research D2/struct4): an explicit SERVE meta_gate
+    # replaces the margin conf/tau with the evidence-regime correctness
+    # conf. Default None = margin path unchanged (fail-closed; goldens keep
+    # the CLOSED margin behavior).
+    if meta_gate is not None:
+        from src.gate_meta import meta_conf, meta_features
+
+        _mfeats = meta_features(kept, anchor, len(evidence))
+        _conf, _raw = meta_conf(_mfeats, meta_gate)
+        _tau = float(meta_gate.get("tau", float("inf")))
+        _confidence = {"top1": _conf, "tau": _tau,
+                        "risk_target": float(meta_gate.get("risk_target", 0.3)),
+                        "gate": "meta-evidence", "raw": _raw}
+    else:
+        cal = calibrator if calibrator is not None else load_calibrator()
+        _T = float(cal.get("T", 1.0))
+        _tau = float(cal.get("tau", float("-inf")))
+        _conf, _margin = calibrated_conf(
+            probs, _T, float(cal.get("a", 0.0)), float(cal.get("b", 0.0)))
+        _confidence = {"top1": _conf, "T": _T, "tau": _tau,
+                       "risk_target": float(cal.get("risk_target", 0.3))}
     if _conf < _tau:
         return {
             "root": None, "fault_family": fault_family, "path": path,

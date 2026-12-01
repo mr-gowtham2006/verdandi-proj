@@ -19,7 +19,7 @@ unmeasured. Battery lineage unless noted: frozen `m0b_mass` T=300
 | Detection (retrained frozen sentinel, thr 0.6 + 2-of-3) | SHIP | `ship` | 0.800 @ clean-fire 0.032, n=4200/600, `DIAGNOSIS_QUALITY.md:10` |
 | Detection (tighter thr 0.65) | SHIP (alt point) | `ship` | 0.759 @ 0.017, n=4200/600, `DIAGNOSIS_QUALITY.md:11` |
 | Process attribution (stage-2 ranker, votable) | SHIP gated | `ship` / `abstain_rerank` | rerun 0.667 vs bar ≥0.70 (teacher 0.654, n=2712); V1/V2 0.667/0.665 → STRUCK (Task 5), gate ships without it |
-| Calibration gate (T=2.58 + Platt) | CLOSED (served refit 2026-12-01, `t-calibration-61`: tau=+inf, coverage 0.0, RE-PICK-or-RE-SCOPE; best served slice acc 0.232 << 0.7, no threshold meets risk<=0.3) | `abstain_low_conf` | served rank_nodes margins, fit n=2678 / verify held-5 n=665, `DIAGNOSIS_QUALITY.md` Served-refit note; teacher ECE/NLL below kept for lineage |
+| Calibration gate (meta-gate, evidence-regime) | SCOPED OPEN via opt-in `meta_gate` (research D2/struct4, `research/gate-reopening`): coverage 0.111 @ selective accuracy 0.743 (risk 0.257, 95% lower CI 0.633), n=665 held-5 verify, k=74/74 breakdown; default path stays CLOSED (tau=+inf) | `abstain_low_conf` | 4 serve-time features (anchor_down, n_down, nev, n_starved; no truth/scores/family), `artifacts/gate-meta.json` (SERVE), `docs/GATE_REOPENING_JOURNAL.md`; Platt-on-margin CLOSED (best served slice 0.232, no threshold meets budget) kept as superseded fallback |
 | Transfer / unseen machines (held-5) | SHIP as abstain behavior | `abstain_transfer` | forced 0.327, τ=0.739 SUPERSEDED (teacher space; served refit ships tau=+inf), coverage 0.337 @ risk 0.300, n=8945 (seed unrecorded), `DIAGNOSIS_QUALITY.md:268-272` |
 | Strong families (breakdown/delay/loss) | SHIP gated | `ship` | 0.752/0.753/0.810, `DIAGNOSIS_QUALITY.md:215-218` |
 | Weak families (bias/drift/quality/spike) | ABSTAIN | `abstain_weak_family` | 0.226/0.313/0.412/0.247, `DIAGNOSIS_QUALITY.md:215-218` |
@@ -54,7 +54,7 @@ frozen v7 exposure bounded −3.4pp (`PROJECT_REPORT.md` §3).
 
 | Issue | Title | State after this task | Owner |
 |---|---|---|---|
-| PRISSUE-61 | Calibration gate → report pipeline | CLOSED — gate live, VERIFY passed (τ=0.739 @ risk 0.044 exclude-held) | Task 7 |
+| PRISSUE-61 | Calibration gate → report pipeline | CLOSED (2026-12-01 scope; Platt gate VERIFY passed τ=0.739 then WITHDRAWN on served refit — current operating point is the meta-gate row above) | Task 7 |
 | PRISSUE-62 | Tev decider @ scale (n=60 vs 0.671) | CLOSED — struck as decider (0.113 shuffle fixed-arm; Task-4 0.094 drift noted), phrasing-only | Task 4 |
 | PRISSUE-63 | Rerank +0.033 → 0.7 votable | CLOSED — struck after 2 variants (max 0.665) | Task 5 |
 | PRISSUE-64 | Path layer teleport lever | CLOSED — teleport Δ+0, diagnostic-only stands | Task 5 |

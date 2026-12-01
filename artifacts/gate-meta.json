@@ -1,0 +1,53 @@
+{
+  "weights": {
+    "anchor_down": 0.7492298340202151,
+    "n_down": 0.5735649749577711,
+    "nev": 0.21042756933988885,
+    "n_starved": -0.5715760185330548
+  },
+  "intercept": -1.7334059207026258,
+  "mu": {
+    "anchor_down": 0.014563106796116505,
+    "n_down": 0.1467513069454817,
+    "nev": 2.440253920836445,
+    "n_starved": 1.9716206123973115
+  },
+  "sd": {
+    "anchor_down": 0.11979575516751054,
+    "n_down": 0.3538578267651748,
+    "nev": 1.386473198202992,
+    "n_starved": 1.5052612702243027
+  },
+  "a": 6.829381312185431,
+  "b": -2.8681808740314456,
+  "tau": 0.4505464474610403,
+  "risk_target": 0.3,
+  "coverage": 0.11127819548872181,
+  "verdict": "SERVE",
+  "fit": {
+    "n": 2678,
+    "served_forced_top1": 0.16206123973114264,
+    "inputs": {
+      "onsets": "artifacts/onsets.parquet",
+      "frozen_oof": "artifacts/frozen_oof.parquet",
+      "oof_identity": "artifacts/oof_identity.parquet"
+    },
+    "sha256": {
+      "onsets": "efe05cbd5573951ae14f9589bcd425d4e50afa570b19d80158046d95703f90b6",
+      "frozen_oof": "81650db7c4a14b7bc0beeed85761daa729c79f0e85b767e4162616df72a4d5e9",
+      "oof_identity": "c8542813deb6b84401b760766a0098b03de877c9eb442fd3e196b9c504299952"
+    },
+    "skipped": 857
+  },
+  "verify": {
+    "slice": "exclude-held held-5 served episodes",
+    "n": 665,
+    "coverage": 0.11127819548872181,
+    "accuracy": 0.7432432432432432,
+    "accuracy_low_ci": 0.6334534054035083,
+    "n_covered": 74,
+    "base_rate": 0.21503759398496242,
+    "budget": 0.3
+  },
+  "scope_note": "Evidence-regime correctness gate (struct4): standardized logreg on {anchor_down, n_down, nev, n_starved} + Platt. Rank/order untouched (gate-only, never re-rank). Opt-in only: diagnose_incident(meta_gate=...) \u2014 default path unchanged."
+}
