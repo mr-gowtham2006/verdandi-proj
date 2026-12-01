@@ -57,6 +57,22 @@ export function MLPage(): React.JSX.Element {
           struckAnchor
         />
         <ModelCard
+          name="station-accounting ranker"
+          status="SCOPED"
+          numbers="pooled top-1 0.6952 (baseline 0.4595); breakdown 0.975, quality 0.952, loss 0.770; n=4200 seed=0"
+          consumes="per-family LambdaRank + lost/reject/defect_by_machine accounting"
+          emits="ranked root candidate per family"
+          verdict="Weak families solved by observability, not modelling: loss 0.138 -> 0.770, quality 0.140 -> 0.952. Delay 0.433 is the last weak family."
+        />
+        <ModelCard
+          name="teacher-share margin gate"
+          status="SCOPED"
+          numbers="coverage 0.611 @ risk 0.298 (held-out calibrated, 2100 fit / 2100 eval); 0.511 @ 0.223"
+          consumes="top1 - top2 of teacher per-machine shares"
+          emits="serve / abstain on the ranked root"
+          verdict="Meets the risk<=0.30 budget, unlike the possibility-margin gate. Coverage target is a product decision."
+        />
+        <ModelCard
           name="calibration Platt"
           status="CLOSED"
           numbers="tau=+inf, coverage 0.0, n=665 verify (best served slice acc 0.232)"
@@ -121,6 +137,9 @@ export function MLPage(): React.JSX.Element {
           <li>tev STRUCK as decider at 0.113 vs 0.671 teacher — default-choice bias (B7S 49/53, loss 51/53); phrasing-only disposition.</li>
           <li>Platt-on-margin (0.124@0.302), per-family thresholds as gate (0.577), trust-prefilter as gate (cov 0.044), conformal sets (recall 0.23–0.34) — all killed on the way to the meta-gate.</li>
           <li>Selective 0.020@0.625 SUPERSEDED — withdrawn teacher tau=0.739 lineage only; Platt gate stays CLOSED.</li>
+          <li>Onset-derived causal features and raw-signal lagged features BOTH struck: six arms across three feature families, all within ±0.002 of baseline. The ranker was not feature-starved.</li>
+          <li>Machine one-hot identity STRUCK as a lever: dropping all 26 columns moves pooled top-1 by +0.0016 (noise) and improves breakdown 0.865→0.887. No prior memorisation.</li>
+          <li>Possibility-margin gate stands CLOSED (no admissible threshold), but that verdict is about the margin, not the problem: the teacher-share margin opens 0.611 coverage at the same risk budget.</li>
         </ul>
       </section>
     </div>

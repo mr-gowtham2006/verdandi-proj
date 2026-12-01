@@ -1,1 +1,178 @@
-{"budgetLine": {"risk": 0.3, "source": "docs/DIAGNOSIS_QUALITY.md risk-coverage + artifacts/gate-meta.json budget"}, "curve": [{"coverage": 1.0, "risk": 0.3}, {"coverage": 0.9, "risk": 0.249}, {"coverage": 0.8, "risk": 0.217}, {"coverage": 0.7, "risk": 0.186}], "curveSource": "docs/DIAGNOSIS_QUALITY.md Calibration section (MEASURED 2026-11-11, teacher OOF windows, n=96000, T=2.58): risk-coverage 0.300@1.0 -> 0.249@0.9 -> 0.217@0.8 -> 0.186@0.7 monotone", "generated": "hand-written from committed sources only, never recomputed live", "lineage": "docs/DIAGNOSIS_QUALITY.md:10 (retrieval) + Rerank section (ranker/rerun/variants) + Served refit + Meta-gate refit + Measured selective E2E (66) + End-to-end pooled rows; artifacts/gate-meta.json (meta-gate verify) + artifacts/calibration.json (Platt CLOSED); docs/GATE_REOPENING_JOURNAL.md (meta-gate PASS log); /tmp/sota-benchmark/SOTA_REPORT.md (SWAT, read-only mirror, not in repo)", "metrics": [{"bar": "retrieval bar >= 0.75 @ clean-fire <= 0.05", "cleanFire": 0.032, "delta": "+0.26 over supplement-trained v7 (0.507-0.568)", "label": "frozen sentinel retrieval", "n": "4200/600", "seed": "battery seed pinned (m0b-mass-balanced-v1 regen seed=0 for rerun rows)", "source": "docs/DIAGNOSIS_QUALITY.md:10, retrained frozen thr 0.6 + 2-of-3", "status": "BAR MET", "value": 0.8}, {"bar": "votable top-1 >= 0.7", "delta": "gap -0.033", "label": "stage-2 LambdaRank votable-only top-1 (RERUN 2026-11-25 seed=0)", "n": "2712", "seed": 0, "source": "docs/DIAGNOSIS_QUALITY.md Rerank section; input artifacts/stage2-oof.npz", "status": "STRUCK (bar missed, max 2 variants, no silent revivals)", "value": 0.667}, {"delta": "0.000 (T preserves argmax, Guo 2017)", "label": "ranker V1 calibrated (T=0.168)", "n": "2712/4200", "seed": 0, "source": "docs/DIAGNOSIS_QUALITY.md Rerank variants table", "status": "STRUCK", "value": 0.667}, {"delta": "-0.002/-0.003 (noise)", "label": "ranker V2 truncation_level 5->2", "n": "2712/4200", "seed": 0, "source": "docs/DIAGNOSIS_QUALITY.md Rerank variants table", "status": "STRUCK", "value": 0.665}, {"bar": "risk <= 0.3", "coverage": 0.111, "kCovered": 74, "label": "meta-gate scoped point (selective accuracy)", "lowCI95": 0.633, "n": 665, "seed": "fit non-held n=2678, verify held-5 (excluded machines ASM1/ASM2/B7P/B9/C6)", "source": "artifacts/gate-meta.json verify; docs/DIAGNOSIS_QUALITY.md Meta-gate refit; docs/GATE_REOPENING_JOURNAL.md", "status": "SERVE (scoped, opt-in diagnose_incident(meta_gate=...))", "value": 0.743}, {"coverage": 0.0, "label": "served Platt gate (rank_nodes margins)", "n": 665, "seed": "served refit 2026-12-01, scripts/fit_calibration.py", "source": "artifacts/calibration.json (tau=Infinity, verdict RE-PICK-or-RE-SCOPE)", "status": "CLOSED (tau=+inf, best served slice acc 0.232 << 0.7)", "tau": "+inf", "value": "abstain-all multi-node"}, {"composedTruePooledCoverage": 0.016, "coverage": 0.02, "covered": "8/400", "label": "selective E2E gate-conditional (WITHDRAWN teacher tau=0.739)", "n": 400, "seed": "seeds 0+1, n=400 (s0 3/200 @ 0.333; s1 5/200 @ 0.800)", "source": "docs/DIAGNOSIS_QUALITY.md Measured selective E2E (66); artifacts/e2e-selective-n200-s0/s1.json", "status": "SUPERSEDED operating point - do not serve", "value": 0.625, "wilsonCI95": "0.31-0.86"}, {"label": "end-to-end pooled top-1 (frozen sentinel + stage-2)", "n": "4200 pooled", "seed": 0, "source": "docs/DIAGNOSIS_QUALITY.md End-to-end pooled (old pooled bar >= 0.5 NOT MET, superseded by decomposed bars)", "status": "BELOW old bar (kept for lineage only)", "value": "0.432-0.436"}, {"cleanFire": 1.0, "f1Pointwise": 0.113, "label": "SWAT-2015 frozen detector head, segment hit", "latencyMedian": "0 ticks (0 s)", "n": "35 segments / 946719 ticks", "seed": "deterministic, seed-free detector", "source": "/tmp/sota-benchmark/SOTA_REPORT.md (Kaggle mirror v3, 26-channel stage-order mapping, frozen hyperparams)", "status": "recall transfers, operating point does NOT (F1 0.11 vs 0.725, clean-fire 1.00 vs 0.032)", "value": "35/35"}]}
+{
+ "budgetLine": {
+  "risk": 0.3,
+  "source": "docs/DIAGNOSIS_QUALITY.md risk-coverage + artifacts/gate-meta.json budget"
+ },
+ "curve": [
+  {
+   "coverage": 1.0,
+   "risk": 0.3
+  },
+  {
+   "coverage": 0.9,
+   "risk": 0.249
+  },
+  {
+   "coverage": 0.8,
+   "risk": 0.217
+  },
+  {
+   "coverage": 0.7,
+   "risk": 0.186
+  }
+ ],
+ "curveSource": "docs/DIAGNOSIS_QUALITY.md Calibration section (MEASURED 2026-11-11, teacher OOF windows, n=96000, T=2.58): risk-coverage 0.300@1.0 -> 0.249@0.9 -> 0.217@0.8 -> 0.186@0.7 monotone",
+ "generated": "2026-12-01 (station-accounting wave)",
+ "lineage": "docs/DIAGNOSIS_QUALITY.md:10 (retrieval) + Rerank section (ranker/rerun/variants) + Served refit + Meta-gate refit + Measured selective E2E (66) + End-to-end pooled rows; artifacts/gate-meta.json (meta-gate verify) + artifacts/calibration.json (Platt CLOSED); docs/GATE_REOPENING_JOURNAL.md (meta-gate PASS log); /tmp/sota-benchmark/SOTA_REPORT.md (SWAT, read-only mirror, not in repo)",
+ "metrics": [
+  {
+   "label": "station-accounting ranker, pooled top-1 (per-family LambdaRank + accounting)",
+   "value": 0.6952,
+   "n": 4200,
+   "seed": 0,
+   "source": "docs/WEAK_FAMILY_DIAGNOSIS.md addendum 2; scripts/eval_station_features.py",
+   "status": "SCOPED (measured on regenerated battery, not yet wired to serving)",
+   "delta": "+0.2357 vs 0.4595 baseline",
+   "perFamily": {
+    "breakdown": 0.975,
+    "quality": 0.952,
+    "loss": 0.77,
+    "drift": 0.582,
+    "bias": 0.58,
+    "spike": 0.575,
+    "delay": 0.433
+   }
+  },
+  {
+   "label": "per-station accounting features, ablation delta",
+   "value": 0.2043,
+   "n": 4200,
+   "seed": 0,
+   "source": "scripts/eval_station_features.py; paired bootstrap 4000",
+   "status": "MEASURED",
+   "lowCI95": 0.1907,
+   "wilsonCI95": "[0.1907, 0.2183]"
+  },
+  {
+   "label": "per-family models over per-station features, delta",
+   "value": 0.0314,
+   "n": 4200,
+   "seed": 0,
+   "source": "scripts/eval_station_features.py; paired bootstrap 4000",
+   "status": "MEASURED",
+   "lowCI95": 0.0233,
+   "wilsonCI95": "[0.0233, 0.0400]"
+  },
+  {
+   "label": "teacher-share margin gate (coverage 0.611)",
+   "value": 0.298,
+   "n": 2100,
+   "seed": "fit 2100 / eval 2100 episodes",
+   "source": "docs/WEAK_FAMILY_DIAGNOSIS.md addendum 1; held-out calibrated",
+   "status": "MEETS risk<=0.30 budget (held-out)",
+   "coverage": 0.611,
+   "tau": "top1-top2 of teacher shares"
+  },
+  {
+   "label": "weak families after observability (loss / quality)",
+   "value": 0.77,
+   "n": 600,
+   "seed": 0,
+   "source": "scripts/eval_station_features.py",
+   "status": "MEASURED",
+   "delta": "loss 0.138->0.770, quality 0.140->0.952"
+  },
+  {
+   "bar": "retrieval bar >= 0.75 @ clean-fire <= 0.05",
+   "cleanFire": 0.032,
+   "delta": "+0.26 over supplement-trained v7 (0.507-0.568)",
+   "label": "frozen sentinel retrieval",
+   "n": "4200/600",
+   "seed": "battery seed pinned (m0b-mass-balanced-v1 regen seed=0 for rerun rows)",
+   "source": "docs/DIAGNOSIS_QUALITY.md:10, retrained frozen thr 0.6 + 2-of-3",
+   "status": "BAR MET",
+   "value": 0.8
+  },
+  {
+   "bar": "votable top-1 >= 0.7",
+   "delta": "gap -0.033",
+   "label": "stage-2 LambdaRank votable-only top-1 (RERUN 2026-11-25 seed=0)",
+   "n": "2712",
+   "seed": 0,
+   "source": "docs/DIAGNOSIS_QUALITY.md Rerank section; input artifacts/stage2-oof.npz",
+   "status": "STRUCK (bar missed, max 2 variants, no silent revivals)",
+   "value": 0.667
+  },
+  {
+   "delta": "0.000 (T preserves argmax, Guo 2017)",
+   "label": "ranker V1 calibrated (T=0.168)",
+   "n": "2712/4200",
+   "seed": 0,
+   "source": "docs/DIAGNOSIS_QUALITY.md Rerank variants table",
+   "status": "STRUCK",
+   "value": 0.667
+  },
+  {
+   "delta": "-0.002/-0.003 (noise)",
+   "label": "ranker V2 truncation_level 5->2",
+   "n": "2712/4200",
+   "seed": 0,
+   "source": "docs/DIAGNOSIS_QUALITY.md Rerank variants table",
+   "status": "STRUCK",
+   "value": 0.665
+  },
+  {
+   "bar": "risk <= 0.3",
+   "coverage": 0.111,
+   "kCovered": 74,
+   "label": "meta-gate scoped point (selective accuracy)",
+   "lowCI95": 0.633,
+   "n": 665,
+   "seed": "fit non-held n=2678, verify held-5 (excluded machines ASM1/ASM2/B7P/B9/C6)",
+   "source": "artifacts/gate-meta.json verify; docs/DIAGNOSIS_QUALITY.md Meta-gate refit; docs/GATE_REOPENING_JOURNAL.md",
+   "status": "SERVE (scoped, opt-in diagnose_incident(meta_gate=...))",
+   "value": 0.743
+  },
+  {
+   "coverage": 0.0,
+   "label": "served Platt gate (rank_nodes margins)",
+   "n": 665,
+   "seed": "served refit 2026-12-01, scripts/fit_calibration.py",
+   "source": "artifacts/calibration.json (tau=Infinity, verdict RE-PICK-or-RE-SCOPE)",
+   "status": "CLOSED (tau=+inf, best served slice acc 0.232 << 0.7)",
+   "tau": "+inf",
+   "value": "abstain-all multi-node"
+  },
+  {
+   "composedTruePooledCoverage": 0.016,
+   "coverage": 0.02,
+   "covered": "8/400",
+   "label": "selective E2E gate-conditional (WITHDRAWN teacher tau=0.739)",
+   "n": 400,
+   "seed": "seeds 0+1, n=400 (s0 3/200 @ 0.333; s1 5/200 @ 0.800)",
+   "source": "docs/DIAGNOSIS_QUALITY.md Measured selective E2E (66); artifacts/e2e-selective-n200-s0/s1.json",
+   "status": "SUPERSEDED operating point - do not serve",
+   "value": 0.625,
+   "wilsonCI95": "0.31-0.86"
+  },
+  {
+   "label": "end-to-end pooled top-1 (frozen sentinel + stage-2)",
+   "n": "4200 pooled",
+   "seed": 0,
+   "source": "docs/DIAGNOSIS_QUALITY.md End-to-end pooled (old pooled bar >= 0.5 NOT MET, superseded by decomposed bars)",
+   "status": "BELOW old bar (kept for lineage only)",
+   "value": "0.432-0.436"
+  },
+  {
+   "cleanFire": 1.0,
+   "f1Pointwise": 0.113,
+   "label": "SWAT-2015 frozen detector head, segment hit",
+   "latencyMedian": "0 ticks (0 s)",
+   "n": "35 segments / 946719 ticks",
+   "seed": "deterministic, seed-free detector",
+   "source": "/tmp/sota-benchmark/SOTA_REPORT.md (Kaggle mirror v3, 26-channel stage-order mapping, frozen hyperparams)",
+   "status": "recall transfers, operating point does NOT (F1 0.11 vs 0.725, clean-fire 1.00 vs 0.032)",
+   "value": "35/35"
+  }
+ ]
+}
