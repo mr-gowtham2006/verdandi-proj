@@ -79,8 +79,9 @@ Fig.~\ref{fig:auc} shows the result. Five families are separable: breakdown at
 not: loss at 0.568 [0.543, 0.591] and quality at 0.547 [0.527, 0.569]. The
 intervals sit just above 0.5, which is what a classifier fitting noise looks
 like; they are not evidence of a weak but usable signal. A raw-window probe
-removes both the summary and the clean prefix: 180 ticks by eight channels per
-machine, z-scored inside the window, with no fault interval. Loss separability
+removes both the summary and the clean prefix: post-calibration window, 180
+ticks by eight channels per machine, z-scored, no fault interval; the five
+controls use 60 bins. Loss separability
 is 0.497 [0.475, 0.521] and quality 0.484 [0.461, 0.509], so the summaries are
 not hiding a signal. The same probe reaches 1.000 for breakdown, 0.73--0.76 for
 the amplitude families, and 0.982 for delay. Adding the accounting channels

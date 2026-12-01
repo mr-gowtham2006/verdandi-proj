@@ -1,12 +1,12 @@
 # Artifact — From Alarms to Origins
 
 This directory is the upload ready package for a Zenodo DOI. It contains the
-paper source, the vector figures and the scripts that regenerate every number.
+paper source, the vector figures and the scripts that regenerate Tables I--II and Figs. 2--4.
 
 ## What to upload
 
 Upload the **repository snapshot** (tag `paper-v1.0.0`) plus the generated
-artifacts below. Do **not** upload the 1.05 GB battery shards if the record size
+artifacts below. The tag is the release snapshot cited by the paper. Do **not** upload the 1.05 GB battery shards if the record size
 is a concern; the generator reproduces them.
 
 ```

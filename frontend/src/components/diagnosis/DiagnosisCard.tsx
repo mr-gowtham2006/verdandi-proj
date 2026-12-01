@@ -86,10 +86,10 @@ export function DiagnosisCard({
         </div>
         <div className="causal-card__chain-title">Cited claims (each carries packet evidence):</div>
         <ol className="causal-chain-list">
-          {card.claims.map((claim) => {
+          {card.claims.map((claim, i) => {
             const target = claimTargetMachine(packet, claim);
             return (
-              <li key={claim.evidence_id} className="causal-chain-node">
+              <li key={`${claim.evidence_id}-${i}`} className="causal-chain-node">
                 <div className="causal-node-pill">
                   <span className="causal-node-role">{claim.text}</span>
                   <span>{formatValue(claim.value)}</span>
