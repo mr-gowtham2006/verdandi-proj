@@ -293,7 +293,7 @@ The author asked for the valuable changes to be implemented, keeping the paper a
 | Literature claim | Bounded to “In the studies reviewed here…”. |
 | Genealogy corruption | Added the probability model: true station with probability `c`, otherwise uniform over 26. |
 | Table II | Added “Each family has 600 episodes.” |
-| Future work | Added sequence models, per-counter error models, and a served family classifier. |
+| Future work | Replaced the “Two problems remain” paragraph with a forward-looking Future Work subsection: second topology, realistic MES records, material-loss injection, independent seeds, sequence/graph model, served family classifier. Renamed “The remaining family” to “The timing lever”. |
 | Page count | 8 pages after trimming three low-value references and redundant prose. |
 
 Not applied: Springer/LNNS conversion (the supplied template is IEEE), first-person rewrite (not required), formal RQ list, literature comparison table, new GRU/graph baselines, independent generation seeds, physical material-loss injection. Those remain decisions or experiments, not wording fixes.

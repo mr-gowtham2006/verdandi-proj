@@ -27,13 +27,13 @@ ablation; if the ceiling does not move, it is not the constraint. The
 most-deviant test is a screen, not a verdict: delay is not most-deviant, yet a
 window model recovers it.
 
-Two problems remain: the plant is simulated, and the levers are demonstrated on
-one graph. The result should be repeated on a second topology and on a plant
-that records scrap, reject and quarantine at station granularity. If the claim
-is material loss rather than sensor validity, the loss fault must be injected as
-material loss, and the exporter gaps on the assembly path must be closed.
-Sequence models on the full window, per-counter error models with latency and
-background scrap, and a served family classifier are the next experiments.
+\subsection*{Future Work}
+The limitations in Section~\ref{sec:threats} define the next experiments: a
+second topology, realistic MES records with background scrap, missing scans and
+timestamp latency, physical material-loss injection, and 3--5 independent
+generation seeds. Two modelling extensions remain open: a full-window sequence
+or graph model, and a served family classifier so the delay head is no longer
+conditioned on the known family.
 
 The ceiling was what the record preserved; the fix was knowing which part of the
 record each fault lives in.
