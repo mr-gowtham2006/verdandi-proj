@@ -24,7 +24,7 @@ VERM, GREY, DARK = "#D55E00", "#999999", "#222222"
 
 plt.rcParams.update({
     "font.family": "serif",
-    "font.serif": ["Liberation Serif", "DejaVu Serif"],
+    "font.serif": ["Nimbus Roman", "Nimbus Roman No9 L", "Liberation Serif", "DejaVu Serif"],
     "font.size": 8,
     "axes.labelsize": 8,
     "axes.titlesize": 8,
@@ -50,7 +50,7 @@ def fig2():
     per = d["per_family_baseline"]
     order = sorted(per, key=per.get)
     vals = [per[k] for k in order]
-    fig, ax = plt.subplots(figsize=(3.45, 2.0))
+    fig, ax = plt.subplots(figsize=(3.35, 1.88))
     colors = [VERM if k in ("loss", "quality") else BLUE for k in order]
     bars = ax.bar(range(len(order)), vals, color=colors, width=0.72)
     ax.axhline(1 / 26, color=DARK, lw=0.7, ls=(0, (2, 2)))
@@ -76,21 +76,15 @@ def fig3():
     s = [d[k]["auc_sensor"] for k in order]
     a = [d[k]["auc_sensor_plus_accounting"] for k in order]
     x = np.arange(len(order))
-    fig, ax = plt.subplots(figsize=(3.45, 2.0))
+    fig, ax = plt.subplots(figsize=(3.35, 1.88))
     ax.bar(x - 0.19, s, 0.36, color=GREY, label="Sensors only")
     ax.bar(x + 0.19, a, 0.36, color=BLUE, label="+ station accounting")
     ax.axhline(0.5, color=DARK, lw=0.7, ls=(0, (2, 2)))
-    ax.text(2.55, 0.512, "chance", ha="center", va="bottom",
-            fontsize=6.2, color=DARK,
-            bbox=dict(fc="white", ec="none", pad=0.6))
     for i, (v, w) in enumerate(zip(s, a)):
-        if w - v > 0.05:
-            ax.annotate("", xy=(i + 0.19, w - 0.02), xytext=(i - 0.19, v + 0.02),
-                        arrowprops=dict(arrowstyle="->", lw=0.6, color=VERM))
         ax.text(i - 0.19, v + 0.012, f"{v:.2f}", ha="center", va="bottom",
-                fontsize=5.6, rotation=90)
+                fontsize=6.8)
         ax.text(i + 0.19, w + 0.012, f"{w:.2f}", ha="center", va="bottom",
-                fontsize=5.6, rotation=90)
+                fontsize=6.8)
     ax.set_xticks(x)
     ax.set_xticklabels(order, rotation=28, ha="right")
     ax.set_ylabel("Root-vs-other separability (AUC)")
@@ -111,7 +105,7 @@ def fig4():
             lr["exact"]["pooled"], lr["line"]["pooled"], lr["binary"]["pooled"]]
     keep = [False, True, True, True, False, True]
     colors = [BLUE if k else GREY for k in keep]
-    fig, ax = plt.subplots(figsize=(3.45, 2.0))
+    fig, ax = plt.subplots(figsize=(3.35, 1.88))
     bars = ax.bar(range(len(labels)), vals, color=colors, width=0.68)
     ax.axhline(base, color=DARK, lw=0.7, ls=(0, (2, 2)))
 
@@ -132,7 +126,7 @@ def fig4():
                Line2D([0], [0], color=DARK, ls=(0, (2, 2)), lw=0.7,
                       label=f"sensor-only ({base:.3f})"),
                Line2D([0], [0], color=VERM, ls=(0, (1, 2)), lw=0.7,
-                      label=f"perfect + per-family ({hv['station_perfamily_s0']['pooled']:.3f})")]
+                      label=f"per-family ref. ({hv['station_perfamily_s0']['pooled']:.3f})")]
     ax.legend(handles=handles, loc="upper left", frameon=False, ncol=2,
               fontsize=6.0, handlelength=1.3, columnspacing=1.0,
               borderaxespad=0.2)

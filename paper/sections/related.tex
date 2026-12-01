@@ -13,20 +13,17 @@ benchmarks is nearly solved at 98--100\% \cite{muhammad2026where}. A propagation
 benchmark re-evaluates eleven models on a harder task and finds a mean top-1 of
 0.21 and a best of 0.37 \cite{fang2026rethinking}. Evaluation
 protocols can inflate anomaly-detection scores without changing the underlying
-detector \cite{kim2022rigorous,fourure2021anomaly}. Benchmark critiques make the
-same point at the dataset level \cite{wu2021flawed,liu2024elephant,
-wenig2022timeeval}.
+detector \cite{kim2022rigorous}.
 
 Our candidate set is dense (all 26 machines are scored for every episode), so
-the retrieval stage is not the constraint we study. The constraint is whether
-the correct machine can be separated at all. That question is prior to
-reranking, and it is the one this paper measures.
+retrieval is not the constraint we study; the constraint is whether the correct
+machine can be separated at all. That question is this paper's.
 
 \subsection{Industrial root-cause analysis}
 Plant-wide fault-propagation analysis has long treated the process graph as the
 object that carries a disturbance from its origin to its symptoms
 \cite{yang2012progress}. Recent work learns that graph or its hierarchy
-\cite{dong2023hierarchical,jiang2024plantwide}, or attributes defects
+\cite{dong2023hierarchical}, or attributes defects
 counterfactually through a manufacturing environment
 \cite{srivastava2026counterfactual}. Causal primitives such as Granger
 predictability and transfer entropy are natural tools for the same job
@@ -38,9 +35,8 @@ violated on real data \cite{jonnalagedda2026where,reisach2021beware}.
 We tested the causal route directly. Onset-derived propagation features and
 raw-signal lagged transfer-entropy features each changed pooled top-1 by
 exactly zero. We report that as a bound on our implementation, not as evidence
-against the field: the onset set we used summarises the same information as the
-direction features already in the ranker, and a stronger causal estimator
-remains untested here.
+against the field: the onset set summarises the information already in the
+direction features, and a stronger estimator remains untested.
 
 \subsection{Observability, traceability and data work}
 A separate literature argues that data work, not model work, dominates failures
@@ -55,14 +51,13 @@ has a graph data model \cite{kuhn2021traceability}. Observability of machine
 learning systems is studied as a practice with gaps \cite{leest2025observability}.
 
 What this literature does not do is treat traceability as an experimental
-variable. The records are assumed to exist, or their absence is discussed
+variable: the records are assumed to exist, or their absence is discussed
 qualitatively. We vary the fraction of events that are correctly attributed and
-measure what survives. That is the experiment this paper contributes.
+measure what survives.
 
 \subsection{Digital twins and simulation-based evaluation}
 Simulation twins are validated instruments when their modelling cycle and
-verification are documented \cite{reed2021modelling,friederich2023validating,
-bitencourt2024verification}. The closest benchmark is HSU
+verification are documented \cite{reed2021modelling,friederich2023validating}. The closest benchmark is HSU
 TwinFlow, a living digital-twin benchmark for anomaly detection and diagnosis in
 cyber-physical production systems \cite{hranisavljevic2026twinflow}. It ships a
 material-flow graph as context for a diagnosis method; we found no
@@ -72,12 +67,8 @@ Tennessee Eastman \cite{downs1993plantwide} and the Secure Water Treatment
 the same limitation: the recorded variables are fixed by the dataset, and
 their labels are the injected fault or attack window, not a culprit asset.
 
-\subsection{Selective prediction and learned explainers}
-Selective classification trades coverage for risk \cite{geifman2017selective,
-geifman2019selectivenet}, and conformal risk control can certify the accepted
+\subsection{Selective prediction}
+Selective classification trades coverage for risk \cite{geifman2017selective}, and conformal risk control can certify the accepted
 set under exchangeability \cite{angelopoulos2024conformal}. We use a simple
 margin gate and report one operating point, not a guarantee.
 
-LLMs reach 99.4\% on localised faults but 76.5\% when faults propagate
-\cite{westermann2026contextualizing}; they address a different task and data,
-and are not a baseline.

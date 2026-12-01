@@ -1,93 +1,103 @@
-\section{The Missing Column: Per-Station Traceability}
+\section{Genealogy: The Missing Column}
 \label{sec:trace}
 
 \subsection{What the plant records}
-The twin already computed the information needed for traceability. Quality
+The twin already computed the information needed for quality genealogy: quality
 outcomes are keyed by producing station, lost units are known from material
-conservation, and suspect parts are held in a quarantine path. What the twin did
-not do was export these quantities as per-station observations. The ground truth
-knew the origin; the observation did not. Real plants do record this
-information: yield systems join process history to outcomes
+conservation, and suspect parts are held in a quarantine path. What it did not
+do was export these quantities as per-station observations. The ground truth
+knew the origin; the observation did not. Real plants do record
+this information: yield systems join process history to outcomes
 \cite{nakata2017bigdata,ide2025crossprocess}, and traceability has a graph data
-model \cite{kuhn2021traceability}, so the omission is a schema choice, not a
-physical limitation.
+model \cite{kuhn2021traceability}, so the omission is a schema choice.
 
 We add three episode-level counters, exported for every machine:
 \emph{lost}, the number of units dropped at that station; \emph{reject}, the
 number of rejects traced to the producing station; and \emph{defect}, the number
 of suspect units produced while a quality window is active at that station.
 Rejects are attributed only for the routed origins (the assembly and rework
-stations ASM2 and RWK0, and the line tails A9 and B9), because
-the twin's origin-scoped quality contract is preserved; the other stations can
-still receive rejects through the rework path, but their origin is not recorded.
-The counters add no random draws, so observation, state and throughput behaviour
-is bit-identical, and the replay digests of the twin are unchanged; the
-regression tests that pin those digests pass.
+stations ASM2 and RWK0, and the line tails A9 and B9), because the twin's
+origin-scoped quality contract is preserved; the other stations can still
+receive rejects through the rework path, but their origin is not recorded. The
+counters add no random draws, so observation, state and throughput behaviour is
+bit-identical, and the replay digests of the twin are unchanged; the regression
+tests that pin those digests pass.
+
+The three counters are not equally informative. At the root,
+\emph{defect} is non-zero in 91\% of quality episodes, \emph{lost} in 71\% of
+loss episodes, and \emph{reject} in only 3.3\% of quality episodes. The
+assembly/inspection path does not increment \emph{lost}, and the reject routing is
+narrow. We therefore report one strong counter, one partial counter and one
+nearly inert column, not three interchangeable channels.
 
 \subsection{Perfect attribution}
 With the counters, pooled top-1 rises from 0.4595 to 0.6638, a paired delta of
 +0.2043 (95\% CI [0.1907, 0.2183], 4,000 bootstrap resamples over episodes). The
-gain is concentrated where the diagnosis said it would be: loss rises from 0.138
-to 0.750 and quality from 0.140 to 0.913. Bias, drift, spike and delay move by
-less than 0.015, and breakdown moves from 0.887 to 0.912. Adding one model per
-family on top raises the pooled number to 0.6952 (Table~\ref{tab:families}).
-This is an upper bound: it assumes every event is attributed to the correct
-station and that a family-specific model is available. We report it as a bound,
-not as the result.
+gain is concentrated in quality, as the audit predicted: quality rises from
+0.140 to 0.913. Loss rises from 0.138 to 0.750, but that number is a perfect
+indicator when the counter fires and a miss when it does not: 0.71 of episodes
+have a non-zero root count, and the 0.29 without it stay at 0.138. The counter
+does not measure loss; it records a material loss event that the exporter
+misses on the assembly path.
+
+Adding one model per family on top raises the pooled number to 0.6952. This is a
+configuration score, not a bound: it assumes every event is attributed to the
+correct station and a family-specific model is available.
 
 \subsection{Realistic attribution}
-Perfect traceability is not a realistic assumption. Real manufacturing-execution-system (MES) data has missing
-scans, shared tools, rework and manual entries. We therefore degrade the
-observable before feature construction: we keep half of each station's events at
-the true station and scatter the other half uniformly over the 26 machines,
-including the true one.
+Perfect traceability is not a realistic assumption. Real
+manufacturing-execution-system (MES) data has missing scans, shared tools,
+rework and manual entries. We therefore degrade the observable before feature
+construction: we keep half of each station's events at the true station and
+scatter the other half uniformly over the 26 machines, including the true one.
 The total number of events is unchanged; only the attribution is corrupted. No
-battery regeneration is needed, and the perturbation is seeded.
+battery regeneration is needed, and the perturbation is seeded. Half of the
+events is a harsher condition than it sounds: root counts are one or two, so
+35\% of root-record episodes lose their record entirely, which makes 0.616
+conservative with respect to event retention.
 
-At 50\% correct attribution, pooled top-1 is 0.5607, a paired delta of +0.1012
-over the sensor-only ranker (95\% CI [0.0900, 0.1124]). Of the 4,200 episodes,
-525 improve and 100 worsen. Loss reaches 0.472 and quality 0.417, roughly three times
-their sensor-only values (3.4$\times$ and 3.0$\times$). Breakdown moves from 0.912 to 0.955; the difference is
-26 episodes and we do not interpret it. The other families are unchanged within
-noise. This is the number we lead with, and it is roughly half of the
-perfect-attribution gain.
+At 50\% correct attribution, pooled top-1 is 0.5607 for the genealogy arm, a
+paired delta of +0.1012 over the sensor-only ranker (95\% CI [0.0900, 0.1124]).
+Of the 4,200 episodes, 525 improve and 100 worsen. Quality reaches 0.417, three
+times its sensor-only value. Loss reaches 0.472, but the stale-hold lever is
+better for loss (0.872); genealogy is the quality lever. Breakdown is unchanged
+within noise (0.887 sensor-only, 0.955 at 50\%, 0.912 at exact attribution); we
+do not interpret the ordering.
 
-\emph{Replication.} A second configuration and draw (seed 1) give 0.4645
-sensor-only, 0.6631 with accounting (+0.1986 [0.1852, 0.2124]), and 0.5488 at
-50\%; loss/quality move 0.150/0.140 to 0.772/0.893. The station gain replicates; the 50\% gain is
-0.0843, below the original 0.1012 but still positive.
-
-Uniform scattering is the average-case corruption. Scattering mis-scans to
-topological neighbours instead gives 0.557, and a neighbour-only worst case gives
-0.541, so 0.5607 is optimistic by 0.004--0.020. Real mis-scans cluster on parts
-that look alike and on adjacent rework nodes, which is the regime the 0.541
-bound represents. The scatter dilutes counts but does not reassign identity, so
-0.541 is an upper bound on realistic mis-scans, not a lower bound.
+\subsection{The genealogy ladder}
+The two levers are complementary. A per-machine staleness feature lifts loss
+from 0.138 to 0.872 and pooled top-1 from 0.4595 to 0.5760. Genealogy alone
+lifts quality from 0.140 to 0.417 at 50\% attribution and pooled to 0.5607. The
+two together reach 0.686 at perfect attribution and \best{0.616} at 50\%
+attribution. The per-family-rerank configuration scores 0.6952. Loss
+and quality are moved by different representations; neither lever moves delay,
+and the delay head does not move loss or quality.
 
 \subsection{What the gain depends on}
-Fig.~\ref{fig:ladder} and Table~\ref{tab:families} give the degradation ladder.
-At 25\% attribution the advantage is gone: pooled 0.4760, loss 0.205, quality
-0.148. Aggregating the counts to the five line groups, which preserves totals
-but destroys station identity, recovers 0.5169; loss falls to 0.253 and quality
-to 0.305. Station identity, not event volume, is what the ranker uses. Using
-binary presence instead of counts reproduces exact performance: 0.6636 versus
-0.6638, a difference of one episode.
+Fig.~\ref{fig:ladder} and Table~\ref{tab:families} give the degradation ladder
+for the genealogy arm. At 25\% attribution the pooled advantage is nearly gone
+(0.4760), and loss (0.205) and quality (0.148) are close to their sensor-only
+values. Aggregating the counts to the five line groups,
+which preserves totals but destroys station identity, recovers 0.5169; loss
+falls to 0.253 and quality to 0.305. Station identity, not event volume, is
+what the ranker uses. Using binary presence instead of counts reproduces exact
+performance: 0.6636 versus 0.6638, a difference of one episode.
 
-That last result is an accurate description of the fix. The ranker is not
-inferring the fault from the magnitude of a count. It is reading which station
-had any accounting event. The observable is close to a station-level fault
-indicator, and the contribution is that this indicator was missing from the
-records, not that a model learned to infer it. We state this plainly because it bounds what the result means: any plant
-that can record scrap, reject or quarantine events at station granularity can
-reproduce the gain; a plant that cannot will not.
+The ranker is not inferring the fault from the magnitude of a count; it is
+reading which station had any accounting event. The observable is close to a station-level
+fault indicator, and the contribution is that this indicator was missing from
+the records. A plant that can record scrap, reject or quarantine at station
+granularity can reproduce the quality gain; a plant that cannot will not.
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig4_ladder.pdf}
-\caption{Pooled top-1 under six attribution regimes (4,200 episodes). Blue
-keeps station identity; grey loses it. The dashed line is the sensor-only
-baseline (0.460); the dotted line is the perfect-attribution, per-family upper
-bound (0.695). Binary presence matches exact counts.}
+\caption{Pooled top-1 under five attribution regimes plus the sensor-only
+baseline for the genealogy arm (4,200 episodes). Blue keeps station identity;
+grey aggregates it away (the sensor-only bar has no counters). Dashed: sensor-only
+baseline (0.460). Dotted: per-family reference (0.695). The y-axis starts at
+0.40. Binary presence matches exact counts; both print as 0.664 at three
+decimals.}
 \label{fig:ladder}
 \end{figure}
 
@@ -95,37 +105,49 @@ bound (0.695). Binary presence matches exact counts.}
 \centering
 \caption{Per-family results. ``Most dev.'' is the fraction of episodes in which
 the root is the most deviant machine on its dominant channel. AUC uses the
-injected fault window (upper bound). sensor is the 0.4595 ablation arm; the deployed 0.4579 ranker is not shown.
-50\% and exact add accounting at 50\% and perfect attribution;
-+PF adds per-family models (perfect-attribution bound).}
+injected fault window (upper bound). \emph{sensor} is the 0.4595 ablation arm;
+\emph{50\%} and \emph{exact} add genealogy at 50\% and perfect attribution;
+\emph{probe} is the designated single-signature diagnostic for that family
+(stale-hold for loss and quality, window model for delay, state for breakdown,
+raw window for amplitude). It is not the best arm: four probes sit below the
+sensor ranker, so the column is read per row. Top-1 columns are episode top-1;
+AUC and Most dev.\ are not. Pooled AUC is over all candidate rows.}
 \label{tab:families}
 \scriptsize
-\setlength{\tabcolsep}{2.2pt}
+\setlength{\tabcolsep}{2.0pt}
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
-Family & Regime & Most dev. & AUC & \multicolumn{4}{c}{Top-1} \\
-\cmidrule(lr){5-8}
- & & & & sensor & 50\% & exact & +PF \\
+Family & Regime & Most dev. & AUC & \multicolumn{3}{c}{Top-1} & Probe \\
+\cmidrule(lr){5-7}
+ & & & & sensor & 50\% & exact & \\
 \midrule
-breakdown & categorical & 1.00 & 1.000 & 0.887 & 0.955 & 0.912 & 0.975 \\
-bias & amplitude & 0.61 & 0.878 & 0.588 & 0.585 & 0.585 & 0.585 \\
-drift & amplitude & 0.54 & 0.818 & 0.562 & 0.570 & 0.572 & 0.582 \\
-spike & amplitude & 0.62 & 0.874 & 0.578 & 0.575 & 0.580 & 0.575 \\
-delay & timing & 0.06 & 0.981 & 0.323 & 0.352 & 0.335 & 0.433 \\
-loss & absent & 0.06 & 0.568 & 0.138 & 0.472 & 0.750 & 0.770 \\
-quality & absent & 0.04 & 0.547 & 0.140 & 0.417 & 0.913 & 0.952 \\
+breakdown & categorical & 1.00 & 1.000 & 0.887 & 0.955 & 0.912 & 1.000 \\
+bias & amplitude & 0.61 & 0.878 & 0.588 & 0.585 & 0.585 & 0.507 \\
+drift & amplitude & 0.54 & 0.818 & 0.562 & 0.570 & 0.572 & 0.320 \\
+spike & amplitude & 0.62 & 0.874 & 0.578 & 0.575 & 0.580 & 0.495 \\
+delay & timing & 0.06 & 0.981 & 0.323 & 0.352 & 0.335 & 0.875 \\
+loss & stale-hold & 0.06 & 0.568 & 0.138 & 0.472 & 0.750 & 0.872 \\
+quality & absent & 0.04 & 0.547 & 0.140 & 0.417 & 0.913 & 0.047 \\
 \midrule
-pooled & & & 0.818 & 0.460 & \best{0.561} & 0.664 & 0.695 \\
+pooled & & & 0.818 & 0.460 & \best{0.561} & 0.664 & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+Uniform scattering is the average-case corruption. Scattering mis-scans to
+topological neighbours instead gives 0.557, and a neighbour-only worst case
+gives 0.541, so 0.5607 is optimistic by 0.004--0.020. Real mis-scans cluster on
+parts that look alike and on adjacent rework nodes, which is the regime the
+0.541 bound represents. The counters are zero outside the root and in clean
+episodes, and are episode totals with no latency, so 0.5607 is an upper bound on
+a zero-background, retrospective observable, not a plant model.
+
 \subsection{The remaining family}
-Delay is the exception that the accounting fix does not address. It is
-separable with the fault interval (AUC 0.981), but the sensor-only ranker reaches
-0.323, 0.352 at 50\% attribution and 0.335 at exact attribution.
-The counters do not touch it because delay is not a material or quality event.
-The failure is in the timing path: the ranker sees onsets and direction, not the
-arrival shift that identifies the root. A per-family window model recovers the signal; a simple change-point baseline
-does not. We report delay as a modelling problem with an opt-in solution, not as
-an observability limit.
+Delay is the exception that neither the genealogy nor the validity fix
+addresses. It is separable with the fault interval (AUC 0.981), yet the ranker
+reaches 0.323, 0.352 at 50\% attribution and 0.335 at exact attribution; the
+counters do not touch it because delay is not a material or quality event. The
+failure is in the timing path: the ranker sees onsets, not the arrival shift
+that identifies the root. A per-family window model recovers the signal; a
+change-point baseline does not. We report delay as a modelling problem with an
+opt-in solution, not as an observability limit.

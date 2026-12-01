@@ -1,44 +1,34 @@
-\section{Why Traceback Fails: Four Signature Regimes}
+\section{Five Signature Regimes}
 \label{sec:regimes}
 
 \subsection{The spread is the finding}
-Fig.~\ref{fig:perfamily} reports pooled top-1 for the sensor-only ranker, split
-by fault family. The pooled number, 0.4595, hides a range from 0.140 to 0.887.
-Breakdown is nearly solved. Loss and quality are barely above the 3.8\% chance
-rate of a uniform guess over 26 machines. Any explanation of the ceiling has to
-explain both ends of this distribution, and any fix has to move the bottom
-without disturbing the top.
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig2_per_family.pdf}
-\caption{Per-family top-1 of the sensor-only ranker (4,200 episodes, seed 0).
-The dashed line is chance (1/26). Loss and quality are the two families that
-dominate the pooled error.}
-\label{fig:perfamily}
-\end{figure}
+The pooled top-1 of the sensor-only ranker, 0.4595, hides a per-family range
+from 0.140 to 0.887 (Table~\ref{tab:families}). Breakdown is nearly solved.
+Loss and quality are barely above the 3.8\% chance rate of a uniform guess over
+26 machines. Any explanation of the ceiling has to explain both ends of this
+distribution, and any fix has to move the bottom without disturbing the top.
 
 \subsection{The model is not the lever}
 Table~\ref{tab:baselines} places the ranker against six predictors that require
-no learning. A uniform random pick over 26 machines scores 0.039; the most
-frequent root per family scores 0.042; the latest alarm scores 0.096; the
-machine with the most down-time scores 0.179; the machine with the largest
-observation deviation scores 0.368. The full ranker reaches 0.460. The entire
-modelling stack (teacher, LambdaRank, onset features, identity indicators) buys
-0.092 over a one-line deviation heuristic. Three accounting counters, introduced
-later, buy 0.101.
+no learning and against the three representation arms. A uniform random pick
+scores 0.039; the family prior 0.042; the latest alarm 0.096; a topology
+heuristic 0.077; the most down-time 0.179; the largest observation deviation
+0.368. The full ranker reaches 0.460, so the entire modelling stack buys 0.092
+over a one-line deviation heuristic. A per-machine validity feature buys 0.116;
+genealogy at 50\% attribution buys 0.101; the two together buy 0.156.
 
 \begin{table}[!t]
 \centering
-\caption{Pooled top-1 of trivial predictors and the ranker on the same 4,200
-episodes. Deviation and down-time use the injected fault window; the last-alarm
-predictor uses the latest onset.}
+\caption{Pooled top-1 on the same 4,200 episodes. Deviation and down-time use
+the injected fault window; the last-alarm predictor uses the latest onset. The
+bottom four rows are the sensor ranker and the representation arms.}
 \label{tab:baselines}
+\small
 \begin{tabular}{@{}lr@{}}
 \toprule
-Predictor & Top-1 \\
+Predictor / arm & Top-1 \\
 \midrule
-Random (1/26) & 0.039 \\
+Random (1/26) & 0.038 \\
 Family prior (leave-fold-out) & 0.042 \\
 Last alarm & 0.096 \\
 Topology heuristic & 0.077 \\
@@ -46,18 +36,22 @@ Most down-time & 0.179 \\
 Most observation deviation & 0.368 \\
 \midrule
 Ranker, sensor-only & 0.460 \\
-Ranker, 50\% attribution & \best{0.561} \\
++ per-machine validity (loss) & 0.576 \\
++ genealogy at 50\% (quality) & 0.561 \\
++ validity + genealogy at 50\% & \best{0.616} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 The ablation record points the same way. Onset-derived causal features and
-raw-signal lagged transfer-entropy features each changed pooled top-1 by exactly
-zero (0.4579 to 0.4579); dropping the 26 machine identity columns changed it by
-+0.0016, within noise; and the combined arms stayed within 0.002 of the
-baseline. Two rerank variants reached 0.667
-and 0.665 votable top-1 against a 0.70 bar. The ranker already matches its teacher (0.667 vs.\
-0.654), so a better model over the same posteriors has little room.
+raw-signal lagged transfer-entropy features each changed pooled top-1 by zero
+(0.4579 to 0.4579); dropping the 26 identity columns changed it by +0.0016,
+within noise; and the combined arms stayed within 0.002 of the baseline. Two
+rerank variants reached 0.667 and 0.665 vote-level top-1 (the teacher's own
+metric, on which the teacher scores 0.654) against a 0.70 bar; those are not
+comparable to the 0.4595 pooled headline. The ranker already matches its teacher,
+so a better model over the same posteriors has little room. A model over the
+wrong representation cannot see the signature.
 
 \subsection{Separability: is the answer in the data?}
 Ablations tell us that models over the existing features do not help. They do
@@ -69,45 +63,49 @@ standard deviation, for eight channel families: observation, throughput, lagged
 throughput, dwell, current, wear state, down-run length, and the fraction of
 ticks in \textsc{down}. This gives 24 features per machine. A histogram
 gradient-boosted classifier is trained with three episode-grouped folds, and we
-report the area under the receiver-operating-characteristic (ROC) curve, i.e.\ the AUC, over all 26 candidate rows, with a 95\%
-episode-bootstrap interval. The fault interval is the injected one, so the
-result is an upper bound on separability given perfect timing, not a deployable
-score.
+report the area under the receiver operating characteristic (ROC) curve, i.e.\
+the AUC, over all 26 candidate rows, with a 95\% episode-bootstrap interval. The
+fault interval is the injected one, so the result is an upper bound on
+separability given perfect timing, not a deployable score.
 
 Fig.~\ref{fig:auc} shows the result. Five families are separable: breakdown at
-1.000, delay at 0.981, bias at 0.878, spike at 0.874, drift at 0.818. Two are
-not: loss at 0.568 [0.543, 0.591] and quality at 0.547 [0.527, 0.569]. The
-intervals sit just above 0.5, which is what a classifier fitting noise looks
-like; they are not evidence of a weak but usable signal. A raw-window probe
-removes both the summary and the clean prefix: post-calibration window, 180
-ticks by eight channels per machine, z-scored, no fault interval; the five
-controls use 60 bins. Loss separability
-is 0.497 [0.475, 0.521] and quality 0.484 [0.461, 0.509], so the summaries are
-not hiding a signal. The same probe reaches 1.000 for breakdown, 0.73--0.76 for
-the amplitude families, and 0.982 for delay. Adding the accounting channels
-leaves the five separable families unchanged and moves loss to 0.917 and
-quality to 0.994.
+1.000, delay at 0.981, bias at 0.878, spike at 0.874, drift at 0.818. Loss and
+quality are not: loss at 0.568 [0.543, 0.591] and quality at 0.547 [0.527,
+0.569]. The intervals sit just above 0.5, which is what a classifier fitting
+noise looks like. A raw-window probe removes both the summary and the clean
+prefix: post-calibration window, 180 ticks by eight channels per machine,
+z-scored, no fault interval; the five controls use 60 bins. Loss separability is
+0.497 [0.475, 0.521] and quality 0.484 [0.461, 0.509], so the summaries are not
+hiding a signal \emph{in that estimator}. The same probe reaches 1.000 for
+breakdown, 0.73--0.76 for the amplitude families, and 0.982 for delay. On the
+second configuration it gives 0.531 for loss and 0.510 for quality, near chance,
+and 0.862 top-1 for delay. Across the three estimators loss sits between 0.49
+and 0.57: at the edge of chance, not clearly above it.
+
+The blue bars add the three accounting channels. Every amplitude, timing and
+state family is unchanged, but loss rises from 0.568 to 0.916 and quality from
+0.547 to 0.994. The same 24 features separate the root once the producing station
+is written down, which is why genealogy is the quality lever.
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig3_separability.pdf}
 \caption{Root-versus-other separability by family, with the injected fault
 window (upper bound). Grey: sensor channels only. Blue: with the three
-per-station accounting channels. The dashed line is chance. Loss and quality
-are at chance without accounting and become separable with it; the other five
-families are unchanged.}
+per-station accounting channels. The dashed line is chance. Accounting leaves
+the five separable families unchanged and lifts loss and quality.}
 \label{fig:auc}
 \end{figure}
 
-\subsection{Four regimes}
-The separability results, the most-deviant rates and the deployed accuracy
-together identify four mechanisms (Table~\ref{tab:families}).
+\subsection{Five regimes}
+The separability results, the most-deviant rates, the stale-hold check and the
+deployed accuracy together identify five mechanisms (Table~\ref{tab:families}).
 
 \emph{Categorical.} Breakdown is the only family whose injected fault forces
-the root into \textsc{down}. The root is the most deviant machine in 100\% of episodes on the
-state and down-run channels, and in 0\% on the observation channel. Separability
-is 1.000 and deployed top-1 is 0.887. The ranker is reading a discrete
-transition, not a magnitude.
+the root into \textsc{down}. The root is the most deviant machine in 100\% of
+episodes on the state and down-run channels, and in 0\% on the observation
+channel. Separability is 1.000 and deployed top-1 is 0.887. The ranker is
+reading a discrete transition, not a magnitude.
 
 \emph{Amplitude.} Bias, drift and spike perturb the root's own observation. The
 root is the most deviant machine on that channel in 54--62\% of episodes, and
@@ -115,33 +113,28 @@ separability is 0.82--0.88, but deployed top-1 is only 0.56--0.59. Neighbouring
 machines move as the disturbance propagates, so the root is separable in
 principle but not uniquely so in the ranker's feature space.
 
+\emph{Stale-hold.} Loss replaces the origin's observation with its previous
+value. The root's stale fraction is maximal in 100\% of episodes, and a
+per-machine stale feature reaches 0.872 top-1; the deployed summary ranker
+reaches 0.138. The signal is a sensor-validity signature, the standard
+stuck-at/frozen check \cite{samy2011sensor,teh2020sensor,elhady2018sensor}. A
+mean/max/standard-deviation summary cannot express run length, and a flattened
+window classifier cannot construct it from 600 episodes. The failure was the
+representation, not the record.
+
 \emph{Timing.} Delay adds cycle steps at the root. Given the fault interval the
 root is highly separable (AUC 0.981), yet the root is the most deviant machine
 in only 6\% of episodes and its median deviation rank is 13th, exactly chance.
-The signature is in when machines respond, not in how far they move. A per-family raw-window model
-reaches top-1 0.875 for delay (0.865 with 60 bins), so the signal is exploitable
-when the model sees the full response shape. A simple change-point detector on
-dwell, throughput and observation reaches only 0.045, so the signal is not a
-single-channel step; the sensor-only ranker, which must estimate the interval
-from onsets and summarise it with direction features, reaches 0.323. This is a ranking and timing failure,
-not an observability failure; a per-family window model recovers it, and the
-default ranker does not. The head is not a free add-on: applied to the 600 delay
-episodes it lifts pooled top-1 from 0.4595 to about 0.538, and from 0.5607 to
-about 0.636 at 50\% attribution. For delay the ceiling is the model; for loss
-and quality it is the records.
+The signature is in when machines respond, not in how far they move. A
+per-family raw-window model reaches 0.875 (0.865 with 60 bins), so the signal is
+exploitable when the model sees the full response shape. A simple change-point
+detector on dwell, throughput and observation reaches only 0.045, so the signal
+is not a single-channel step. The sensor-only ranker reaches 0.323.
 
-\emph{Absent.} For loss and quality the root is the most deviant machine in 6\%
-and 4\% of episodes, against 3.8\% for a random pick. Separability is 0.568 and
-0.547. Deployed top-1 is 0.138 and 0.140. There is no machine-level signature in the telemetry to rank.
+\emph{Absent.} Quality leaves no station-level signature in the recorded
+channels. The root is the most deviant machine in 4\% of episodes, the stale
+check is 0.047, and separability is 0.547. Deployed top-1 is 0.140. The
+producing station is not recorded at the inspection point; genealogy is the
+only lever (Section~\ref{sec:trace}).
 
-\subsection{Severity explains the pooled number}
-The battery mixes two severity rungs. At caricature severity ($4.0\sigma$) four
-families are close to solved: spike 1.000, bias 1.000, drift 0.960, breakdown
-0.863. At incipient severity ($0.5\sigma$) the amplitude families collapse:
-spike 0.157, bias 0.177, drift 0.163. Pooled, caricature episodes score 0.631
-and incipient episodes 0.288, with 2,100 episodes per rung. The 0.4595 pooled
-figure is therefore an average of a near-solved regime and a deliberately
-subtle one. Loss and quality fail in both rungs (0.153/0.123 and 0.140/0.140),
-which rules out severity as the explanation for the absent regime. Delay is
-flat across rungs (0.303/0.343), consistent with a timing problem rather than an
-amplitude one.
+

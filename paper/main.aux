@@ -9,13 +9,8 @@
 \citation{muhammad2026where}
 \citation{fang2026rethinking}
 \citation{kim2022rigorous}
-\citation{fourure2021anomaly}
-\citation{wu2021flawed}
-\citation{liu2024elephant}
-\citation{wenig2022timeeval}
 \citation{yang2012progress}
 \citation{dong2023hierarchical}
-\citation{jiang2024plantwide}
 \citation{srivastava2026counterfactual}
 \citation{granger1969investigating}
 \citation{schreiber2000measuring}
@@ -31,12 +26,10 @@
 \citation{leest2025observability}
 \citation{reed2021modelling}
 \citation{friederich2023validating}
-\citation{bitencourt2024verification}
 \citation{hranisavljevic2026twinflow}
 \citation{downs1993plantwide}
 \citation{goh2017dataset}
 \citation{geifman2017selective}
-\citation{geifman2019selectivenet}
 \citation{angelopoulos2024conformal}
 \@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{2}{section.2}\protected@file@percent }
 \newlabel{sec:related}{{II}{2}{Related Work}{section.2}{}}
@@ -44,86 +37,84 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Industrial root-cause analysis}{2}{subsection.2.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Observability, traceability and data work}{2}{subsection.2.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Digital twins and simulation-based evaluation}{2}{subsection.2.4}\protected@file@percent }
-\citation{westermann2026contextualizing}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-E}}Selective prediction and learned explainers}{3}{subsection.2.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {III}Factory Twin and Diagnostic Pipeline}{3}{section.3}\protected@file@percent }
-\newlabel{sec:testbed}{{III}{3}{Factory Twin and Diagnostic Pipeline}{section.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Plant and episodes}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-E}}Selective prediction}{2}{subsection.2.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Factory Twin and Diagnostic Pipeline}{2}{section.3}\protected@file@percent }
+\newlabel{sec:testbed}{{III}{2}{Factory Twin and Diagnostic Pipeline}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Plant and episodes}{2}{subsection.3.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Observations}{3}{subsection.3.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Detection}{3}{subsection.3.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Traceback}{3}{subsection.3.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}What is fixed and what varies}{3}{subsection.3.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Why Traceback Fails: Four Signature Regimes}{3}{section.4}\protected@file@percent }
-\newlabel{sec:regimes}{{IV}{3}{Why Traceback Fails: Four Signature Regimes}{section.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Five Signature Regimes}{3}{section.4}\protected@file@percent }
+\newlabel{sec:regimes}{{IV}{3}{Five Signature Regimes}{section.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}The spread is the finding}{3}{subsection.4.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The diagnostic pipeline. Detection is frozen; traceback combines three evidence sources. The per-station accounting channels (orange) are the only component that changes between the sensor-only and traceability conditions.}}{4}{figure.1}\protected@file@percent }
-\newlabel{fig:pipeline}{{1}{4}{The diagnostic pipeline. Detection is frozen; traceback combines three evidence sources. The per-station accounting channels (orange) are the only component that changes between the sensor-only and traceability conditions}{figure.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Per-family top-1 of the sensor-only ranker (4,200 episodes, seed 0). The dashed line is chance (1/26). Loss and quality are the two families that dominate the pooled error.}}{4}{figure.2}\protected@file@percent }
-\newlabel{fig:perfamily}{{2}{4}{Per-family top-1 of the sensor-only ranker (4,200 episodes, seed 0). The dashed line is chance (1/26). Loss and quality are the two families that dominate the pooled error}{figure.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}The model is not the lever}{4}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}The model is not the lever}{3}{subsection.4.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The diagnostic pipeline. Detection is frozen; traceback combines three evidence sources. The per-station accounting channels (orange) are the only component that changes between the sensor-only and traceability conditions. Delay faults can route to an opt-in per-family head; the default ranker is unchanged.}}{4}{figure.1}\protected@file@percent }
+\newlabel{fig:pipeline}{{1}{4}{The diagnostic pipeline. Detection is frozen; traceback combines three evidence sources. The per-station accounting channels (orange) are the only component that changes between the sensor-only and traceability conditions. Delay faults can route to an opt-in per-family head; the default ranker is unchanged}{figure.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Pooled top-1 on the same 4,200 episodes. Deviation and down-time use the injected fault window; the last-alarm predictor uses the latest onset. The bottom four rows are the sensor ranker and the representation arms.}}{4}{table.1}\protected@file@percent }
+\newlabel{tab:baselines}{{I}{4}{Pooled top-1 on the same 4,200 episodes. Deviation and down-time use the injected fault window; the last-alarm predictor uses the latest onset. The bottom four rows are the sensor ranker and the representation arms}{table.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Separability: is the answer in the data?}{4}{subsection.4.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Pooled top-1 of trivial predictors and the ranker on the same 4,200 episodes. Deviation and down-time use the injected fault window; the last-alarm predictor uses the latest onset.}}{4}{table.1}\protected@file@percent }
-\newlabel{tab:baselines}{{I}{4}{Pooled top-1 of trivial predictors and the ranker on the same 4,200 episodes. Deviation and down-time use the injected fault window; the last-alarm predictor uses the latest onset}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Five regimes}{4}{subsection.4.4}\protected@file@percent }
+\citation{samy2011sensor}
+\citation{teh2020sensor}
+\citation{elhady2018sensor}
 \citation{nakata2017bigdata}
 \citation{ide2025crossprocess}
 \citation{kuhn2021traceability}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Root-versus-other separability by family, with the injected fault window (upper bound). Grey: sensor channels only. Blue: with the three per-station accounting channels. The dashed line is chance. Loss and quality are at chance without accounting and become separable with it; the other five families are unchanged.}}{5}{figure.3}\protected@file@percent }
-\newlabel{fig:auc}{{3}{5}{Root-versus-other separability by family, with the injected fault window (upper bound). Grey: sensor channels only. Blue: with the three per-station accounting channels. The dashed line is chance. Loss and quality are at chance without accounting and become separable with it; the other five families are unchanged}{figure.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Four regimes}{5}{subsection.4.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Severity explains the pooled number}{5}{subsection.4.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {V}The Missing Column: Per-Station Traceability}{5}{section.5}\protected@file@percent }
-\newlabel{sec:trace}{{V}{5}{The Missing Column: Per-Station Traceability}{section.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Root-versus-other separability by family, with the injected fault window (upper bound). Grey: sensor channels only. Blue: with the three per-station accounting channels. The dashed line is chance. Accounting leaves the five separable families unchanged and lifts loss and quality.}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:auc}{{2}{5}{Root-versus-other separability by family, with the injected fault window (upper bound). Grey: sensor channels only. Blue: with the three per-station accounting channels. The dashed line is chance. Accounting leaves the five separable families unchanged and lifts loss and quality}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Genealogy: The Missing Column}{5}{section.5}\protected@file@percent }
+\newlabel{sec:trace}{{V}{5}{Genealogy: The Missing Column}{section.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}What the plant records}{5}{subsection.5.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Perfect attribution}{5}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Realistic attribution}{5}{subsection.5.3}\protected@file@percent }
 \citation{angelopoulos2024conformal}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Realistic attribution}{6}{subsection.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}What the gain depends on}{6}{subsection.5.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}The remaining family}{6}{subsection.5.5}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Pooled top-1 under six attribution regimes (4,200 episodes). Blue keeps station identity; grey loses it. The dashed line is the sensor-only baseline (0.460); the dotted line is the perfect-attribution, per-family upper bound (0.695). Binary presence matches exact counts.}}{6}{figure.4}\protected@file@percent }
-\newlabel{fig:ladder}{{4}{6}{Pooled top-1 under six attribution regimes (4,200 episodes). Blue keeps station identity; grey loses it. The dashed line is the sensor-only baseline (0.460); the dotted line is the perfect-attribution, per-family upper bound (0.695). Binary presence matches exact counts}{figure.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Per-family results. ``Most dev.'' is the fraction of episodes in which the root is the most deviant machine on its dominant channel. AUC uses the injected fault window (upper bound). sensor is the 0.4595 ablation arm; the deployed 0.4579 ranker is not shown. 50\% and exact add accounting at 50\% and perfect attribution; +PF adds per-family models (perfect-attribution bound).}}{6}{table.2}\protected@file@percent }
-\newlabel{tab:families}{{II}{6}{Per-family results. ``Most dev.'' is the fraction of episodes in which the root is the most deviant machine on its dominant channel. AUC uses the injected fault window (upper bound). sensor is the 0.4595 ablation arm; the deployed 0.4579 ranker is not shown. 50\% and exact add accounting at 50\% and perfect attribution; +PF adds per-family models (perfect-attribution bound)}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Pooled top-1 under five attribution regimes plus the sensor-only baseline for the genealogy arm (4,200 episodes). Blue keeps station identity; grey aggregates it away (the sensor-only bar has no counters). Dashed: sensor-only baseline (0.460). Dotted: per-family reference (0.695). The y-axis starts at 0.40. Binary presence matches exact counts; both print as 0.664 at three decimals.}}{6}{figure.3}\protected@file@percent }
+\newlabel{fig:ladder}{{3}{6}{Pooled top-1 under five attribution regimes plus the sensor-only baseline for the genealogy arm (4,200 episodes). Blue keeps station identity; grey aggregates it away (the sensor-only bar has no counters). Dashed: sensor-only baseline (0.460). Dotted: per-family reference (0.695). The y-axis starts at 0.40. Binary presence matches exact counts; both print as 0.664 at three decimals}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}The genealogy ladder}{6}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}What the gain depends on}{6}{subsection.5.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Per-family results. ``Most dev.'' is the fraction of episodes in which the root is the most deviant machine on its dominant channel. AUC uses the injected fault window (upper bound). \emph  {sensor} is the 0.4595 ablation arm; \emph  {50\%} and \emph  {exact} add genealogy at 50\% and perfect attribution; \emph  {probe} is the designated single-signature diagnostic for that family (stale-hold for loss and quality, window model for delay, state for breakdown, raw window for amplitude). It is not the best arm: four probes sit below the sensor ranker, so the column is read per row. Top-1 columns are episode top-1; AUC and Most dev.\ are not. Pooled AUC is over all candidate rows.}}{6}{table.2}\protected@file@percent }
+\newlabel{tab:families}{{II}{6}{Per-family results. ``Most dev.'' is the fraction of episodes in which the root is the most deviant machine on its dominant channel. AUC uses the injected fault window (upper bound). \emph {sensor} is the 0.4595 ablation arm; \emph {50\%} and \emph {exact} add genealogy at 50\% and perfect attribution; \emph {probe} is the designated single-signature diagnostic for that family (stale-hold for loss and quality, window model for delay, state for breakdown, raw window for amplitude). It is not the best arm: four probes sit below the sensor ranker, so the column is read per row. Top-1 columns are episode top-1; AUC and Most dev.\ are not. Pooled AUC is over all candidate rows}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}The remaining family}{6}{subsection.5.6}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {VI}Selective Prediction}{6}{section.6}\protected@file@percent }
 \newlabel{sec:selective}{{VI}{6}{Selective Prediction}{section.6}{}}
+\citation{samy2011sensor}
+\citation{zhang2021integrated}
 \citation{goh2017dataset}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Threats to Validity}{7}{section.7}\protected@file@percent }
+\newlabel{sec:threats}{{VII}{7}{Threats to Validity}{section.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Discussion and Conclusion}{7}{section.8}\protected@file@percent }
 \bibstyle{IEEEtran}
 \bibdata{references}
 \bibcite{muhammad2026where}{1}
 \bibcite{fang2026rethinking}{2}
-\@writefile{toc}{\contentsline {section}{\numberline {VII}Threats to Validity}{7}{section.7}\protected@file@percent }
-\newlabel{sec:threats}{{VII}{7}{Threats to Validity}{section.7}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VIII}Discussion and Conclusion}{7}{section.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{References}{7}{section*.1}\protected@file@percent }
 \bibcite{dekleer1987diagnosing}{3}
 \bibcite{kim2022rigorous}{4}
-\bibcite{fourure2021anomaly}{5}
-\bibcite{wu2021flawed}{6}
-\bibcite{liu2024elephant}{7}
-\bibcite{wenig2022timeeval}{8}
-\bibcite{yang2012progress}{9}
-\bibcite{dong2023hierarchical}{10}
-\bibcite{jiang2024plantwide}{11}
-\bibcite{srivastava2026counterfactual}{12}
-\bibcite{granger1969investigating}{13}
-\bibcite{schreiber2000measuring}{14}
-\bibcite{pham2024causal}{15}
-\bibcite{jonnalagedda2026where}{16}
-\bibcite{reisach2021beware}{17}
-\bibcite{sambasivan2021data}{18}
-\bibcite{sculley2015hidden}{19}
-\bibcite{nakata2017bigdata}{20}
-\bibcite{ide2025crossprocess}{21}
-\bibcite{miyaguchi2025wafer}{22}
-\bibcite{kuhn2021traceability}{23}
-\bibcite{leest2025observability}{24}
-\bibcite{reed2021modelling}{25}
-\bibcite{friederich2023validating}{26}
-\bibcite{bitencourt2024verification}{27}
-\bibcite{hranisavljevic2026twinflow}{28}
-\bibcite{downs1993plantwide}{29}
-\bibcite{goh2017dataset}{30}
-\bibcite{geifman2017selective}{31}
-\bibcite{geifman2019selectivenet}{32}
-\bibcite{angelopoulos2024conformal}{33}
-\bibcite{westermann2026contextualizing}{34}
+\bibcite{yang2012progress}{5}
+\bibcite{dong2023hierarchical}{6}
+\bibcite{srivastava2026counterfactual}{7}
+\bibcite{granger1969investigating}{8}
+\bibcite{schreiber2000measuring}{9}
+\bibcite{pham2024causal}{10}
+\bibcite{jonnalagedda2026where}{11}
+\bibcite{reisach2021beware}{12}
+\bibcite{sambasivan2021data}{13}
+\bibcite{sculley2015hidden}{14}
+\bibcite{nakata2017bigdata}{15}
+\bibcite{ide2025crossprocess}{16}
+\bibcite{miyaguchi2025wafer}{17}
+\bibcite{kuhn2021traceability}{18}
+\bibcite{leest2025observability}{19}
+\bibcite{reed2021modelling}{20}
+\bibcite{friederich2023validating}{21}
+\bibcite{hranisavljevic2026twinflow}{22}
+\bibcite{downs1993plantwide}{23}
+\bibcite{goh2017dataset}{24}
+\bibcite{geifman2017selective}{25}
+\bibcite{angelopoulos2024conformal}{26}
+\bibcite{samy2011sensor}{27}
+\bibcite{teh2020sensor}{28}
+\bibcite{elhady2018sensor}{29}
+\bibcite{zhang2021integrated}{30}
+\@writefile{toc}{\contentsline {section}{References}{8}{section*.1}\protected@file@percent }
 \gdef \@abspage@last{8}

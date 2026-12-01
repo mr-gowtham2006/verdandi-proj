@@ -46,14 +46,20 @@ Target: IEEE conference, ICPHM/ETFA-class, 6–8 pages. PHM 2027 is the backup.
 | Binary presence | 0.6636 | `leakage-robustness.json` |
 | End-to-end incl. detection | 0.432–0.436 | repo ledger (needs-rerun) |
 | Loss / quality | 0.138/0.140 → 0.472/0.417 (50%) → 0.750/0.913 (exact) | JSONs |
+| Loss, sensor validity | 0.138 → **0.872** (per-machine stale-hold) | `artifacts/stale-ablation.json` |
+| Stale-hold probe | loss 0.870/0.858; quality 0.047/0.033 | `probes/domain_expert_stale_probe.py` |
+| Combined 50% (validity + genealogy) | **0.6160** (loss 0.870, quality 0.388) | `artifacts/stale-50.json` |
+| Combined perfect attribution | 0.6860 | `artifacts/stale-ablation.json` |
 | Separability (loss/quality) | 0.568 / 0.547 at n=600 | `separability.json` |
-| Delay | 0.323 sensor-only; 0.433 with per-family | Table II |
+| Delay | 0.323 sensor-only; 0.875 per-family window | Table II |
 | Selective gate | 0.611 coverage @ 0.303 risk (reproduced) | `verify_headline.py` |
 | Severity | 0.631 caricature / 0.288 incipient (n=2,100 each) | ledger + re-derivation |
 
-**Lead with 0.5607.** 0.6952 is labelled an upper bound in the abstract, §I,
-§V and Table II. End-to-end is 0.432–0.436 and is stated in the abstract and
-§III so stage-2 and system numbers are not conflated.
+**Lead with 0.616** (validity + genealogy at 50% attribution); 0.5607 is the
+genealogy-only result. 0.6952 is labelled an upper bound in the abstract, §I,
+§V and Table II. End-to-end is 0.432–0.436 and is stated in §III so stage-2,
+component and system numbers are not conflated. Loss is reported as a
+sensor-validity result, not material-loss inference.
 
 ---
 
@@ -295,3 +301,30 @@ check/format and the delay/station/golden tests (7 + 1 passed).
 
 Pending at the time this section was written; see `review_domain_expert.md`
 when it lands.
+
+---
+
+## 7. Post-review revision (2026-12-01): the stale-hold finding
+
+The domain review found that the twin injects `loss` as a sample-and-hold
+(`src/twin.py:1023`), not as material loss. The paper's claim that loss was
+unrecorded was therefore false for the recorded channel. The revision keeps the
+genealogy story for quality and adds a measured validity lever for loss.
+
+| Arm | Pooled top-1 | Loss | Quality |
+|---|---:|---:|---:|
+| Sensor-only | 0.4595 | 0.138 | 0.140 |
+| + per-machine staleness | 0.5760 | **0.872** | 0.147 |
+| + genealogy at 50% | 0.5607 | 0.472 | 0.417 |
+| + validity + genealogy at 50% | **0.6160** | 0.870 | 0.388 |
+
+- Stale-hold probe: loss 0.870 / second configuration 0.858; quality 0.047/0.033.
+- Freshness feature: `scripts/eval_stale_features.py`; tests in
+  `tests/test_stale_features.py`; artifacts `artifacts/stale-ablation.json`,
+  `artifacts/stale-50.json`, `paper_workspace/probes/stale_probe.json`.
+- The paper now reports loss as sensor validity, not material loss; quality as
+  the genealogy case; delay as a timing case. The 0.6952 number is a
+  per-family configuration score, not an upper bound.
+- Review fixes: corrected the breakdown episode arithmetic, relabelled the
+  diagnostic column, disclosed the 50% operator's root-retention effect,
+  harmonised the three loss AUCs, and fixed the figure font sizes and captions.

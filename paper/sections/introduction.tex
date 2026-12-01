@@ -2,11 +2,11 @@
 
 A machine stops in the middle of a line. Its output buffer drains, the stations
 downstream starve one after another, and the buffers upstream fill until the
-feed machines block. By the time an operator looks at the screen, the plant is
-reporting a dozen alarms; the machine that started the cascade is one of them,
-but it is not the loudest and it is rarely the first one suspected. Rework
-loops and a shared material-handling fleet make the picture worse: the alarm at
-the assembly cell can be several process hops away from the fault.
+feed machines block. By then the plant reports a dozen alarms; the machine that
+started the cascade is one of them, but it is not the loudest and is rarely
+suspected first. Rework loops and a shared material-handling fleet make the
+picture worse: the alarm at the assembly cell can be several hops from the
+fault.
 
 This is the root-cause diagnosis problem, and it is not the detection problem.
 Detection asks whether something is wrong and is scored on windows, alarms and
@@ -14,80 +14,70 @@ false-alarm rates. Diagnosis asks which machine started it and is scored on
 top-$k$ over a candidate set. The two are often conflated. When diagnosis is
 benchmarked with a candidate set that already contains the fault, or with a
 retrieval step that is close to trivial, model changes look like the fix
-\cite{muhammad2026where}. On a deliberately hard,
-propagation-aware benchmark, eleven state-of-the-art models average 0.21 top-1
-and the best reaches 0.37 \cite{fang2026rethinking}. That number is a statement
-about the task as much as about the methods.
+\cite{muhammad2026where}. On a deliberately hard, propagation-aware benchmark,
+eleven state-of-the-art models average 0.21 top-1 and the best reaches 0.37
+\cite{fang2026rethinking}. That number is a statement about the task as much as
+about the methods.
 
 We ask a narrower question. On a plant where the ground truth is known and
-detection is held fixed, is the limiting factor the model or the records? To
-answer it we use a 26-machine discrete-event twin with seven fault families,
-seeded injection, and free ground truth. The twin is not a claim about a
-particular factory. It is an instrument that lets us change one thing at a
-time: the diagnosis model, the candidate set, the evidence window, or the
-observability of the plant itself.
+detection is held fixed, is the limiting factor the model or the records? We use
+a 26-machine discrete-event twin with seven fault families, seeded injection,
+and free ground truth. The twin is not a claim about a particular factory. It is
+an instrument that lets us change one thing at a time: the diagnosis model, the
+candidate set, the evidence window, or what the plant records.
 
 Detection is not the bottleneck on this instrument. A frozen sentinel retrieves
 0.800 of faulted episodes at a 0.032 clean-fire rate over 4,200 fault and 600
-clean episodes. Traceback is. The pipeline, a per-episode teacher vote
-followed by a 26-way LambdaRank model, reaches 0.4595 stage-2 pooled top-1. That is
-0.092 above a one-line heuristic that simply picks the most deviant machine,
-and six ablation arms move the number by at most 0.002. Machine identity, causal features and wider candidate sets fail to move the
-ceiling; rerankers and separate family detector heads help, but not enough.
+clean episodes. Traceback is. The traceback pipeline, a per-episode teacher vote
+followed by a 26-way LambdaRank model, reaches 0.4595 stage-2 pooled top-1 in
+its identity-free ablation arm (0.4579 deployed; the difference is within
+noise). That is 0.092 above a one-line heuristic that simply picks the most
+deviant machine, and six ablation arms that each change one evidence source move the
+number by at most 0.002. Machine identity, wider candidate sets, causal
+features and rerankers all fail to move the ceiling.
 
-The reason is not that the problem is hard in the usual sense. It is that for
-some faults the answer is not in the telemetry. We measure root-versus-other
-separability with a supervised classifier over per-machine deviation features,
-grouped by episode. The seven families fall into four regimes. Breakdown is
-\emph{categorical}: the injected fault forces the root into \textsc{down}, and
-separability is perfect. Bias, drift and spike are \emph{amplitude} faults: the
-root's own sensor moves, separability is 0.82--0.88, but neighbouring machines
-move too. Delay is a \emph{timing} fault: given the fault interval, the root is
-highly separable (0.981), yet the sensor-only ranker, which must estimate the
-interval from onsets, reaches only 0.323. Loss and quality are \emph{absent}:
-the root is the most deviant machine in 4--6\% of episodes, against 3.8\% for a
-random pick, and separability is 0.568 and 0.547, at chance. No ranker, feature set or
-calibration we tested recovers a distinction the telemetry does not contain.
+We began with a traceability hypothesis: the plant does not record which station
+produced a scrap, a reject or a defect, so the ranker cannot separate the root
+from its victims. The audit showed that this is true for one family, but that
+the general failure is \emph{representational}: each family's signature lives in
+a different part of the record, and a feature set tuned to amplitude misses it.
+The seven families fall into five regimes. \emph{Categorical}: breakdown forces
+the root \textsc{down} and is read from the state channel (0.887).
+\emph{Amplitude}: bias, drift and spike move the root's own observation but
+propagate to neighbours (0.56--0.59). \emph{Stale-hold}: loss replaces the
+origin's sample with its previous value; mean/max/standard-deviation summaries
+cannot express run length (0.138), a per-machine staleness feature can (0.872).
+\emph{Timing}: delay adds cycle steps; onsets reach 0.323, a window model 0.875.
+\emph{Absent}: quality leaves no station-level signature (0.140); genealogy is
+the only lever (0.417 at 50\% attribution). Section~\ref{sec:regimes} gives the
+evidence for each.
 
-The fix is a data-engineering change, not a modelling one. Real plants record
-which station produced scrap, a reject or a suspect unit; the twin computed
-these quantities internally but did not export them. We add three per-station
-accounting counters (units lost, rejects traced to the producing station, and
-defect suspects produced during a quality window) as episode-level channels.
-They add no random draws, and the replay digests of the twin are unchanged.
-Under perfect attribution, pooled top-1 rises from 0.4595 to 0.6638. Under a
-realistic regime in which only 50\% of events are attributed to the correct
-station and the rest are scattered, it reaches 0.5607 (+0.1012, 95\% CI
-[0.0900, 0.1124]), and the two failing families rise from 0.138/0.140 to
-0.472/0.417. A degradation ladder shows what the gain depends on. At 25\%
-attribution the advantage is gone (0.4760); aggregating counts to the line
-level, which destroys station identity, recovers only 0.5169; using binary
-presence instead of counts reproduces exact performance (0.6636 vs 0.6638).
-The observable is therefore close to a station-level fault indicator, not an
-inference from magnitudes.
-
-This paper makes three contributions.
+This paper makes five contributions.
 \begin{enumerate}
-\item A controlled decomposition on a 26-machine twin that holds detection
-fixed and evaluates traceback against six trivial baselines and six ablation
-arms. The entire modelling stack buys 0.092 over the strongest heuristic;
-the accounting channels buy 0.101, and 0.204 at exact attribution.
-\item A four-regime account of why traceback fails, with measured separability
-for every family and an explicit treatment of the two families whose signal is
-absent (loss, quality) and the one whose signal is present but unexploited
-(delay).
-\item A realistic-traceability evaluation of per-station accounting, including
-the degradation ladder and the negative result that binary presence equals
-exact counts. The main result is 0.5607 under 50\% attribution; 0.6952 is
-an upper bound under perfect attribution and per-family models, and we label it
-as such.
+\item A representation audit that separates five signature regimes and three
+levers: sensor validity for loss, genealogy for quality, and timing for delay.
+Each is strongest on its own family; genealogy also lifts loss (0.472 at 50\%
+attribution), but validity dominates there (0.872).
+\item A per-machine staleness feature that lifts loss from 0.138 to 0.872 with
+no labels, no per-machine clean baseline, no fault interval and no MES work.
+\item A realistic genealogy result for quality: 0.140 to 0.417 at 50\% correct
+attribution (0.913 exact), with the degradation ladder and the finding that
+binary presence matches exact counts.
+\item A timing model for delay: 0.875 with a per-family window model against
+0.323 for the deployed ranker, and 0.045 for a change-point baseline.
+\item Combined, validity and genealogy reach 0.616 at 50\% attribution
+(genealogy alone 0.5607); perfect attribution reaches 0.686, against a 0.6952
+per-family configuration score.
 \end{enumerate}
 
 We do not claim a new algorithm, a state-of-the-art diagnosis result, or
-deployment on a real plant. The causal-feature result is a statement about our
-implementation, not a refutation of causal discovery. Section~\ref{sec:related}
-positions the work; Section~\ref{sec:testbed} describes the twin and the
-pipeline; Section~\ref{sec:regimes} diagnoses the failure; Section~\ref{sec:trace}
-introduces the accounting channels and the degradation ladder;
-Section~\ref{sec:selective} reports a selective-prediction operating point;
+deployment on a real plant. The loss lever detects the twin's stale-hold
+mechanism, which is a sensor fault, not material-loss inference. We did not
+exhaustively test model capacity: no sequence or graph model is trained on the
+full window, and the delay head is family-conditioned. The causal-feature result
+is a statement about our implementation, not a refutation of causal discovery.
+Section~\ref{sec:related} positions the work; Section~\ref{sec:testbed} describes
+the twin and the pipeline; Section~\ref{sec:regimes} diagnoses the five regimes;
+Section~\ref{sec:trace} introduces genealogy and the combined ladder;
+Section~\ref{sec:selective} reports a selective operating point;
 Section~\ref{sec:threats} states the threats to validity.

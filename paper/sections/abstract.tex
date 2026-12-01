@@ -1,21 +1,21 @@
 On a coupled factory line, the machine that raises the alarm is usually a
-victim. A breakdown at one station starves the stations downstream and blocks
-the buffers upstream, so the operator sees a chorus of alarms and no origin. We
-built a 26-machine discrete-event twin to separate detection from traceback and
-to control what the plant records. Detection is not the bottleneck: a frozen
-sentinel retrieves 0.800 of faulted episodes at a 0.032 clean-fire rate over
-4,200 fault and 600 clean episodes. Traceback is. On the 4,200 fault
-episodes, a 26-way ranker reaches 0.4595 stage-2 pooled top-1, only 0.092 above a
-one-line heuristic that picks the most deviant machine, and six
-ablation arms move it by at most 0.002. Loss and quality are
-not hard to model; they are unrecorded. For loss and quality faults,
-root-versus-other separability is 0.568 and 0.547, at chance (0.497 and
-0.484 for raw windows). Adding three
-per-station accounting counters (units lost, rejects, and defect suspects)
-raises stage-2 pooled top-1 to 0.5607 under 50\% correct attribution (+0.1012,
-95\% confidence interval (CI) [0.0900, 0.1124]) and lifts those families from 0.138/0.140 to
-0.472/0.417. Binary presence matches exact counts under perfect attribution
-(0.6636 vs 0.6638), so the gain comes from station identity, not magnitude; the
-perfect-attribution upper bound is 0.6952. End-to-end, including detection,
-scores 0.432--0.436. We close with an audit a plant can run before investing in
-a diagnosis model.
+victim. We built a 26-machine discrete-event twin to separate detection from
+traceback and to control what the plant records. Detection is not the bottleneck
+on this twin: at one operating point a frozen sentinel retrieves 0.800 of
+faulted episodes at a 0.032 clean-fire rate over 4,200 fault and 600 clean
+episodes. Traceback is. A 26-way ranker reaches 0.4595 post-detection (stage-2) pooled top-1
+(identity-free ablation; 0.4579 deployed), only 0.092 above a one-line deviation
+heuristic, and six ablation arms that each change one evidence source move it by at
+most 0.002. Adding the right representation moves it by 0.116. The failure is
+not one missing record: each family's signature lives elsewhere. Quality is not
+stamped with its producing station, so a per-machine stale check is near the
+0.038 chance rate (0.047); per-station genealogy lifts quality from 0.140 to
+0.417 at 50\% attribution. Loss is recorded as a frozen sensor: a per-machine
+staleness feature lifts loss from 0.138 to 0.872. Delay is recorded only in
+arrival order: a window model reaches 0.875 against 0.323. Combined, validity
+and genealogy reach 0.616 at 50\% attribution (genealogy alone 0.5607); perfect
+attribution reaches 0.686, against a 0.6952 per-family configuration score. All
+attribution numbers assume a zero-background observable, so 0.616 is optimistic;
+the 0.872 detects a frozen sensor, not a lost unit. Within
+those limits, the ceiling is what the record preserves and how the features
+represent it, not, on this instrument, model size.

@@ -1,0 +1,18 @@
+{
+ "note": "seed 0, strict per-machine stale-fraction argmax; no labels, no clean prefix, no fault interval. Second configuration (seed 1): loss 0.858, quality 0.033, produced by the same probe in the paper/seed2 worktree.",
+ "loss": {
+  "n": 600,
+  "strict_top1": 0.87,
+  "root_achieves_max": 1.0,
+  "top1_given_counter": 1.0,
+  "top1_without_counter": 0.5517,
+  "counter_availability": 0.71
+ },
+ "quality": {
+  "n": 600,
+  "strict_top1": 0.0467,
+  "root_achieves_max": 1.0,
+  "top1_without_counter": 0.0467,
+  "counter_availability": 0.0
+ }
+}

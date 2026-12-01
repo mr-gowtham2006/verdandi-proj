@@ -40,26 +40,6 @@ J.~de~Kleer and B.~C. Williams, ``Diagnosing multiple faults,'' \emph{Artificial
 S.~Kim, K.~Choi, H.-S. Choi, B.~Lee, and S.~Yoon, ``Towards a rigorous evaluation of time-series anomaly detection,'' in \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, vol.~36, no.~7, 2022, pp. 7194--7201. [Online]. Available: \url{https://doi.org/10.1609/aaai.v36i7.20680}
 \BIBentrySTDinterwordspacing
 
-\bibitem{fourure2021anomaly}
-\BIBentryALTinterwordspacing
-D.~Fourure, M.~U. Javaid, N.~Posocco, and S.~Tihon, ``Anomaly detection: How to artificially increase your {F1}-score with a biased evaluation protocol,'' in \emph{Machine Learning and Knowledge Discovery in Databases (ECML PKDD 2021), Applied Data Science Track}, 2021, pp. 3--18. [Online]. Available: \url{https://doi.org/10.1007/978-3-030-86514-6_1}
-\BIBentrySTDinterwordspacing
-
-\bibitem{wu2021flawed}
-\BIBentryALTinterwordspacing
-R.~Wu and E.~Keogh, ``Current time series anomaly detection benchmarks are flawed and are creating the illusion of progress,'' \emph{IEEE Transactions on Knowledge and Data Engineering}, vol.~35, no.~3, pp. 2421--2429, 2023. [Online]. Available: \url{https://doi.org/10.1109/TKDE.2021.3112126}
-\BIBentrySTDinterwordspacing
-
-\bibitem{liu2024elephant}
-\BIBentryALTinterwordspacing
-Q.~Liu and J.~Paparrizos, ``The elephant in the room: Towards a reliable time-series anomaly detection benchmark,'' in \emph{Advances in Neural Information Processing Systems 37 (NeurIPS 2024), Datasets and Benchmarks Track}, 2024. [Online]. Available: \url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/c3f3c690b7a99fba16d0efd35cb83b2c-Abstract-Datasets_and_Benchmarks_Track.html}
-\BIBentrySTDinterwordspacing
-
-\bibitem{wenig2022timeeval}
-\BIBentryALTinterwordspacing
-P.~Wenig, S.~Schmidl, and T.~Papenbrock, ``{TimeEval}: A benchmarking toolkit for time series anomaly detection algorithms,'' \emph{Proceedings of the VLDB Endowment}, vol.~15, pp. 3678--3681, 2022. [Online]. Available: \url{https://doi.org/10.14778/3554821.3554873}
-\BIBentrySTDinterwordspacing
-
 \bibitem{yang2012progress}
 \BIBentryALTinterwordspacing
 F.~Yang and D.~Xiao, ``Progress in root cause and fault propagation analysis of large-scale industrial processes,'' \emph{Journal of Control Science and Engineering}, vol. 2012, p. 478373, 2012. [Online]. Available: \url{https://doi.org/10.1155/2012/478373}
@@ -68,11 +48,6 @@ F.~Yang and D.~Xiao, ``Progress in root cause and fault propagation analysis of 
 \bibitem{dong2023hierarchical}
 \BIBentryALTinterwordspacing
 J.~Dong, K.~Cao, and K.~Peng, ``Hierarchical causal graph-based fault root cause diagnosis and propagation path identification for complex industrial process monitoring,'' \emph{IEEE Transactions on Instrumentation and Measurement}, vol.~72, pp. 1--11, 2023. [Online]. Available: \url{https://doi.org/10.1109/TIM.2023.3268464}
-\BIBentrySTDinterwordspacing
-
-\bibitem{jiang2024plantwide}
-\BIBentryALTinterwordspacing
-Q.~Jiang, W.~Wang, S.~Chen, C.~Pan, and W.~Zhong, ``Hierarchical fault root cause identification in plant-wide processes using distributed direct causality analysis,'' \emph{IEEE Transactions on Industrial Informatics}, vol.~20, pp. 3232--3241, 2024. [Online]. Available: \url{https://doi.org/10.1109/TII.2023.3301046}
 \BIBentrySTDinterwordspacing
 
 \bibitem{srivastava2026counterfactual}
@@ -150,11 +125,6 @@ S.~Reed, M.~L{\"o}fstrand, and J.~Andrews, ``Modelling cycle for simulation digi
 J.~Friederich and S.~Lazarova-Molnar, ``A framework for validating data-driven discrete-event simulation models of cyber-physical production systems,'' in \emph{2023 Winter Simulation Conference (WSC)}, 2023, pp. 2860--2871. [Online]. Available: \url{https://doi.org/10.1109/WSC60868.2023.10407382}
 \BIBentrySTDinterwordspacing
 
-\bibitem{bitencourt2024verification}
-\BIBentryALTinterwordspacing
-J.~Bitencourt, A.~Wooley, and G.~Harris, ``Verification and validation of digital twins: a systematic literature review for manufacturing applications,'' \emph{International Journal of Production Research}, vol.~63, pp. 342--370, 2025. [Online]. Available: \url{https://doi.org/10.1080/00207543.2024.2357741}
-\BIBentrySTDinterwordspacing
-
 \bibitem{hranisavljevic2026twinflow}
 \BIBentryALTinterwordspacing
 N.~Hranisavljevic, A.~Diedrich, L.~Moddemann, D.~Schaeffer, F.~Marek, I.~Pill, and O.~Niggemann, ``{HSU TwinFlow}: A living benchmark for evaluating anomaly detection and diagnosis methods in cyber-physical production systems using digital-twin-generated data,'' in \emph{37th International Conference on Principles of Diagnosis and Resilient Systems (DX 2026)}, ser. OpenAccess Series in Informatics, vol. 148, 2026, pp. 7:1--7:14. [Online]. Available: \url{https://doi.org/10.4230/OASIcs.DX.2026.7}
@@ -175,19 +145,25 @@ J.~Goh, S.~Adepu, K.~N. Junejo, and A.~Mathur, ``A dataset to support research i
 Y.~Geifman and R.~El-Yaniv, ``Selective classification for deep neural networks,'' in \emph{Advances in Neural Information Processing Systems 30 (NeurIPS 2017)}, 2017. [Online]. Available: \url{https://arxiv.org/abs/1705.08500}
 \BIBentrySTDinterwordspacing
 
-\bibitem{geifman2019selectivenet}
-\BIBentryALTinterwordspacing
-------, ``{SelectiveNet}: A deep neural network with an integrated reject option,'' in \emph{Proceedings of the 36th International Conference on Machine Learning (ICML 2019)}, 2019. [Online]. Available: \url{https://arxiv.org/abs/1901.09192}
-\BIBentrySTDinterwordspacing
-
 \bibitem{angelopoulos2024conformal}
 \BIBentryALTinterwordspacing
 A.~N. Angelopoulos, S.~Bates, A.~Fisch, L.~Lei, and T.~Schuster, ``Conformal risk control,'' in \emph{International Conference on Learning Representations (ICLR 2024)}, 2024. [Online]. Available: \url{https://arxiv.org/abs/2208.02814}
 \BIBentrySTDinterwordspacing
 
-\bibitem{westermann2026contextualizing}
+\bibitem{samy2011sensor}
 \BIBentryALTinterwordspacing
-T.~Westermann, F.~Gehlhoff, and A.~Fay, ``Contextualizing timed automata via knowledge graphs for agentic {LLM}-based fault diagnosis,'' \emph{IEEE Access}, vol.~14, pp. 110\,216--110\,233, 2026. [Online]. Available: \url{https://doi.org/10.1109/ACCESS.2026.3714676}
+I.~Samy, I.~Postlethwaite, and D.-W. Gu, ``Survey and application of sensor fault detection and isolation schemes,'' \emph{Control Engineering Practice}, vol.~19, no.~7, pp. 658--674, 2011. [Online]. Available: \url{https://doi.org/10.1016/j.conengprac.2011.03.002}
 \BIBentrySTDinterwordspacing
+
+\bibitem{teh2020sensor}
+\BIBentryALTinterwordspacing
+H.~Y. Teh, A.~W. Kempa-Liehr, and K.~I.-K. Wang, ``Sensor data quality: a systematic review,'' \emph{Journal of Big Data}, vol.~7, no.~1, p.~11, 2020. [Online]. Available: \url{https://doi.org/10.1186/s40537-020-0285-1}
+\BIBentrySTDinterwordspacing
+
+\bibitem{elhady2018sensor}
+N.~E. ElHady and J.~Provost, ``A systematic survey on sensor failure detection and fault-tolerance in ambient assisted living,'' \emph{Sensors}, vol.~18, no.~7, p. 1991, 2018.
+
+\bibitem{zhang2021integrated}
+J.~Zhang, W.~Luo, and Y.~Dai, ``Integrated diagnostic framework for process and sensor faults in chemical industry,'' \emph{Sensors}, vol.~21, no.~3, p. 822, 2021.
 
 \end{thebibliography}
