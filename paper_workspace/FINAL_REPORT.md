@@ -246,3 +246,52 @@ annotation. Those are not fixable by more probing.
 - `paper_workspace/probes/graph_baseline.py` → `graph_baseline.json`
 - `paper_workspace/probes/multiroot_check.py`
 - `paper/artifact/` — `CITATION.cff`, `zenodo.json`, `README.md`, `MANIFEST.sha256` (DOI ready to mint; no account used).
+
+---
+
+## 11. Independent reviews and what they changed
+
+### Paper-only reviewer (`review_paper_independent.md`)
+
+Gave **4.5/10**, borderline leaning weak reject on the version reviewed, with two
+"killer" objections:
+
+1. The paper's own delay head reaches 0.875 vs 0.323, which pools to about
+   0.538 sensor-only and 0.636 at 50% — i.e. the modelling fix is worth about as
+   much as the data intervention, contradicting "the ceiling was not the model."
+2. The 50% attribution operator scatters uniformly, leaving the root with a 27×
+   count advantage; it dilutes magnitude but never reassigns identity, so it
+   cannot distinguish a ranker reading station identity from one reading the
+   label. The original CI also excludes the replication's 50% delta (0.0843).
+
+Fixes applied: the delay result is now framed as a **second lever** (records for
+loss/quality, a timing model for delay), the paper states the pooled effect
+(0.538/0.636) explicitly, the conclusion says "the ceiling was observability for
+loss and quality; for delay it was the model," and the scatter caveat plus the
+topology-aware 0.541 bound are in §V-C. The 50% replication delta is reported as
+0.0843 vs 0.1012, not hidden.
+
+### Code/frontend auditor (`review_code_project.md`)
+
+Found **8 blocking defects**; all but one are fixed:
+
+| Defect | Status |
+|---|---|
+| Cited commit `1d6ade5` had no paper files | Fixed: paper merged to `main` via PR #53, tag `paper-v1.0.0` |
+| Second configuration not reproducible from the cited repo | Fixed: `--variant` generator patch on `main` (PR #54), seed-2 JSONs committed, summary reads local files |
+| Stale `MANIFEST.sha256` | Fixed: regenerated, 70 files verified |
+| SWaT result only in `/tmp` | Fixed: report/JSONs/scripts moved to `paper_workspace/probes/swat/` |
+| Multi-root script read the wrong key | Fixed: reads `strat.root_ids`; verified `['A0','B2']` |
+| ML page claimed "Delay 0.433" | Fixed: delay specialist card (0.875/0.87), replication line |
+| `/live` React duplicate-key errors | Fixed: `DiagnosisCard` key now `evidence_id-index`; 0 console errors |
+| Web service has no healthcheck | Open (low; ops only) |
+
+Global CI remains red for two pre-existing reasons unrelated to the paper:
+`docs-links` fails while downloading lychee (exit 22), and `lint-type` reports 51
+ruff errors in existing `src/`/`tests/` files. The paper's new files pass ruff
+check/format and the delay/station/golden tests (7 + 1 passed).
+
+### Domain-expert review
+
+Pending at the time this section was written; see `review_domain_expert.md`
+when it lands.
