@@ -1,0 +1,53 @@
+{
+  "T": 2.58,
+  "a": 0.2668068688529092,
+  "b": -1.7400287715920064,
+  "tau": Infinity,
+  "risk_target": 0.3,
+  "coverage": 0.0,
+  "verdict": "RE-PICK-or-RE-SCOPE",
+  "margin_def": "top1-top2 of T-scaled SERVED rank_nodes possibility probs via p^(1/T) renormalization (src.calibration_artifact.scaled_margin); fit on confirmed fault episodes through the serve-time evidence path; label = upstream path root == truth",
+  "fit": {
+    "n": 2678,
+    "held": "ASM1/ASM2/B7P/B9/C6",
+    "population": "detector-confirmed (2-of-3 @0.6) fault episodes with non-empty serve evidence",
+    "served_forced_top1_fit": 0.16206123973114264,
+    "served_forced_top1_held": 0.21503759398496242,
+    "tau_best_effort": 0.18645339449560477,
+    "tau_best_effort_train_risk": 0.8190255220417634,
+    "tau_best_effort_train_coverage": 0.321882001493652,
+    "best_slice_acc_train": 0.2318840579710145,
+    "gate_closed": true,
+    "inputs": {
+      "onsets": "artifacts/onsets.parquet",
+      "frozen_oof": "artifacts/frozen_oof.parquet",
+      "oof_identity": "artifacts/oof_identity.parquet"
+    },
+    "sha256": {
+      "onsets": "efe05cbd5573951ae14f9589bcd425d4e50afa570b19d80158046d95703f90b6",
+      "frozen_oof": "81650db7c4a14b7bc0beeed85761daa729c79f0e85b767e4162616df72a4d5e9",
+      "oof_identity": "c8542813deb6b84401b760766a0098b03de877c9eb442fd3e196b9c504299952"
+    },
+    "skipped": 857
+  },
+  "lineage_11_11": {
+    "T": 2.58,
+    "tau": 0.739,
+    "coverage": 0.337,
+    "risk": 0.3,
+    "n": 8945,
+    "source": "docs/DIAGNOSIS_QUALITY.md transfer row (teacher windows); SUPERSEDED \u2014 teacher margins do not transfer to the served rank_nodes space"
+  },
+  "verify": {
+    "slice": "exclude-held held-5 served episodes (rank_nodes margins)",
+    "n": 665,
+    "tau_applied": Infinity,
+    "coverage": 0.0,
+    "risk": 1.0,
+    "n_covered": 0,
+    "budget": 0.3,
+    "verdict": "RE-PICK-or-RE-SCOPE"
+  },
+  "scope_note": "Platt is monotone in margin (a>0) when shippable. No served operating point meets risk<=0.3 on the current battery, so the gate ships CLOSED (tau=+inf): every multi-node incident abstains via the existing low-confidence-calibrated card. Re-scope (stronger served ranker evidence) or re-pick only with fresh exclude-held evidence. Never serve the ranker tau=0.187 here (different space, Task 75).",
+  "code_version": "twin-2.5.0-topology-A"
+}

@@ -1,0 +1,1 @@
+{"fault_family": "breakdown", "incident_id": "det-7-190", "reason": "low-confidence-calibrated", "scope": "abstain_low_conf", "scores_source": "measured-z", "seed": 7, "trigger": 190, "via": "template"}

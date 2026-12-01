@@ -1,0 +1,11 @@
+{
+  "tau": Infinity,
+  "coverage": 0.0,
+  "risk": 1.0,
+  "n": 665,
+  "n_covered": 0,
+  "budget": 0.3,
+  "verdict": "RE-PICK-or-RE-SCOPE",
+  "served_episodes": 3343,
+  "skipped": 857
+}

@@ -3,7 +3,11 @@ import type { EpisodeCreated, FaultDraft, TickRow } from "./types";
 export function bridgeBase(): string {
   const q = new URLSearchParams(window.location.search).get("bridge");
   if (q !== null && q !== "") return q.replace(/\/$/, "");
-  return "";
+  const env = import.meta.env["VITE_BRIDGE_URL"];
+  if (typeof env === "string" && env !== "") return env.replace(/\/$/, "");
+  // Dev default: host browser reaches the published bridge port. Prod
+  // (nginx, same-origin) keeps "" — set VITE_BRIDGE_URL at build to change.
+  return import.meta.env.PROD ? "" : "http://localhost:8000";
 }
 
 export class EpisodeError extends Error {
@@ -56,16 +60,23 @@ export async function postEpisode(
   return body as EpisodeCreated;
 }
 
-export function openTickStream(base: string, episodeId: string, onTick: (row: TickRow) => void): () => void {
+export function openTickStream(
+  base: string,
+  episodeId: string,
+  onTick: (row: TickRow) => void,
+  onDrop?: () => void,
+): () => void {
   const src = new EventSource(`${base}/stream?episode_id=${encodeURIComponent(episodeId)}`);
   const onTickEvent = (ev: MessageEvent<string>): void => {
     try {
       const data: unknown = JSON.parse(ev.data);
       if (typeof data === "object" && data !== null && "step" in data && typeof data.step === "number") {
         onTick(data as TickRow);
+      } else {
+        onDrop?.();
       }
     } catch {
-      /* ignore malformed frames; cursor stays put */
+      onDrop?.();
     }
   };
   src.addEventListener("tick", onTickEvent as EventListener);

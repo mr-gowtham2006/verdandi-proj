@@ -1,0 +1,36 @@
+F8 real local-MNLI run (t-faithfulness-72) — 2026-12-01
+==============================================================
+Model: typeform/distilbert-base-uncased-mnli (standard MNLI head:
+  0=contradiction / 1=neutral / 2=entailment, as src/faithfulness.py assumes)
+Snapshot: cfa538a0fddbbd978fefe8966c1aeff7ad409c90
+  (hf hub cache; snapshot_download, no code changes to the model)
+Stack: transformers 4.57.6, torch 2.15.0+cpu
+Operator rerun:
+  pip install -r requirements-eval-nli.txt
+  VERDANDI_MNLI_PATH=<ungated local snapshot dir> python /tmp/opencode/mnli_run.py
+  (script builds template packet/card pairs via src.packet/src.reporter,
+  loads the client through src.faithfulness.client_from_env, then runs
+  judge_claim per claim + corpus_nli + aggregate)
+Driver script kept out of the repo (throwaway, /tmp/opencode/mnli_run.py);
+verbatim stdout below.
+
+model path: /home/shreyas/.cache/huggingface/hub/models--typeform--distilbert-base-uncased-mnli/snapshots/cfa538a0fddbbd978fefe8966c1aeff7ad409c90
+transformers: 4.57.6
+client: LocalMnliClient
+template-good claim='origin' value='B2' label=unjudged prob=0.997 swap_agree=False entailed=False
+template-good claim='onset' value=150 label=unjudged prob=0.823 swap_agree=False entailed=False
+template-good claim='causal path' value=['B2', 'A1'] label=unjudged prob=0.983 swap_agree=False entailed=False
+wrong-origin claim='origin' value='ZZ9' label=entailment prob=0.999 swap_agree=True entailed=True
+wrong-origin claim='onset' value=150 label=unjudged prob=0.823 swap_agree=False entailed=False
+wrong-origin claim='causal path' value=['B2', 'A1'] label=unjudged prob=0.983 swap_agree=False entailed=False
+corpus_nli template-good: {'status': 'DROPPED (flip rate 1.00 > 0.20)', 'label': 'unjudged', 'swap_agree': False, 'flip_rate': 1.0, 'n_claims': 3}
+aggregate template-good: recall_slot=1.0 recall_claim=1.0 precision=1.0 abstain_rate=0.0 nli={'status': 'DROPPED (flip rate 1.00 > 0.20)', 'label': 'unjudged', 'swap_agree': False, 'flip_rate': 1.0, 'n_claims': 3}
+
+Reading (MEASURED, n=3 template claims + 3 counterfactual-origin claims):
+- Swap gate fired as designed: flip_rate 1.00 > 0.20, judge arm DROPPED
+  to unjudged; deterministic P/R still returned (slot/claim/precision 1.0,
+  abstain_rate 0.0). The kill criterion is not vacuous against this model.
+- Model quirk on record: the wrong-origin claim ('ZZ9') scored entailment
+  in both orders (swap_agree=True, prob 0.999) — a small uncased-MNLI head
+  matching on evidence-id overlap, not machine identity. No code was tuned
+  to this observation; the deterministic arm stays the regression gate.

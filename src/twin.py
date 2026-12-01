@@ -41,6 +41,7 @@ ASM2 30->24, RWK0 31->25.
 import argparse
 import concurrent.futures
 import copy
+import functools
 import hashlib
 import itertools
 import json
@@ -71,6 +72,7 @@ from src.config import (
     LOW_RUNG_DROP_RATE,
     LOW_RUNG_MTTR_MULT,
     LOW_RUNG_REJECT_RATE,
+    LOSS_REJECT_RATE,
     MACHINE_INDEX,
     MACHINES,
     MAG_LADDER,
@@ -493,7 +495,11 @@ def _quality_rate(shared, t, origin):
     )
     rate = 0.0
     for a, b, r, o in shared["qwin"]:
-        if o in routed_origins and a <= t < b and r > rate:
+        if (
+            a <= t < b
+            and r > rate
+            and (o in routed_origins or shared.get("quality_sink_all"))
+        ):
             rate = r
     return rate
 
@@ -567,6 +573,21 @@ def _loss_at(fx, t):
     return None
 
 
+def _loss_condemn(shared, lspec) -> bool:
+    """Condemn roll for a dropped (unmeasured) sample.
+
+    Call only after the drop draw already fired. Gated by the spec-level
+    `couple_loss` flag (v2 batteries only — frozen specs never carry it,
+    so frozen behavior is bit-identical). Window-gated stochastic
+    consequence like quality's reject_rate: plant RNG, mediated through
+    part flags and REJECT routing, observable, never GT-shaped.
+    """
+    extra = lspec.get("extra", {}) if isinstance(lspec, dict) else {}
+    return bool(extra.get("couple_loss", False)) and (
+        shared["place"].random() < LOSS_REJECT_RATE
+    )
+
+
 def _delay_d(fx, t):
     """Extra cycle steps from an active delay window (0 when none)."""
     for s in fx:
@@ -575,17 +596,22 @@ def _delay_d(fx, t):
     return 0
 
 
-def _sample_signal(rng, st, t, cfg, ar, dev=0.0):
+_DEFAULT_TEX = (0.6, 0.5, 0.5)
+
+
+def _sample_signal(rng, st, t, cfg, ar, dev=0.0, tex=_DEFAULT_TEX):
     """One step of the SIM_SPEC 4.1 clean-signal eq; returns (obs, temp, ar).
 
     dev is the origin-only fault deviation (§5); 0.0 reproduces the exact
-    T5/T6 clean path (clamp included).
+    T5/T6 clean path (clamp included). tex = (ar_coef, sine_amp, eps_scale)
+    defaults reproduce the frozen path exactly; DR supplements override it.
     """
+    ar_coef, sine_amp, eps_scale = tex
     base, sigma, cycle = cfg["base"], cfg["sigma"], cfg["cycle"]
-    eps = rng.normal(0.0, sigma * 0.5)
-    ar = 0.6 * ar + eps
+    eps = rng.normal(0.0, sigma * eps_scale)
+    ar = ar_coef * ar + eps
     phase = 2.0 * math.pi * ((t % cycle) / cycle)
-    clean = base + 0.5 * sigma * math.sin(phase) + ar
+    clean = base + sine_amp * sigma * math.sin(phase) + ar
     val = clean + STATE_OFFSETS[st] * sigma + dev
     lo, hi = base - _CLAMP_SIGMA * sigma, base + _CLAMP_SIGMA * sigma
     tlo, thi = TEMP_RANGES[cfg["class"]]
@@ -963,11 +989,14 @@ def _line_process(env, spec, shared):
         shared["held"][idx] = part if held else None
         wear_bias = _update_wear_bias(shared, idx, st, sigma)
         val, _temp, ar = _sample_signal(
-            rng, st, t, cfg, ar, _fault_dev(fx, t, sigma) + wear_bias
+            rng, st, t, cfg, ar, _fault_dev(fx, t, sigma) + wear_bias,
+            tex=shared.get("tex", _DEFAULT_TEX),
         )
         lspec = _loss_at(fx, t)
         if lspec is not None and shared["drop"].random() < lspec["drop_rate"]:
             val = obs_row[t - 1] if t > 0 else val  # drop: stale-hold
+            if part is not None and _loss_condemn(shared, lspec):
+                part["flag"] = "REJECT"  # unmeasured part condemned at sink
         obs_row[t], state_row[t], tput_row[t] = val, st, tput
         _record_current(shared, name, idx, st, held, tput, t)
         yield env.timeout(1)
@@ -1076,11 +1105,14 @@ def _insp0_process(env, up, down, shared):
         shared["held"][idx] = part if held else None
         wear_bias = _update_wear_bias(shared, idx, st, sigma)
         val, _temp, ar = _sample_signal(
-            rng, st, t, cfg, ar, _fault_dev(fx, t, sigma) + wear_bias
+            rng, st, t, cfg, ar, _fault_dev(fx, t, sigma) + wear_bias,
+            tex=shared.get("tex", _DEFAULT_TEX),
         )
         lspec = _loss_at(fx, t)
         if lspec is not None and shared["drop"].random() < lspec["drop_rate"]:
             val = obs_row[t - 1] if t > 0 else val  # drop: stale-hold
+            if part is not None and _loss_condemn(shared, lspec):
+                part["flag"] = "REJECT"  # unmeasured part condemned at sink
         obs_row[t], state_row[t], tput_row[t] = val, st, tput
         _record_current(shared, name, idx, st, held, tput, t)
         yield env.timeout(1)
@@ -1315,11 +1347,15 @@ def _asm0_process(env, asm01, kit, shared):
         shared["held"][idx] = {"batch": True} if held else None
         wear_bias = _update_wear_bias(shared, idx, st, sigma)
         val, _temp, ar = _sample_signal(
-            rng, st, t, cfg, ar, _fault_dev(fx, t, sigma) + wear_bias
+            rng, st, t, cfg, ar, _fault_dev(fx, t, sigma) + wear_bias,
+            tex=shared.get("tex", _DEFAULT_TEX),
         )
         lspec = _loss_at(fx, t)
         if lspec is not None and shared["drop"].random() < lspec["drop_rate"]:
             val = obs_row[t - 1] if t > 0 else val
+            if batch is not None and _loss_condemn(shared, lspec):
+                for p in batch:
+                    p["flag"] = "REJECT"  # unmeasured parts condemned at sink
         obs_row[t], state_row[t], tput_row[t] = val, st, tput
         _record_current(shared, name, idx, st, held, tput, t)
         _kit_log.append(miss_now)
@@ -1453,11 +1489,14 @@ def _asm_mid_process(env, name, up, down, shared):
         shared["held"][idx] = part if held else None
         wear_bias = _update_wear_bias(shared, idx, st, sigma)
         val, _temp, ar = _sample_signal(
-            rng, st, t, cfg, ar, _fault_dev(fx, t, sigma) + wear_bias
+            rng, st, t, cfg, ar, _fault_dev(fx, t, sigma) + wear_bias,
+            tex=shared.get("tex", _DEFAULT_TEX),
         )
         lspec = _loss_at(fx, t)
         if lspec is not None and shared["drop"].random() < lspec["drop_rate"]:
             val = obs_row[t - 1] if t > 0 else val
+            if part is not None and _loss_condemn(shared, lspec):
+                part["flag"] = "REJECT"  # unmeasured part condemned at sink
         obs_row[t], state_row[t], tput_row[t] = val, st, tput
         _record_current(shared, name, idx, st, held, tput, t)
         yield env.timeout(1)
@@ -1581,11 +1620,14 @@ def _rwk0_process(env, shared):
         shared["held"][idx] = part if held else None
         wear_bias = _update_wear_bias(shared, idx, st, sigma)
         val, _temp, ar = _sample_signal(
-            rng, st, t, cfg, ar, _fault_dev(fx, t, sigma) + wear_bias
+            rng, st, t, cfg, ar, _fault_dev(fx, t, sigma) + wear_bias,
+            tex=shared.get("tex", _DEFAULT_TEX),
         )
         lspec = _loss_at(fx, t)
         if lspec is not None and shared["drop"].random() < lspec["drop_rate"]:
             val = obs_row[t - 1] if t > 0 else val
+            if part is not None and _loss_condemn(shared, lspec):
+                part["flag"] = "REJECT"  # unmeasured part condemned at sink
         obs_row[t], state_row[t], tput_row[t] = val, st, tput
         _record_current(shared, name, idx, st, held, tput, t)
         yield env.timeout(1)
@@ -1785,6 +1827,78 @@ def _resolve_variant(variant: str | dict | None) -> dict | None:
     raise TypeError(f"Variant must be str, dict, or None, got {type(variant)}")
 
 
+def _episode_len_override(fn):
+    """Process-local episode-length override (forked workers only, not threads).
+
+    Goldens pin the default T; long-episode batteries opt in per call.
+    The override is restored in a finally block. Safe under
+    fork-based multiprocessing (each worker has its own globals).
+    """
+
+    @functools.wraps(fn)
+    def wrapper(
+        seed,
+        fault,
+        *,
+        enable_natural_breakdown=True,
+        variant=None,
+        maintenance=None,
+        episode_len=None,
+        texture=None,
+    ):
+        global T
+        if episode_len is None and texture is None:
+            return fn(
+                seed,
+                fault,
+                enable_natural_breakdown=enable_natural_breakdown,
+                variant=variant,
+                maintenance=maintenance,
+            )
+        if episode_len is not None and (
+            isinstance(episode_len, bool)
+            or not isinstance(episode_len, int)
+            or episode_len < 1
+        ):
+            raise ValueError(
+                f"episode_len must be a positive int, got {episode_len!r}"
+            )
+        tex = _validate_texture(texture)
+        prev, T = T, episode_len if episode_len is not None else T
+        try:
+            return fn(
+                seed,
+                fault,
+                enable_natural_breakdown=enable_natural_breakdown,
+                variant=variant,
+                maintenance=maintenance,
+                _tex=tex,
+            )
+        finally:
+            T = prev
+
+    return wrapper
+
+
+def _validate_texture(texture: dict | None) -> tuple[float, float, float]:
+    """Validate DR texture knobs; defaults reproduce the frozen path exactly."""
+    if texture is None:
+        return (0.6, 0.5, 0.5)
+    try:
+        ar_c = float(texture.get("ar_coef", 0.6))
+        sn = float(texture.get("sine_amp", 0.5))
+        ep = float(texture.get("eps_scale", 0.5))
+    except (TypeError, ValueError, AttributeError):
+        raise ValueError(f"texture must be a dict of floats, got {texture!r}")
+    if not (0.0 <= ar_c < 1.0) or not (0.0 <= sn <= 1.0) or not (0.0 < ep <= 1.0):
+        raise ValueError(
+            f"texture out of range (ar_coef in [0,1), sine_amp in [0,1], "
+            f"eps_scale in (0,1]): {texture!r}"
+        )
+    return (ar_c, sn, ep)
+
+
+@_episode_len_override
 def run_episode(
     seed: int,
     fault: dict | list | tuple | None = None,
@@ -1792,17 +1906,21 @@ def run_episode(
     enable_natural_breakdown: bool = True,
     variant: str | dict | None = None,
     maintenance: list[dict] | None = None,
+    _tex: tuple[float, float, float] | None = None,
 ) -> dict:
     """Run one episode with seeded fault injection; return the record.
 
     fault is None, one fault dict, a tuple, or a list of fault dicts (multi-fault
     episodes: same-machine windows need a ≥5-step gap). maintenance is None or a
     list of {machine, t} dicts resetting that machine's WSTATE to 0.0 before
-    step t's accumulation and emitting a MAINT_EVENT. Returns the full
+    step t's accumulation and emitting a MAINT_EVENT. _tex is the validated
+    (ar_coef, sine_amp, eps_scale) texture tuple (wrapper-injected; defaults
+    reproduce the frozen path). Returns the full
     episode record (seed, T, cal_win, machines, obs, states, buffers, throughput,
     events, sbuf_stats, flow_stats, agv_waits, parts, faults).
     """
     fault_list = _validate(seed, fault)
+    tex: tuple[float, float, float] = _tex if _tex is not None else (0.6, 0.5, 0.5)
     maint_entries: list[dict] = []
     if maintenance is not None:
         if not isinstance(maintenance, list):
@@ -1838,7 +1956,7 @@ def run_episode(
         # only when every spec is exempt; multi-fault variant episodes still
         # enforce on the non-exempt subset.
         if non_exempt:
-            check_rate_budget(non_exempt)
+            check_rate_budget(non_exempt, scored=T - CAL_WIN)
         overrides = var_dict.get("buffer_caps", {})
         unlisted = set(overrides.keys()) - ALLOWED_UNFREEZE_BUFFERS
         if unlisted:
@@ -1875,6 +1993,7 @@ def run_episode(
         "drop": drop,
         "fail": fail,
         "eta": eta,  # stored for the W3 in-step hook (5 sites read shared['eta'])
+        "tex": tex,  # DR texture knobs (ar_coef, sine_amp, eps_scale)
         "enable_bd": enable_natural_breakdown,
         "obs": [[0.0] * T for _ in range(N_MACHINES)],
         "states": [["RUN"] * T for _ in range(N_MACHINES)],
@@ -1901,6 +2020,13 @@ def run_episode(
         "kit_empty_log": [],
         "specs": specs,
         "fx": fx,
+        # Supplement-only: quality faults carrying extra['sink_all'] roll
+        # rejects at the sink regardless of origin (frozen batteries never
+        # carry the flag, so their origin-gated behavior is untouched).
+        "quality_sink_all": any(
+            s.get("class") == "quality" and s.get("extra", {}).get("sink_all")
+            for s in specs
+        ),
         "gwin": [
             (
                 s["t0"],
@@ -2454,17 +2580,17 @@ def run_calibration(seed: int):
     return np.asarray(rec["obs"], dtype=float)[:, WARMUP_STEPS:CAL_WIN].T
 
 
-def _try_place(rng, taken, durs, tries=50):
-    """Draw t0 ~uniform over [CAL_WIN, T-dur] with ≥5-step gap retry.
+def _try_place(rng, taken, durs, tries=50, horizon=None):
+    """Draw t0 ~uniform over [CAL_WIN, H-dur] with ≥5-step gap retry.
 
-    Per window, draw up to `tries` uniform candidates; keep the first
-    that holds a ≥5-step gap against taken + already-placed blocks.
-    Return None when a window exhausts its retries (caller falls back).
+    H defaults to the global T (frozen batteries); long-episode
+    supplements pass their horizon explicitly so faults spread.
     """
     blocks = sorted(taken)
     out = []
+    H = T if horizon is None else horizon
     for dur in durs:
-        hi = T - dur
+        hi = H - dur
         if hi < CAL_WIN:
             return None
         found = None
@@ -2481,19 +2607,25 @@ def _try_place(rng, taken, durs, tries=50):
     return out
 
 
-def build_faults(seed: int = 12345) -> list[dict]:
+def build_faults(seed: int = 12345, episode_len: int | None = None) -> list[dict]:
     """Build the deterministic fault manifest for a master seed.
 
     Full machine x class cross-product (26 machines x 7 classes = 182
     rows); the oracle representative subset (incl. F-21 drift B2 t0=150
     dur=12 mag=5.2) is pinned with rep=True. t0 ~ uniform on [CAL_WIN,
-    300-dur] from rng_place = children[32]; same-machine windows keep a
-    ≥5-step gap (uniform draw + bounded retry; dur-8 fallback, which
-    always fits: 7 windows need at most 7*8+6*5=86 steps of the
-    ~180-step range).
+    H-dur] from rng_place = children[32] with H = episode_len or global T
+    (300 default; docstring range below is the default); same-machine
+    windows keep a ≥5-step gap (uniform draw + bounded retry; dur-8
+    fallback, which always fits: 7 windows need at most 7*8+6*5=86 steps
+    of the ~180-step range).
     """
     if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
         raise ValueError(f"seed must be a non-negative int, got {seed!r}")
+    if episode_len is not None and (
+        isinstance(episode_len, bool) or not isinstance(episode_len, int) or episode_len < 1
+    ):
+        raise ValueError(f"episode_len must be a positive int, got {episode_len!r}")
+    H = T if episode_len is None else episode_len
     seq = np.random.SeedSequence((seed,))
     children = seq.spawn(36)  # placement stream is children[32]
     assert N_STREAMS == 36 and len(children) == N_STREAMS
@@ -2549,11 +2681,11 @@ def build_faults(seed: int = 12345) -> list[dict]:
                 mag = _params(cls, extra)
                 todo.append([cls, dur, mag, extra, f"F-{m}-{cls}"])
         durs = [d for (_, d, _, _, _) in todo]
-        t0s = _try_place(rng_place, taken, durs)
+        t0s = _try_place(rng_place, taken, durs, horizon=H)
         if t0s is None:  # pathological dur draw: retry with minimal durs
             for entry in todo:
                 entry[1] = 8
-            t0s = _try_place(rng_place, taken, [8] * len(todo))
+            t0s = _try_place(rng_place, taken, [8] * len(todo), horizon=H)
             assert t0s is not None
         for (cls, dur, mag, extra, fid), t0 in zip(todo, t0s):
             rows.append(

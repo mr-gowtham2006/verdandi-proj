@@ -68,7 +68,7 @@ def test_invariant_width_and_channel_permutation_invariance():
     Xs, _, _, _ = build_windows(swapped, w=16, stride=16, invariant=True)
     assert np.array_equal(Xi, Xs)
     Xa, _, _, _ = build_windows(df, w=16, stride=16, invariant=False)
-    assert Xa.shape[1] == 2 * 5 + 8  # absolute width scales with channel count
+    assert Xa.shape[1] == 2 * 5 + 4  # absolute width scales with channel count
     Xas, _, _, _ = build_windows(swapped, w=16, stride=16, invariant=False)
     assert not np.array_equal(Xa, Xas)  # absolute keys on which channel moved
 
@@ -95,3 +95,78 @@ def test_clean_norm_centers_clean_and_preserves_shift():
     Xn = apply_norm(X, med, iqr, n_obs=10)
     assert abs(float(Xn[:50].mean())) < 0.2
     assert float(Xn[50:].mean()) > 2.0
+
+
+def test_build_jobs_equivalence():
+    import numpy as np
+    import pandas as pd
+
+    from src.window_dataset import build_windows
+
+    rng = np.random.default_rng(0)
+    frames = []
+    for ep in range(6):
+        n = 200
+        d = {
+            "episode_id": [ep] * n,
+            "step": list(range(n)),
+            "y": [0] * n,
+            "fault_family": ["none"] * n,
+        }
+        for i in range(3):
+            d[f"obs_M{i}"] = rng.normal(0, 1, size=n)
+        d["funnel_rate"] = np.full(n, 0.13)
+        d["scrap_flag"] = np.zeros(n, dtype=int)
+        d["buffer_occ"] = np.zeros(n)
+        for i in range(3):
+            d[f"tputlag_M{i}"] = np.zeros(n)
+            d[f"downrun_M{i}"] = np.zeros(n)
+        frames.append(pd.DataFrame(d))
+    df = pd.concat(frames, ignore_index=True)
+    kw = {
+        "w": 32,
+        "stride": 8,
+        "invariant": True,
+        "jitter": 3,
+        "seed": 7,
+        "return_starts": True,
+    }
+    a = build_windows(df, **kw, build_jobs=1)
+    b = build_windows(df, **kw, build_jobs=2)
+    assert len(a) == len(b) == 5
+    np.testing.assert_array_equal(a[3], b[3])  # groups order preserved
+    np.testing.assert_allclose(a[0], b[0])
+    np.testing.assert_array_equal(a[1], b[1])
+    assert list(a[4]) == list(b[4])  # starts identical across backends
+
+
+def test_window_roots_majority_vote():
+    import numpy as np
+    import pandas as pd
+
+    from src.window_dataset import build_windows
+
+    n = 100
+    d = {
+        "episode_id": [1] * n,
+        "step": list(range(n)),
+        "y": [0] * 40 + [1] * 20 + [0] * 40,
+        "fault_family": ["none"] * 40 + ["bias"] * 20 + ["none"] * 40,
+        "root_id_step": [""] * 40 + ["M0"] * 12 + ["M1"] * 8 + [""] * 40,
+    }
+    rng = np.random.default_rng(0)
+    for i in range(3):
+        d[f"obs_M{i}"] = rng.normal(0, 1, size=n)
+    df = pd.DataFrame(d)
+    X, _y, _fam, _grp, roots = build_windows(
+        df, w=16, stride=8, invariant=True, return_roots=True
+    )
+    assert len(roots) == len(X)
+    assert set(roots.tolist()) <= {"", "none", "M0", "M1"}
+    assert "M0" in roots.tolist() and "none" in roots.tolist()
+    # windows fully inside the M0 block vote M0
+    assert all(
+        r == "M0"
+        for r, s in zip(roots.tolist(), range(0, n - 16 + 1, 8))
+        if 40 <= s and s + 16 <= 52
+    )
