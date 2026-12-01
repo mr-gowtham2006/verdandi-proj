@@ -24,7 +24,7 @@ VERM, GREY, DARK = "#D55E00", "#999999", "#222222"
 
 plt.rcParams.update({
     "font.family": "serif",
-    "font.serif": ["Nimbus Roman", "Nimbus Roman No9 L", "Liberation Serif", "DejaVu Serif"],
+    "font.serif": ["Liberation Serif", "DejaVu Serif"],
     "font.size": 8,
     "axes.labelsize": 8,
     "axes.titlesize": 8,
