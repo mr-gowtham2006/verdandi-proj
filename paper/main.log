@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.1)  1 DEC 2026 19:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.1)  1 DEC 2026 21:07
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -631,24 +631,24 @@ File: l3backend-pdftex.def 2026-11-16 L3 backend support: PDF output (pdfTeX)
 ) (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
 
 -- Lines per column: 56 (exact).
 (/home/shreyas/.TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
@@ -657,13 +657,13 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
  (/home/shreyas/.TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-LaTeX Info: Redefining \microtypecontext on input line 38.
-Package microtype Info: Applying patch `item' on input line 38.
-Package microtype Info: Applying patch `toc' on input line 38.
-Package microtype Info: Applying patch `eqnum' on input line 38.
-Package microtype Info: Applying patch `footnote' on input line 38.
-Package microtype Info: Applying patch `verbatim' on input line 38.
-LaTeX Info: Redefining \microtypesetup on input line 38.
+LaTeX Info: Redefining \microtypecontext on input line 55.
+Package microtype Info: Applying patch `item' on input line 55.
+Package microtype Info: Applying patch `toc' on input line 55.
+Package microtype Info: Applying patch `eqnum' on input line 55.
+Package microtype Info: Applying patch `footnote' on input line 55.
+Package microtype Info: Applying patch `verbatim' on input line 55.
+LaTeX Info: Redefining \microtypesetup on input line 55.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -677,12 +677,12 @@ Package microtype Info: No adjustment of character kerning.
  (/home/shreyas/.TinyTeX/texmf-dist/tex/latex/microtype/mt-ptm.cfg
 File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
 )
-Package hyperref Info: Link coloring OFF on input line 38.
+Package hyperref Info: Link coloring OFF on input line 55.
  (./main.out) (./main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
-LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 40.
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 57.
  (/home/shreyas/.TinyTeX/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 ) (./sections/abstract.tex) (./sections/introduction.tex (/home/shreyas/.TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg
@@ -703,13 +703,16 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 
 
 ]) (./sections/related.tex) (./sections/testbed.tex [2]) (./sections/regimes.tex [3]
-<figures/fig3_separability.pdf, id=219, 242.10449pt x 135.8676pt>
+<figures/fig3_separability.pdf, id=213, 242.10449pt x 135.8676pt>
 File: figures/fig3_separability.pdf Graphic file (type pdf)
 <use figures/fig3_separability.pdf>
-Package pdftex.def Info: figures/fig3_separability.pdf  used on input line 92.
+Package pdftex.def Info: figures/fig3_separability.pdf  used on input line 90.
 (pdftex.def)             Requested size: 252.0pt x 141.42542pt.
- [4]) (./sections/traceability.tex [5 <./figures/fig3_separability.pdf>]
-<figures/fig4_ladder.pdf, id=252, 242.10449pt x 135.8676pt>
+ [4]) (./sections/traceability.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [5 <./figures/fig3_separability.pdf>]
+<figures/fig4_ladder.pdf, id=245, 242.10449pt x 135.8676pt>
 File: figures/fig4_ladder.pdf Graphic file (type pdf)
 <use figures/fig4_ladder.pdf>
 Package pdftex.def Info: figures/fig4_ladder.pdf  used on input line 94.
@@ -743,27 +746,47 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
+[leftcolumn badness]: 1000000 on 20.06026pt
+[rightcolumn badness]: 1000000 on 20.06026pt
+[leftcolumn badness]: 1000000 on 20.06026pt
+[rightcolumn badness]: 1000000 on 20.06026pt
+[leftcolumn badness]: 1000000 on 20.06026pt
+[rightcolumn badness]: 1000000 on 20.06026pt
+[leftcolumn badness]: 1000000 on 20.06026pt
+[rightcolumn badness]: 1000000 on 20.06026pt
+- LAST -
+Extra skip:13.7878pt
+Left:655.7878pt/0.0pt
+Right:642.0pt/0.0pt
+Split: 626.20605pt
+Output:626.20605pt
+Pageshrink: 1.0pt
+Pagestretch: 8.5pt
+@colht:672.0pt
+FLUSHEND [output]: 651.39389pt
+FLUSHEND [leftcolumn badness]: 92
+FUSHEND [rightcolumn badness]: 195
 [8] (./main.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-16>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 672138F8002C11C2C55B26952B2504AB;5036.
+(rerunfilecheck)             Checksum: 6D74F92999994E61786A0FFB04232BB9;5084.
  ) 
 Here is how much of TeX's memory you used:
- 27662 strings out of 468902
- 560314 string characters out of 5452667
- 990268 words of memory out of 5000000
- 56037 multiletter control sequences out of 15000+600000
- 690366 words of font info for 374 fonts, out of 8000000 for 9000
+ 27656 strings out of 468902
+ 560163 string characters out of 5452667
+ 1029664 words of memory out of 5000000
+ 56033 multiletter control sequences out of 15000+600000
+ 689861 words of font info for 373 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 92i,9n,94p,1001b,1171s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 92i,9n,94p,1001b,1058s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </home/shreyas/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/shreyas/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/shreyas/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></home/shreyas/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></home/shreyas/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></home/shreyas/.TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></home/shreyas/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></home/shreyas/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></home/shreyas/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></home/shreyas/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (8 pages, 205132 bytes).
+Output written on main.pdf (8 pages, 204164 bytes).
 PDF statistics:
- 382 PDF objects out of 1000 (max. 8388607)
- 340 compressed objects within 4 object streams
- 78 named destinations out of 1000 (max. 500000)
- 63743 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 370 PDF objects out of 1000 (max. 8388607)
+ 328 compressed objects within 4 object streams
+ 75 named destinations out of 1000 (max. 500000)
+ 63231 words of extra memory for PDF output out of 74296 (max. 10000000)
 

@@ -2,7 +2,7 @@
 \label{sec:threats}
 
 \emph{The plant is simulated.} Every number comes from a twin. The twin is
-validated internally (mass conservation, deterministic replay, pinned digests,
+verified internally (mass conservation, deterministic replay, pinned digests,
 seeded faults) but it is not a real factory. It buys control: detection fixed,
 representation varied, every origin known.
 
@@ -44,8 +44,8 @@ allocation; it is not a second topology and we do not call it a replication.
 
 \emph{One topology, one fault, one seed.} A second model seed reproduces the
 same numbers; the intervals are episode bootstrap intervals. The topology, cycle
-times and fault parameters are fixed, and every episode has one origin, so
-multi-root and coincident faults are absent. The twin accepts multi-root specs
+times and fault parameters are fixed, and each episode has one origin, so
+multi-root faults are absent. The twin accepts multi-root specs
 (we verified two origins), but the battery and ranker assume one root; a
 multi-root evaluation needs a new generator and an any-root metric.
 

@@ -6,13 +6,12 @@ faulted episodes at a 0.032 clean-fire rate over 4,200 fault and 600 clean
 episodes. Traceback is. A 26-way ranker reaches 0.4595 post-detection (stage-2) pooled top-1
 (identity-free ablation; 0.4579 deployed), only 0.092 above a one-line deviation
 heuristic, and six ablation arms that each change one evidence source move it by at
-most 0.002. Adding the right representation moves it by 0.116. The failure is
-not one missing record: each family's signature lives elsewhere. Quality is not
+most 0.002. The failure is not one missing record: each family's signature lives elsewhere. Quality is not
 stamped with its producing station, so a per-machine stale check is near the
 0.038 chance rate (0.047); per-station genealogy lifts quality from 0.140 to
 0.417 at 50\% attribution. Loss is recorded as a frozen sensor: a per-machine
 staleness feature lifts loss from 0.138 to 0.872. Delay is recorded only in
-arrival order: a window model reaches 0.875 against 0.323. Combined, validity
+arrival order: a family-conditioned window model reaches 0.875 against 0.323. Combined, validity
 and genealogy reach 0.616 at 50\% attribution (genealogy alone 0.5607); perfect
 attribution reaches 0.686, against a 0.6952 per-family configuration score. All
 attribution numbers assume a zero-background observable, so 0.616 is optimistic;

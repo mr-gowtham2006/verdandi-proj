@@ -1,0 +1,170 @@
+The full chain (battery, window cache, teacher, onsets,
+breakdown has a categorical signature and the other families ranker) runs in about 30 minutes on one CPU. The generator,
+do not. Normalisation is fold-local and uses clean training rows out-of-fold predictions and scripts that regenerate every table
+only. and figure are at tag paper-v1.0.0, https://github.com/
+ BlackPool25/Verdandi. C. Detection IV. F IVE S IGNATURE R EGIMES
+ The sentinel is a histogram gradient-boosted classifier over A. The spread is the finding
+128-tick windows at stride 8, with 23 origin-invariant features The pooled top-1 of the sensor-only ranker, 0.4595, hides a
+and three episode-grouped folds. An episode is retrieved when per-family range from 0.140 to 0.887 (Table II). Breakdown is
+two of its last three windows exceed the operating threshold. nearly solved. Loss and quality are barely above the 3.8%
+At threshold 0.6, retrieval is 0.800 and the clean-fire rate is chance rate of a uniform guess over 26 machines. Any
+0.032 over the 4,200 fault and 600 clean episodes. Detection explanation of the ceiling has to explain both ends of this
+is frozen; every diagnosis number below is stage-2, computed distribution, and any fix has to move the bottom without
+over the 4,200 fault episodes without the detector’s gate. It disturbing the top. is not end-to-end: the repository’s end-to-end ledger reports
+0.432–0.436 pooled top-1 across two seeds: retrieved episodes B. The model is not the lever
+are easier, so the product of retrieval and stage-2 accuracy is Table I places the ranker against six predictors that require no
+not the end-to-end number. We report stage-2 numbers because learning and against the three representation arms. A uniform
+this paper studies traceback, and we state the deployment figure random pick scores 0.039; the family prior 0.042; the latest
+so the two are not conflated. alarm 0.096; a topology heuristic 0.077; the most down-time
+ Frozen detector
+ 0.800 retrieval @ 0.032
+ recorded by the plant
+
+ Factory twin Stage-1 teacher Stage-2 ranker
+ 26 machines, 7 families 26-way LambdaRank Margin gate
+ per-machine
+ 4,200 fault + 600 clean delay → opt-in head
+ serve or abstain
+ vote shares
+
+ Onsets and state
+ Per-station accounting
+ direction evidence
+ lost · reject · defect
+
+ the missing column
+
+Fig. 1. The diagnostic pipeline. Detection is frozen; traceback combines three evidence sources. The per-station accounting channels (orange) are the only
+component that changes between the sensor-only and traceability conditions. Delay faults can route to an opt-in per-family head; the default ranker is unchanged. TABLE I its standard deviation, for eight channel families: observation,
+ P OOLED TOP -1 ON THE SAME 4,200 EPISODES . D EVIATION AND throughput, lagged throughput, dwell, current, wear state, down-
+ DOWN - TIME USE THE INJECTED FAULT WINDOW; THE LAST- ALARM
+PREDICTOR USES THE LATEST ONSET. T HE BOTTOM FOUR ROWS ARE THE run length, and the fraction of ticks in DOWN. This gives 24
+ SENSOR RANKER AND THE REPRESENTATION ARMS . features per machine. A histogram gradient-boosted classifier
+ is trained with three episode-grouped folds, and we report the
+ Predictor / arm Top-1 area under the receiver operating characteristic (ROC) curve,
+ Random (1/26) 0.038 i.e. the AUC, over all 26 candidate rows, with a 95% episode-
+ Family prior (leave-fold-out) 0.042 bootstrap interval. The fault interval is the injected one, so the
+ Last alarm 0.096 result is an upper bound on separability given perfect timing,
+ Topology heuristic 0.077
+ Most down-time 0.179
+ not a deployable score. Most observation deviation 0.368 Fig. 2 shows the result. Five families are separable: break-
+ down at 1.000, delay at 0.981, bias at 0.878, spike at 0.874,
+ Ranker, sensor-only 0.460
+ + per-machine validity (loss) 0.576 drift at 0.818. Loss and quality are not: loss at 0.568 [0.543,
+ + genealogy at 50% (quality) 0.561 0.591] and quality at 0.547 [0.527, 0.569]. The intervals sit just
+ + validity + genealogy at 50% 0.616 above 0.5, which is what a classifier fitting noise looks like. A
+ raw-window probe removes both the summary and the clean
+ prefix: post-calibration window, 180 ticks by eight channels
+0.179; the largest observation deviation 0.368. The full ranker per machine, z-scored, no fault interval; the five controls use
+reaches 0.460, so the entire modelling stack buys 0.092 over 60 bins. Loss separability is 0.497 [0.475, 0.521] and quality
+a one-line deviation heuristic. A per-machine validity feature 0.484 [0.461, 0.509], so the summaries are not hiding a signal
+buys 0.116; genealogy at 50% attribution buys 0.101; the two in that estimator. The same probe reaches 1.000 for breakdown,
+together buy 0.156. 0.73–0.76 for the amplitude families, and 0.982 for delay. On
+ The ablation record points the same way. Onset-derived the second configuration it gives 0.531 for loss and 0.510 for
+causal features and raw-signal lagged transfer-entropy features quality, near chance, and 0.862 top-1 for delay. Across the
+each changed pooled top-1 by zero (0.4579 to 0.4579); dropping three estimators loss sits between 0.49 and 0.57: at the edge
+the 26 identity columns changed it by +0.0016, within noise; of chance, not clearly above it. and the combined arms stayed within 0.002 of the baseline. The blue bars add the three accounting channels. Every
+Two rerank variants reached 0.667 and 0.665 vote-level top-1 amplitude, timing and state family is unchanged, but loss rises
+(the teacher’s own metric, on which the teacher scores 0.654) from 0.568 to 0.916 and quality from 0.547 to 0.994. The
+against a 0.70 bar; those are not comparable to the 0.4595 same 24 features separate the root once the producing station
+pooled headline. A model over the wrong representation cannot is written down, which is why genealogy is the quality lever. see the signature. D. Five regimes
+C. Separability: is the answer in the data? The separability results, the most-deviant rates, the stale-
+ Ablations tell us that models over the existing features do not hold check and the deployed accuracy together identify five
+help. They do not tell us why. We therefore measure whether mechanisms (Table II). the root is separable from the other 25 machines at all. For each Categorical. Breakdown is the only family whose injected
+faulted episode and each machine we compute, over the injected fault forces the root into DOWN. The root is the most deviant
+fault interval and relative to that machine’s own clean prefix, the machine in 100% of episodes on the state and down-run
+mean standardised deviation, its maximum absolute value, and channels, and in 0% on the observation channel. Separability
+Root-vs-other separability (AUC)
+ 0.99 0.980.98 1.001.00
+ V. G ENEALOGY: T HE M ISSING C OLUMN
+ 1.0
+ 0.92 A. What the plant records
+ 0.9 0.870.87 0.880.88
+ 0.820.82 The twin already computed the information needed for
+ 0.8 quality genealogy: quality outcomes are keyed by producing
+ 0.7 station, lost units are known from material conservation, and
+ suspect parts are held in a quarantine path. What it did not
+ 0.6 0.55 0.57
+ do was export these quantities as per-station observations. The
+ 0.5 ground truth knew the origin; the observation did not. Real
+ 0.4 plants do record this information: yield systems join process
+ lity s ft e s ay n history to outcomes [15], [16], so the omission is a schema
+ los dri spi
+ k bia del ow
+ qua a kd choice. bre
+ We add three episode-level counters, exported for every
+Fig. 2. Root-versus-other separability by family, with the injected fault window machine: lost, the number of units dropped at that station;
+(upper bound). Grey: sensor channels only. Blue: with the three per-station reject, the number of rejects traced to the producing station;
+accounting channels. The dashed line is chance. Accounting leaves the five
+separable families unchanged and lifts loss and quality. and defect, the number of suspect units produced while a
+ quality window is active at that station. Rejects are attributed
+ only for the routed origins (the assembly and rework stations
+ ASM2 and RWK0, and the line tails A9 and B9), because the
+ twin’s origin-scoped quality contract is preserved; the other
+is 1.000 and deployed top-1 is 0.887. The ranker is reading a stations can still receive rejects through the rework path, but
+discrete transition, not a magnitude. their origin is not recorded. The counters add no random draws,
+ so observation, state and throughput behaviour is bit-identical,
+ Amplitude. Bias, drift and spike perturb the root’s own
+ and the replay digests of the twin are unchanged; the regression
+observation. The root is the most deviant machine on that
+ tests that pin those digests pass. channel in 54–62% of episodes, and separability is 0.82–0.88,
+ The three counters are not equally informative. At the root,
+but deployed top-1 is only 0.56–0.59. Neighbouring machines
+ defect is non-zero in 91% of quality episodes, lost in 71%
+move as the disturbance propagates, so the root is separable
+ of loss episodes, and reject in only 3.3% of quality episodes. in principle but not uniquely so in the ranker’s feature space. The assembly/inspection path does not increment lost, and
+ Stale-hold. Loss replaces the origin’s observation with its the reject routing is narrow. We therefore report one strong
+previous value. The root’s stale fraction is maximal in 100% of counter, one partial counter and one nearly inert column, not
+episodes, and a per-machine stale feature reaches 0.872 top-1; three interchangeable channels. the deployed summary ranker reaches 0.138. The signal is a B. Perfect attribution
+sensor-validity signature, the standard stuck-at/frozen check
+[24], [25], [26]. A mean/max/standard-deviation summary With the counters, pooled top-1 rises from 0.4595 to 0.6638,
+cannot express run length, and a flattened window classifier a paired delta of +0.2043 (95% CI [0.1907, 0.2183], 4,000
+cannot construct it from 600 episodes. The failure was the bootstrap resamples over episodes). The gain is concentrated
+representation, not the record. in quality, as the audit predicted: quality rises from 0.140 to
+ 0.913. Loss rises from 0.138 to 0.750, but that number is a
+ Timing. Delay adds cycle steps at the root. Given the fault perfect indicator when the counter fires and a miss when it
+interval the root is highly separable (AUC 0.981), yet the root does not: 0.71 of episodes have a non-zero root count, and the
+is the most deviant machine in only 6% of episodes and its 0.29 without it stay at 0.138. The counter does not measure
+median deviation rank is 13th, exactly chance. The signature loss; it records a material loss event that the exporter misses
+is in when machines respond, not in how far they move. A on the assembly path. per-family raw-window model reaches 0.875 (0.865 with 60 Adding one model per family on top raises the pooled
+bins), so the signal is exploitable when the model sees the number to 0.6952. This is a configuration score, not a bound:
+full response shape. A simple change-point detector on dwell, it assumes every event is attributed to the correct station and a
+throughput and observation reaches only 0.045, so the signal family-specific model is available. is not a single-channel step. The sensor-only ranker reaches
+ C. Controlled partial attribution
+0.323. Perfect traceability is not a realistic assumption. Real
+ Absent. Quality leaves no station-level signature in the manufacturing-execution-system (MES) data has missing scans,
+recorded channels. The root is the most deviant machine in shared tools, rework and manual entries. We therefore degrade
+4% of episodes, the stale check is 0.047, and separability is the observable before feature construction: we keep half of
+0.547. Deployed top-1 is 0.140. The producing station is not each station’s events at the true station and scatter the other
+recorded at the inspection point; genealogy is the only lever half uniformly over the 26 machines, including the true one. (Section V). Formally, an event at station s is recorded at s with probability
+c and otherwise at a uniformly chosen machine, so the true station identity kept sensor-only (0.460)
+station stays a possible destination and the expected retained identity lost per-family ref. (0.695)
+
+ Pooled top-1 accuracy
+fraction is c. The total number of events is unchanged; only 0.7 0.664 0.664
+the attribution is corrupted. No battery regeneration is needed,
+and the perturbation is seeded. Half of the events is a harsher 0.6
+ 0.561
+condition than it sounds: root counts are one or two, so 35%
+ 0.517
+of root-record episodes lose their record entirely, which makes
+0.616 conservative with respect to event retention. 0.5 0.476
+ 0.460
+ At 50% correct attribution, pooled top-1 is 0.5607 for the
+genealogy arm, a paired delta of +0.1012 over the sensor-only 0.4
+ranker (95% CI [0.0900, 0.1124]). Of the 4,200 episodes, 525 Sensor 25% 50% Exact Line-level Binary
+ only attributed attributed (perfect) presence
+improve and 100 worsen. Quality reaches 0.417, three times
+its sensor-only value. Loss reaches 0.472, but the stale-hold
+ Fig. 3. Pooled top-1 under five attribution regimes plus the sensor-only
+lever is better for loss (0.872); genealogy is the quality lever. baseline for the genealogy arm (4,200 episodes). Blue keeps station identity;
+Breakdown is unchanged within noise (0.887 sensor-only, 0.955 grey aggregates it away (the sensor-only bar has no counters). Dashed: sensor-
+at 50%, 0.912 at exact attribution); we do not interpret the only baseline (0.460). Dotted: per-family reference (0.695). The y-axis starts
+ at 0.40. Binary presence matches exact counts; both print as 0.664 at three
+ordering. decimals. D. The genealogy ladder
+ TABLE II
+ The two levers are complementary. A per-machine staleness P ER - FAMILY RESULTS . “M OST DEV.” IS THE FRACTION OF EPISODES IN
+ WHICH THE ROOT IS THE MOST DEVIANT MACHINE ON ITS DOMINANT
+feature lifts loss from 0.138 to 0.872 and pooled top-1 from
+ CHANNEL . AUC USES THE INJECTED FAULT WINDOW ( UPPER BOUND ). 0.4595 to 0.5760. Genealogy alone lifts quality from 0.140 sensor IS THE 0.4595 ABLATION ARM ; 50% AND exact ADD GENEALOGY AT
+to 0.417 at 50% attribution and pooled to 0.5607.

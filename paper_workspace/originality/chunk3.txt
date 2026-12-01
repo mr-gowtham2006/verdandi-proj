@@ -1,0 +1,107 @@
+The two 50% AND PERFECT ATTRIBUTION ; probe IS THE DESIGNATED
+ SINGLE - SIGNATURE DIAGNOSTIC FOR THAT FAMILY ( STALE - HOLD FOR
+together reach 0.686 at perfect attribution and 0.616 at 50%
+ LOSS AND QUALITY, FAMILY- CONDITIONED WINDOW MODEL FOR DELAY,
+attribution. The per-family-rerank configuration scores 0.6952. STATE FOR BREAKDOWN , RAW WINDOW FOR AMPLITUDE ). I T IS NOT THE
+ BEST ARM : FOUR PROBES SIT BELOW THE SENSOR RANKER , SO THE
+E. What the gain depends on COLUMN IS READ PER ROW. T OP -1 COLUMNS ARE EPISODE TOP -1; AUC
+ AND M OST DEV. ARE NOT. P OOLED AUC IS OVER ALL CANDIDATE ROWS . Fig. 3 and Table II give the degradation ladder for the E ACH FAMILY HAS 600 EPISODES . genealogy arm. At 25% attribution the pooled advantage is
+nearly gone (0.4760), and loss (0.205) and quality (0.148) are Family Regime Most dev. AUC Top-1 Probe
+close to their sensor-only values. Aggregating the counts to sensor 50% exact
+the five line groups, which preserves totals but destroys station breakdown categorical 1.00 1.000 0.887 0.955 0.912 1.000
+identity, recovers 0.5169; loss falls to 0.253 and quality to bias amplitude 0.61 0.878 0.588 0.585 0.585 0.507
+ drift amplitude 0.54 0.818 0.562 0.570 0.572 0.320
+0.305. Station identity, not event volume, is what the ranker spike amplitude 0.62 0.874 0.578 0.575 0.580 0.495
+uses. Using binary presence instead of counts reproduces exact delay timing 0.06 0.981 0.323 0.352 0.335 0.875
+ loss stale-hold 0.06 0.568 0.138 0.472 0.750 0.872
+performance: 0.6636 versus 0.6638, a difference of one episode. quality absent 0.04 0.547 0.140 0.417 0.913 0.047
+ The ranker is not inferring the fault from the magnitude of pooled 0.818 0.460 0.561 0.664 —
+a count; it is reading which station had any accounting event. The observable is close to a station-level fault indicator, and
+the contribution is that this indicator was missing from the touch it because delay is not a material or quality event. The
+records. A plant that can record scrap, reject or quarantine at failure is in the timing path: the ranker sees onsets, not the
+station granularity can reproduce the quality gain; a plant that arrival shift that identifies the root. A per-family window model
+cannot will not. recovers the signal; a change-point baseline does not. We report
+ Uniform scattering is the average-case corruption. Scattering delay as a modelling problem with an opt-in solution, not as
+mis-scans to topological neighbours instead gives 0.557, and a an observability limit. neighbour-only worst case gives 0.541, so 0.5607 is optimistic
+by 0.004–0.020. The counters are zero outside the root and VI. S ELECTIVE P REDICTION
+in clean episodes, and are episode totals with no latency, so The sensor-only ranker is wrong on 54% of episodes, which
+0.5607 is an upper bound on a zero-background, retrospective is not directly useful, but it need not answer every episode;
+observable, not a plant model. the 0.616 representation arm is wrong on 38%. We gate the
+ sensor-only arm, the harder case, so the operating point does
+F. The remaining family not depend on new records. We use the teacher-share margin,
+ Delay is the exception that neither the genealogy nor the the difference between the top two per-machine probability
+validity fix addresses. It is separable with the fault interval shares, as a confidence signal. The threshold is chosen on 2,100
+(AUC 0.981), yet the ranker reaches 0.323, 0.352 at 50% episodes and evaluated on the other 2,100, all faulted. At a
+attribution and 0.335 at exact attribution; the counters do not target coverage of 0.60, the gate covers 0.611 of evaluation
+episodes at an accuracy of 0.697–0.702, i.e. a risk of 0.298– and it recovers loss; a learned temporal model could recover
+0.303. The coverage matches the target. Calibrated on the more. The delay head is a per-family specialist, so its 0.875 is
+deployed ranker (0.4579), the gate raises accuracy from 0.458 family-conditioned, and the pooled 0.616 assumes the family
+to 0.70 on the 61% of faulted episodes it answers. is known; a served family classifier would lower the gain. Three qualifications matter. The gate is evaluated on faulted The second configuration is a sensitivity check. It changes
+episodes only; clean episodes are expected to abstain through buffer capacities and AGV priority, not the graph, the cycle
+the detector, so true end-to-end coverage is lower. It is calibrated times, the families or the injection code. It answers whether
+on the sensor-only ranker, not on the 0.616 arm; gating the effect is knife-edge on one buffer allocation; it is not a
+the stronger model is untested and would likely cover more second topology and we do not call it a replication. episodes at the same risk, so 0.70 is a lower bound. It is an One topology, one fault, one seed. A second model seed
+empirical operating point, not a guarantee; conformal risk reproduces the same numbers; the intervals are episode boot-
+control would certify the accepted set [23]. We report it strap intervals. The topology, cycle times and fault parameters
+because it is the difference between a research number and an are fixed, and each episode has one origin, so multi-root faults
+operational one. are absent. The twin accepts multi-root specs (we verified
+ The gate and traceability are complementary, not substitutes. two origins), but the battery and ranker assume one root; a
+The gate answers 61% of faulted episodes at 0.70 by abstaining multi-root evaluation needs a new generator and an any-root
+on 39%; traceability raises the accuracy of the full-coverage metric. ranker from 0.4595 to 0.5607 with genealogy alone and 0.616 The raw-window probe is an estimator, not an information
+with validity and genealogy. A plant that can afford only one bound. It z-scores the window and flattens it; a run-length
+should compare 39% unanswered with the cost of station-level interaction is hard to construct from 600 episodes. In the second
+MES records. configuration the raw-window loss AUC is 0.531 [0.509, 0.555];
+ across the three estimators it stays between 0.49 and 0.57, at
+ VII. T HREATS TO VALIDITY the edge of chance. The stale-hold feature is the direct test and
+ The plant is simulated. Every number comes from a twin. reaches 0.872 on the ranker arm (0.870 in the seed-0 probe,
+The twin is verified internally (mass conservation, deterministic 0.858 in the second configuration). replay, pinned digests, seeded faults) but it is not a real factory. Evaluation is in-distribution. Held-out episodes come from
+It buys control: detection fixed, representation varied, every the same generator. We do not claim transfer of diagnosis. origin known. As an external check on detection, the frozen detector on the
+ Loss is a sensor-validity result, not material-loss inference. December 2015 SWaT release [22] fired on all 35 reconstructed
+The twin injects loss as a frozen observation: the origin’s attack segments (median latency 0 s) but at point-wise F1 0.113
+sample is held at its previous value, the standard stuck-at (precision 0.060, recall 0.999) and a clean-fire rate of 1.000
+sensor fault. The stale-hold feature detects that mechanism. against 0.032: on that plant the detector fires on everything, so
+In a real plant, a frozen transmitter is a sensor fault, while recall transfers and precision and calibration do not. a lost unit is a process fault; the two have different causes
+and different fixes [24], [27]. The 0.872 would not transfer VIII. D ISCUSSION AND C ONCLUSION
+to material loss without a material accounting channel. We We began with a traceability hypothesis: the plant does not
+report it as a sensor-validity lever, not as evidence that loss is record which station produced a scrap or defect, so the ranker
+inferred from fault magnitudes. cannot separate root from victim. The audit showed this holds
+ The accounting observable is partial and retrospective. At for quality, but each family’s signature lives elsewhere in the
+the root, defect fires in 91% of quality episodes, lost in record, and an amplitude-tuned feature set sees none of them. 71% of loss episodes, and reject in 3.3%. The assembly Three levers follow. A per-machine staleness feature, the
+and inspection path does not increment lost, and the reject stuck-sensor check, lifts loss from 0.138 to 0.872. Per-station
+routing is narrow. The counters are zero at every non-root genealogy lifts quality from 0.140 to 0.417 at 50% attribution
+station and in every clean episode, are episode totals with no and 0.913 under perfect attribution; it also lifts loss to 0.472, but
+latency, and carry no background scrap. The 50% model is validity dominates there. A per-family window model lifts delay
+a uniform memoryless corruption of a zero-background, root- from 0.323 to 0.875. The levers are ordered rather than disjoint:
+only observable; scattering dilutes counts but does not reassign validity is the loss lever and does not touch quality, genealogy
+identity. The topology-aware 0.541 bound is better, but still is the quality lever and only partly touches loss, timing is
+not a plant model. Per-counter error rates (lost ≈2%, reject the delay lever and touches neither. Combined, validity and
+≈20%, defect ≈40%) and background scrap are the missing genealogy reach 0.616 at 50% attribution and 0.686 at perfect
+experiment. attribution; genealogy alone gives 0.5607, and the perfect-
+ Model capacity was not exhaustively tested. The ablation attribution, per-family configuration scores 0.6952. arms are LightGBM over tabular summaries, and the raw- The practical lesson is a representation audit. First, test
+window probe is a flattened gradient-boosted classifier; no whether the root is separable from the other candidates on the
+sequence or message-passing network was trained on the full recorded channels. An AUC at chance on summary statistics
+window. The stale-hold feature is the cheapest sequence feature, rules out that representation, not the family: loss scores 0.568
+there yet reaches 0.872 once a run-length feature is added. [12] A. G. Reisach, C. Seiler, and S. Weichwald, “Beware of the Simulated
+Second, test the data-quality signatures that are cheap to DAG! Causal Discovery Benchmarks May Be Easy to Game,” in
+ Advances in Neural Information Processing Systems 34 (NeurIPS 2021),
+compute: stuck/frozen for sample hold, arrival order for timing, 2021. [Online]. Available: https://arxiv.org/abs/2102.13647
+station genealogy for quality, state transition for breakdown. [13] N. Sambasivan, S. Kapania, H. Highfill, D. Akrong, P. Paritosh, and
+Third, add the observable you believe is missing and re-run the L. M. Aroyo, ““Everyone Wants to Do the Model Work, Not the Data
+ Work”: Data Cascades in High-Stakes AI,” in Proceedings of the 2021
+ablation; if the ceiling does not move, it is not the constraint. CHI Conference on Human Factors in Computing Systems, 2021, pp. The most-deviant test is a screen, not a verdict: delay is not 1–15. [Online]. Available: https://doi.org/10.1145/3411764.3445518
+most-deviant, yet a window model recovers it. [14] D. Sculley, G. Holt, D. Golovin, E. Davydov, T. Phillips, D. Ebner,
+ V. Chaudhary, M. Young, J.-F. Crespo, and D. Dennison, “Hidden
+ Two problems remain: the plant is simulated, and the levers technical debt in machine learning systems,” in Advances in
+are demonstrated on one graph. The result should be repeated Neural Information Processing Systems 28 (NeurIPS 2015), 2015. on a second topology and on a plant that records scrap, reject [Online]. Available: https://proceedings.neurips.cc/paper files/paper/
+ 2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html
+and quarantine at station granularity. If the claim is material
+ [15] K. Nakata, R. Orihara, Y. Mizuoka, and K. Takagi, “A comprehensive big-
+loss rather than sensor validity, the loss fault must be injected data-based monitoring system for yield enhancement in semiconductor
+as material loss, and the exporter gaps on the assembly path manufacturing,” IEEE Transactions on Semiconductor Manufacturing,
+must be closed. Sequence models on the full window, per- vol. 30, pp. 339–344, 2017. [Online]. Available: https://doi.org/10.1109/
+ TSM.2017.2753251
+counter error models with latency and background scrap, and [16] T. Idé and K. Miyaguchi, “Cross-process defect attribution using
+a served family classifier are the next experiments. potential loss analysis,” in Proceedings of the 2025 Winter
+ The ceiling was what the record preserved; the fix was Simulation Conference (WSC), 2025. [Online]. Available: https:
+ //doi.org/10.1109/WSC68292.2025.11339057
+knowing which part of the record each fault lives in. [17] K. Miyaguchi, M. Joko, R. Sheraw, and T. Idé, “Wafer defect root cause

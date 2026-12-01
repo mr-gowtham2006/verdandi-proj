@@ -22,14 +22,11 @@
 \citation{nakata2017bigdata}
 \citation{ide2025crossprocess}
 \citation{miyaguchi2025wafer}
-\citation{kuhn2021traceability}
-\citation{leest2025observability}
 \citation{reed2021modelling}
 \citation{friederich2023validating}
 \citation{hranisavljevic2026twinflow}
 \citation{downs1993plantwide}
 \citation{goh2017dataset}
-\citation{geifman2017selective}
 \citation{angelopoulos2024conformal}
 \@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{2}{section.2}\protected@file@percent }
 \newlabel{sec:related}{{II}{2}{Related Work}{section.2}{}}
@@ -38,9 +35,9 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Observability, traceability and data work}{2}{subsection.2.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Digital twins and simulation-based evaluation}{2}{subsection.2.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-E}}Selective prediction}{2}{subsection.2.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {III}Factory Twin and Diagnostic Pipeline}{2}{section.3}\protected@file@percent }
-\newlabel{sec:testbed}{{III}{2}{Factory Twin and Diagnostic Pipeline}{section.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Plant and episodes}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Factory Twin and Diagnostic Pipeline}{3}{section.3}\protected@file@percent }
+\newlabel{sec:testbed}{{III}{3}{Factory Twin and Diagnostic Pipeline}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Plant and episodes}{3}{subsection.3.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Observations}{3}{subsection.3.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Detection}{3}{subsection.3.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Traceback}{3}{subsection.3.4}\protected@file@percent }
@@ -60,24 +57,23 @@
 \citation{elhady2018sensor}
 \citation{nakata2017bigdata}
 \citation{ide2025crossprocess}
-\citation{kuhn2021traceability}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Root-versus-other separability by family, with the injected fault window (upper bound). Grey: sensor channels only. Blue: with the three per-station accounting channels. The dashed line is chance. Accounting leaves the five separable families unchanged and lifts loss and quality.}}{5}{figure.2}\protected@file@percent }
 \newlabel{fig:auc}{{2}{5}{Root-versus-other separability by family, with the injected fault window (upper bound). Grey: sensor channels only. Blue: with the three per-station accounting channels. The dashed line is chance. Accounting leaves the five separable families unchanged and lifts loss and quality}{figure.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {V}Genealogy: The Missing Column}{5}{section.5}\protected@file@percent }
 \newlabel{sec:trace}{{V}{5}{Genealogy: The Missing Column}{section.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}What the plant records}{5}{subsection.5.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Perfect attribution}{5}{subsection.5.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Realistic attribution}{5}{subsection.5.3}\protected@file@percent }
-\citation{angelopoulos2024conformal}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Pooled top-1 under five attribution regimes plus the sensor-only baseline for the genealogy arm (4,200 episodes). Blue keeps station identity; grey aggregates it away (the sensor-only bar has no counters). Dashed: sensor-only baseline (0.460). Dotted: per-family reference (0.695). The y-axis starts at 0.40. Binary presence matches exact counts; both print as 0.664 at three decimals.}}{6}{figure.3}\protected@file@percent }
-\newlabel{fig:ladder}{{3}{6}{Pooled top-1 under five attribution regimes plus the sensor-only baseline for the genealogy arm (4,200 episodes). Blue keeps station identity; grey aggregates it away (the sensor-only bar has no counters). Dashed: sensor-only baseline (0.460). Dotted: per-family reference (0.695). The y-axis starts at 0.40. Binary presence matches exact counts; both print as 0.664 at three decimals}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Controlled partial attribution}{5}{subsection.5.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}The genealogy ladder}{6}{subsection.5.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}What the gain depends on}{6}{subsection.5.5}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Per-family results. ``Most dev.'' is the fraction of episodes in which the root is the most deviant machine on its dominant channel. AUC uses the injected fault window (upper bound). \emph  {sensor} is the 0.4595 ablation arm; \emph  {50\%} and \emph  {exact} add genealogy at 50\% and perfect attribution; \emph  {probe} is the designated single-signature diagnostic for that family (stale-hold for loss and quality, window model for delay, state for breakdown, raw window for amplitude). It is not the best arm: four probes sit below the sensor ranker, so the column is read per row. Top-1 columns are episode top-1; AUC and Most dev.\ are not. Pooled AUC is over all candidate rows.}}{6}{table.2}\protected@file@percent }
-\newlabel{tab:families}{{II}{6}{Per-family results. ``Most dev.'' is the fraction of episodes in which the root is the most deviant machine on its dominant channel. AUC uses the injected fault window (upper bound). \emph {sensor} is the 0.4595 ablation arm; \emph {50\%} and \emph {exact} add genealogy at 50\% and perfect attribution; \emph {probe} is the designated single-signature diagnostic for that family (stale-hold for loss and quality, window model for delay, state for breakdown, raw window for amplitude). It is not the best arm: four probes sit below the sensor ranker, so the column is read per row. Top-1 columns are episode top-1; AUC and Most dev.\ are not. Pooled AUC is over all candidate rows}{table.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}The remaining family}{6}{subsection.5.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Pooled top-1 under five attribution regimes plus the sensor-only baseline for the genealogy arm (4,200 episodes). Blue keeps station identity; grey aggregates it away (the sensor-only bar has no counters). Dashed: sensor-only baseline (0.460). Dotted: per-family reference (0.695). The y-axis starts at 0.40. Binary presence matches exact counts; both print as 0.664 at three decimals.}}{6}{figure.3}\protected@file@percent }
+\newlabel{fig:ladder}{{3}{6}{Pooled top-1 under five attribution regimes plus the sensor-only baseline for the genealogy arm (4,200 episodes). Blue keeps station identity; grey aggregates it away (the sensor-only bar has no counters). Dashed: sensor-only baseline (0.460). Dotted: per-family reference (0.695). The y-axis starts at 0.40. Binary presence matches exact counts; both print as 0.664 at three decimals}{figure.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Per-family results. ``Most dev.'' is the fraction of episodes in which the root is the most deviant machine on its dominant channel. AUC uses the injected fault window (upper bound). \emph  {sensor} is the 0.4595 ablation arm; \emph  {50\%} and \emph  {exact} add genealogy at 50\% and perfect attribution; \emph  {probe} is the designated single-signature diagnostic for that family (stale-hold for loss and quality, family-conditioned window model for delay, state for breakdown, raw window for amplitude). It is not the best arm: four probes sit below the sensor ranker, so the column is read per row. Top-1 columns are episode top-1; AUC and Most dev.\ are not. Pooled AUC is over all candidate rows. Each family has 600 episodes.}}{6}{table.2}\protected@file@percent }
+\newlabel{tab:families}{{II}{6}{Per-family results. ``Most dev.'' is the fraction of episodes in which the root is the most deviant machine on its dominant channel. AUC uses the injected fault window (upper bound). \emph {sensor} is the 0.4595 ablation arm; \emph {50\%} and \emph {exact} add genealogy at 50\% and perfect attribution; \emph {probe} is the designated single-signature diagnostic for that family (stale-hold for loss and quality, family-conditioned window model for delay, state for breakdown, raw window for amplitude). It is not the best arm: four probes sit below the sensor ranker, so the column is read per row. Top-1 columns are episode top-1; AUC and Most dev.\ are not. Pooled AUC is over all candidate rows. Each family has 600 episodes}{table.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {VI}Selective Prediction}{6}{section.6}\protected@file@percent }
 \newlabel{sec:selective}{{VI}{6}{Selective Prediction}{section.6}{}}
+\citation{angelopoulos2024conformal}
 \citation{samy2011sensor}
 \citation{zhang2021integrated}
 \citation{goh2017dataset}
@@ -103,18 +99,15 @@
 \bibcite{nakata2017bigdata}{15}
 \bibcite{ide2025crossprocess}{16}
 \bibcite{miyaguchi2025wafer}{17}
-\bibcite{kuhn2021traceability}{18}
-\bibcite{leest2025observability}{19}
-\bibcite{reed2021modelling}{20}
-\bibcite{friederich2023validating}{21}
-\bibcite{hranisavljevic2026twinflow}{22}
-\bibcite{downs1993plantwide}{23}
-\bibcite{goh2017dataset}{24}
-\bibcite{geifman2017selective}{25}
-\bibcite{angelopoulos2024conformal}{26}
-\bibcite{samy2011sensor}{27}
-\bibcite{teh2020sensor}{28}
-\bibcite{elhady2018sensor}{29}
-\bibcite{zhang2021integrated}{30}
+\bibcite{reed2021modelling}{18}
+\bibcite{friederich2023validating}{19}
+\bibcite{hranisavljevic2026twinflow}{20}
+\bibcite{downs1993plantwide}{21}
+\bibcite{goh2017dataset}{22}
+\bibcite{angelopoulos2024conformal}{23}
+\bibcite{samy2011sensor}{24}
+\bibcite{teh2020sensor}{25}
+\bibcite{elhady2018sensor}{26}
+\bibcite{zhang2021integrated}{27}
 \@writefile{toc}{\contentsline {section}{References}{8}{section*.1}\protected@file@percent }
 \gdef \@abspage@last{8}

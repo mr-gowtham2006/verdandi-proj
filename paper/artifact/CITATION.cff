@@ -5,14 +5,12 @@ type: software
 authors:
   - family-names: Joshi
     given-names: Shreyas S.
-  - family-names: J.
-    given-names: Athmabhiram S.
-  - family-names: R.
-    given-names: Gowtham M.
+  - family-names: Athmabhiram
+    given-names: S. J.
+  - family-names: Gowtham
+    given-names: M. R.
   - family-names: Reddy
     given-names: P. Navadeep
-  - family-names: Krishnaswamy
-    given-names: Vani
 version: "1.0.0"
 date-released: "2026-12-01"
 license: MIT

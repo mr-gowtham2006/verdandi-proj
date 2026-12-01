@@ -46,11 +46,9 @@ Manufacturing has the records that this argument calls for: yield-monitoring
 systems already join process history to die-level outcomes
 \cite{nakata2017bigdata}, potential-loss analysis attributes defects to process
 steps \cite{ide2025crossprocess}, wafer maps support trajectory-aware
-attribution under variable routes \cite{miyaguchi2025wafer}, and traceability
-has a graph data model \cite{kuhn2021traceability}. Observability of machine
-learning systems is studied as a practice with gaps \cite{leest2025observability}.
+attribution under variable routes \cite{miyaguchi2025wafer}.
 
-What this literature does not do is treat traceability as an experimental
+In the studies reviewed here, traceability is not isolated as an experimental
 variable: the records are assumed to exist, or their absence is discussed
 qualitatively. We vary the fraction of events that are correctly attributed and
 measure what survives.
@@ -62,13 +60,11 @@ TwinFlow, a living digital-twin benchmark for anomaly detection and diagnosis in
 cyber-physical production systems \cite{hranisavljevic2026twinflow}. It ships a
 material-flow graph as context for a diagnosis method; we found no
 traceability-coverage variable to ablate. Classical testbeds such as
-Tennessee Eastman \cite{downs1993plantwide} and the Secure Water Treatment
-(SWaT) testbed \cite{goh2017dataset} have
-the same limitation: the recorded variables are fixed by the dataset, and
-their labels are the injected fault or attack window, not a culprit asset.
+Tennessee Eastman \cite{downs1993plantwide} and SWaT \cite{goh2017dataset} fix
+the recorded variables and label the fault window, not a culprit asset.
 
 \subsection{Selective prediction}
-Selective classification trades coverage for risk \cite{geifman2017selective}, and conformal risk control can certify the accepted
-set under exchangeability \cite{angelopoulos2024conformal}. We use a simple
+Selective prediction trades coverage for risk, and conformal risk control can
+certify the accepted set under exchangeability \cite{angelopoulos2024conformal}. We use a simple
 margin gate and report one operating point, not a guarantee.
 

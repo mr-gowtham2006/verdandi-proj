@@ -105,16 +105,6 @@ T.~Id{\'e} and K.~Miyaguchi, ``Cross-process defect attribution using potential 
 K.~Miyaguchi, M.~Joko, R.~Sheraw, and T.~Id{\'e}, ``Wafer defect root cause analysis with partial trajectory regression,'' in \emph{2025 36th Annual SEMI Advanced Semiconductor Manufacturing Conference (ASMC)}, 2025. [Online]. Available: \url{https://doi.org/10.1109/ASMC64512.2025.11010733}
 \BIBentrySTDinterwordspacing
 
-\bibitem{kuhn2021traceability}
-\BIBentryALTinterwordspacing
-M.~Kuhn and J.~Franke, ``Data continuity and traceability in complex manufacturing systems: a graph-based modeling approach,'' \emph{International Journal of Computer Integrated Manufacturing}, vol.~34, pp. 549--566, 2021. [Online]. Available: \url{https://doi.org/10.1080/0951192X.2021.1901320}
-\BIBentrySTDinterwordspacing
-
-\bibitem{leest2025observability}
-\BIBentryALTinterwordspacing
-J.~Leest, I.~Gerostathopoulos, P.~Lago, and C.~Raibulet, ``Monitoring and observability of machine learning systems: Current practices and gaps,'' 2025. [Online]. Available: \url{https://arxiv.org/abs/2510.24142}
-\BIBentrySTDinterwordspacing
-
 \bibitem{reed2021modelling}
 \BIBentryALTinterwordspacing
 S.~Reed, M.~L{\"o}fstrand, and J.~Andrews, ``Modelling cycle for simulation digital twins,'' \emph{Manufacturing Letters}, vol.~28, pp. 54--58, 2021. [Online]. Available: \url{https://doi.org/10.1016/j.mfglet.2021.04.004}
@@ -138,11 +128,6 @@ J.~J. Downs and E.~F. Vogel, ``A plant-wide industrial process control problem,'
 \bibitem{goh2017dataset}
 \BIBentryALTinterwordspacing
 J.~Goh, S.~Adepu, K.~N. Junejo, and A.~Mathur, ``A dataset to support research in the design of secure water treatment systems,'' in \emph{Critical Information Infrastructures Security (CRITIS 2016)}, ser. Lecture Notes in Computer Science.\hskip 1em plus 0.5em minus 0.4em\relax Springer International Publishing, 2017, vol. 10242, pp. 88--99. [Online]. Available: \url{https://doi.org/10.1007/978-3-319-71368-7_8}
-\BIBentrySTDinterwordspacing
-
-\bibitem{geifman2017selective}
-\BIBentryALTinterwordspacing
-Y.~Geifman and R.~El-Yaniv, ``Selective classification for deep neural networks,'' in \emph{Advances in Neural Information Processing Systems 30 (NeurIPS 2017)}, 2017. [Online]. Available: \url{https://arxiv.org/abs/1705.08500}
 \BIBentrySTDinterwordspacing
 
 \bibitem{angelopoulos2024conformal}

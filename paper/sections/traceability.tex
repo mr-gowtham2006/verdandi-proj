@@ -8,8 +8,7 @@ conservation, and suspect parts are held in a quarantine path. What it did not
 do was export these quantities as per-station observations. The ground truth
 knew the origin; the observation did not. Real plants do record
 this information: yield systems join process history to outcomes
-\cite{nakata2017bigdata,ide2025crossprocess}, and traceability has a graph data
-model \cite{kuhn2021traceability}, so the omission is a schema choice.
+\cite{nakata2017bigdata,ide2025crossprocess}, so the omission is a schema choice.
 
 We add three episode-level counters, exported for every machine:
 \emph{lost}, the number of units dropped at that station; \emph{reject}, the
@@ -44,13 +43,16 @@ Adding one model per family on top raises the pooled number to 0.6952. This is a
 configuration score, not a bound: it assumes every event is attributed to the
 correct station and a family-specific model is available.
 
-\subsection{Realistic attribution}
+\subsection{Controlled partial attribution}
 Perfect traceability is not a realistic assumption. Real
 manufacturing-execution-system (MES) data has missing scans, shared tools,
 rework and manual entries. We therefore degrade the observable before feature
 construction: we keep half of each station's events at the true station and
 scatter the other half uniformly over the 26 machines, including the true one.
-The total number of events is unchanged; only the attribution is corrupted. No
+Formally, an event at station $s$ is recorded at $s$ with probability $c$ and
+otherwise at a uniformly chosen machine, so the true station stays a possible
+destination and the expected retained fraction is $c$. The total number of
+events is unchanged; only the attribution is corrupted. No
 battery regeneration is needed, and the perturbation is seeded. Half of the
 events is a harsher condition than it sounds: root counts are one or two, so
 35\% of root-record episodes lose their record entirely, which makes 0.616
@@ -69,9 +71,7 @@ The two levers are complementary. A per-machine staleness feature lifts loss
 from 0.138 to 0.872 and pooled top-1 from 0.4595 to 0.5760. Genealogy alone
 lifts quality from 0.140 to 0.417 at 50\% attribution and pooled to 0.5607. The
 two together reach 0.686 at perfect attribution and \best{0.616} at 50\%
-attribution. The per-family-rerank configuration scores 0.6952. Loss
-and quality are moved by different representations; neither lever moves delay,
-and the delay head does not move loss or quality.
+attribution. The per-family-rerank configuration scores 0.6952. 
 
 \subsection{What the gain depends on}
 Fig.~\ref{fig:ladder} and Table~\ref{tab:families} give the degradation ladder
@@ -108,10 +108,10 @@ the root is the most deviant machine on its dominant channel. AUC uses the
 injected fault window (upper bound). \emph{sensor} is the 0.4595 ablation arm;
 \emph{50\%} and \emph{exact} add genealogy at 50\% and perfect attribution;
 \emph{probe} is the designated single-signature diagnostic for that family
-(stale-hold for loss and quality, window model for delay, state for breakdown,
-raw window for amplitude). It is not the best arm: four probes sit below the
+(stale-hold for loss and quality, family-conditioned window model for delay,
+state for breakdown, raw window for amplitude). It is not the best arm: four probes sit below the
 sensor ranker, so the column is read per row. Top-1 columns are episode top-1;
-AUC and Most dev.\ are not. Pooled AUC is over all candidate rows.}
+AUC and Most dev.\ are not. Pooled AUC is over all candidate rows. Each family has 600 episodes.}
 \label{tab:families}
 \scriptsize
 \setlength{\tabcolsep}{2.0pt}
@@ -136,9 +136,7 @@ pooled & & & 0.818 & 0.460 & \best{0.561} & 0.664 & --- \\
 
 Uniform scattering is the average-case corruption. Scattering mis-scans to
 topological neighbours instead gives 0.557, and a neighbour-only worst case
-gives 0.541, so 0.5607 is optimistic by 0.004--0.020. Real mis-scans cluster on
-parts that look alike and on adjacent rework nodes, which is the regime the
-0.541 bound represents. The counters are zero outside the root and in clean
+gives 0.541, so 0.5607 is optimistic by 0.004--0.020. The counters are zero outside the root and in clean
 episodes, and are episode totals with no latency, so 0.5607 is an upper bound on
 a zero-background, retrospective observable, not a plant model.
 

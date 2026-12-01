@@ -1,0 +1,145 @@
+From Alarms to Origins: Detection, Traceback,
+ and the Traceability Ceiling in a Factory Twin
+ Shreyas S. Joshi Gowtham M. R. Department of Artificial Intelligence and Machine Learning Department of Artificial Intelligence and Machine Learning
+ BMS Institute of Technology and Management BMS Institute of Technology and Management
+ Bengaluru, India Bengaluru, India
+ shreyasjoshi2511@gmail.com gowthammr2006@gmail.com
+
+ Athmabhiram S. J. P. Navadeep Reddy
+Department of Artificial Intelligence and Machine Learning Department of Artificial Intelligence and Machine Learning
+ BMS Institute of Technology and Management BMS Institute of Technology and Management
+ Bengaluru, India Bengaluru, India
+ athmabhiram@gmail.com navadeep9699@gmail.com
+
+ Abstract—On a coupled factory line, the machine that raises Diagnosis asks which machine started it and is scored on top-
+the alarm is usually a victim. We built a 26-machine discrete- k over a candidate set. The two are often conflated. When
+event twin to separate detection from traceback and to control diagnosis is benchmarked with a candidate set that already
+what the plant records. Detection is not the bottleneck on this
+twin: at one operating point a frozen sentinel retrieves 0.800 ofcontains the fault, or with a retrieval step that is close to trivial,
+faulted episodes at a 0.032 clean-fire rate over 4,200 fault and model changes look like the fix [1]. On a deliberately hard,
+600 clean episodes. Traceback is. A 26-way ranker reaches 0.4595 propagation-aware benchmark, eleven state-of-the-art models
+post-detection (stage-2) pooled top-1 (identity-free ablation; 0.4579
+ average 0.21 top-1 and the best reaches 0.37 [2]. That number
+deployed), only 0.092 above a one-line deviation heuristic, and is a statement about the task as much as about the methods. six ablation arms that each change one evidence source move it
+by at most 0.002. The failure is not one missing record: each We ask a narrower question. On a plant where the ground
+ truth is known and detection is held fixed, is the limiting
+family’s signature lives elsewhere. Quality is not stamped with its
+producing station, so a per-machine stale check is near the 0.038factor the model or the records? We use a 26-machine discrete-
+chance rate (0.047); per-station genealogy lifts quality from 0.140
+ event twin with seven fault families, seeded injection, and free
+to 0.417 at 50% attribution. Loss is recorded as a frozen sensor:ground truth. It is not a claim about a particular factory, but
+a per-machine staleness feature lifts loss from 0.138 to 0.872. Delay is recorded only in arrival order: a family-conditioned an instrument that changes one thing at a time: the model, the
+window model reaches 0.875 against 0.323. Combined, validity candidate set, the evidence window, or what the plant records. and genealogy reach 0.616 at 50% attribution (genealogy alone Detection is not the bottleneck on this instrument. A frozen
+0.5607); perfect attribution reaches 0.686, against a 0.6952 per-sentinel retrieves 0.800 of faulted episodes at a 0.032 clean-fire
+family configuration score. All attribution numbers assume a rate over 4,200 fault and 600 clean episodes. Traceback is. The
+zero-background observable, so 0.616 is optimistic; the 0.872
+ traceback pipeline, a per-episode teacher vote followed by a
+detects a frozen sensor, not a lost unit. Within those limits, the
+ 26-way LambdaRank model, reaches 0.4595 stage-2 pooled
+ceiling is what the record preserves and how the features represent
+it, not, on this instrument, model size. top-1 in its identity-free ablation arm (0.4579 deployed; the
+ Index Terms—fault diagnosis, root-cause analysis, digital twin,
+ difference is within noise). That is 0.092 above a one-line
+observability, traceability, selective prediction heuristic that simply picks the most deviant machine, and six
+ ablation arms that each change one evidence source move the
+ I. I NTRODUCTION number by at most 0.002. Machine identity, wider candidate
+ A machine stops in the middle of a line. Its output buffer sets, causal features and rerankers all fail to move the ceiling. drains, the stations downstream starve one after another, and We began with a traceability hypothesis: the plant does not
+the buffers upstream fill until the feed machines block. By then record which station produced a scrap, a reject or a defect,
+the plant reports a dozen alarms; the machine that started the so the ranker cannot separate the root from its victims. The
+cascade is one of them, but it is not the loudest and is rarely audit showed that this is true for one family, but that the
+suspected first. Rework loops and a shared material-handling general failure is representational: each family’s signature lives
+fleet make the picture worse: the alarm at the assembly cell in a different part of the record, and a feature set tuned to
+can be several hops from the fault. amplitude misses it. The seven families fall into five regimes. This is the root-cause diagnosis problem, and it is not Categorical: breakdown forces the root DOWN and is read
+the detection problem. Detection asks whether something is from the state channel (0.887). Amplitude: bias, drift and spike
+wrong and is scored on windows, alarms and false-alarm rates. move the root’s own observation but propagate to neighbours
+(0.56–0.59). Stale-hold: loss replaces the origin’s sample with Our candidate set is dense (all 26 machines are scored for
+its previous value; mean/max/standard-deviation summaries every episode), so retrieval is not the constraint we study; the
+cannot express run length (0.138), a per-machine staleness constraint is whether the correct machine can be separated at
+feature can (0.872). Timing: delay adds cycle steps; onsets all. That question is this paper’s. reach 0.323, a window model 0.875. Absent: quality leaves
+no station-level signature (0.140); genealogy is the only lever B. Industrial root-cause analysis
+(0.417 at 50% attribution). Section IV gives the evidence for
+each. Plant-wide fault-propagation analysis has long treated the
+ This paper makes five contributions. process graph as the object that carries a disturbance from its
+ 1) A representation audit that separates five signature origin to its symptoms [5]. Recent work learns that graph or
+ regimes and three levers: sensor validity for loss, geneal- its hierarchy [6], or attributes defects counterfactually through
+ ogy for quality, and timing for delay. Each is strongest a manufacturing environment [7]. Causal primitives such as
+ on its own family; genealogy also lifts loss (0.472 at Granger predictability and transfer entropy are natural tools for
+ 50% attribution), but validity dominates there (0.872). the same job [8], [9]. Their empirical record is mixed: causal
+ 2) A per-machine staleness feature that lifts loss from 0.138 inference helps microservice RCA only up to a point [10], and
+ to 0.872 with no labels, no per-machine clean baseline, the assumptions behind causal discovery are often violated on
+ no fault interval and no MES work. real data [11], [12]. 3) A realistic genealogy result for quality: 0.140 to 0.417 at We tested the causal route directly. Onset-derived propaga-
+ 50% correct attribution (0.913 exact), with the degrada- tion features and raw-signal lagged transfer-entropy features
+ tion ladder and the finding that binary presence matches each changed pooled top-1 by exactly zero. We report that as
+ exact counts. a bound on our implementation, not as evidence against the
+ 4) A timing model for delay: 0.875 with a per-family field: the onset set summarises the information already in the
+ window model against 0.323 for the deployed ranker, direction features, and a stronger estimator remains untested. and 0.045 for a change-point baseline. 5) Combined, validity and genealogy reach 0.616 at 50% C. Observability, traceability and data work
+ attribution (genealogy alone 0.5607); perfect attribution
+ A separate literature argues that data work, not model work,
+ reaches 0.686, against a 0.6952 per-family configuration
+ dominates failures in high-stakes systems [13], and that data
+ score. dependencies carry more hidden cost than the model itself [14]. We do not claim a new algorithm, a state-of-the-art diagnosis Manufacturing has the records that this argument calls for:
+result, or deployment on a real plant. The loss lever detects yield-monitoring systems already join process history to die-
+the twin’s stale-hold mechanism, which is a sensor fault, not level outcomes [15], potential-loss analysis attributes defects
+material-loss inference. We did not exhaustively test model to process steps [16], wafer maps support trajectory-aware
+capacity: no sequence or graph model is trained on the full attribution under variable routes [17]. window, and the delay head is family-conditioned. The causal-
+ In the studies reviewed here, traceability is not isolated as
+feature result is a statement about our implementation, not a
+ an experimental variable: the records are assumed to exist, or
+refutation of causal discovery. Section II positions the work;
+ their absence is discussed qualitatively. We vary the fraction of
+Section III describes the twin and the pipeline; Section IV
+ events that are correctly attributed and measure what survives. diagnoses the five regimes; Section V introduces genealogy and
+the combined ladder; Section VI reports a selective operating
+point; Section VII states the threats to validity. D. Digital twins and simulation-based evaluation
+
+ II. R ELATED W ORK Simulation twins are validated instruments when their
+ modelling cycle and verification are documented [18], [19]. A. Diagnosis as search and ranking
+ The closest benchmark is HSU TwinFlow, a living digital-
+ Model-based diagnosis treats fault isolation as a generate-and- twin benchmark for anomaly detection and diagnosis in cyber-
+test search over components and their models [3]. Data-driven physical production systems [20]. It ships a material-flow graph
+diagnosis keeps the search shape but replaces the model with a as context for a diagnosis method; we found no traceability-
+scorer: retrieve a candidate set, then rank it. The decomposition coverage variable to ablate. Classical testbeds such as Tennessee
+matters because the two stages fail differently. A recent audit Eastman [21] and SWaT [22] fix the recorded variables and
+of root-cause analysis separates retrieval from reranking and label the fault window, not a culprit asset. finds that a statistical baseline mis-ranks the true cause in
+79–100% of industrial cyber-physical cases, while retrieval in
+ E. Selective prediction
+microservice benchmarks is nearly solved at 98–100% [1]. A
+propagation-aware benchmark re-evaluates eleven models on a Selective prediction trades coverage for risk, and conformal
+harder task and finds a mean top-1 of 0.21 and a best of 0.37 risk control can certify the accepted set under exchangeability
+[2]. Evaluation protocols can inflate anomaly-detection scores [23]. We use a simple margin gate and report one operating
+without changing the underlying detector [4]. point, not a guarantee. III. FACTORY T WIN AND D IAGNOSTIC P IPELINE D. Traceback
+ Fig. 1 summarises the pipeline. Stage one is a multiclass
+A. Plant and episodes
+ histogram gradient-boosted teacher trained on identity-carrying
+ The twin is a hand-written SimPy discrete-event model of a window features. For each episode it produces a per-machine
+26-machine plant. Three lines (6, 7 and 5 machines) feed probability share by averaging the teacher’s output over the
+a packaging fork (3 machines), an assembly cell (ASM0, episode’s windows. Stage two is a LightGBM LambdaRank
+ASM1, INSP0, ASM2) and a rework loop (RWK0). Every model over the 26 machine candidates, with truncation level
+inter-machine gap is a finite first-in, first-out (FIFO) buffer, 5, 7 leaves, at least 20 rows per leaf, 200 rounds and 20-
+and transfers from the line tails to the assembly cell share a round early stopping. Each candidate row carries its teacher
+three-vehicle automated guided vehicle (AGV) pool. Machines share, maximum share, rank, standardised share, the gaps to
+are named by line (A, B, C) and position; the assembly cell the top two shares, direction and onset evidence. The deployed
+is ASM0/1/2, with INSP0 and the rework loop RWK0. Each model adds a machine identity indicator; the ablation arm
+episode runs for T = 300 simulated seconds (one tick is one removes it. The label is 1 for the ground-truth root and 0 for
+second); the first 120 ticks are a clean calibration window, and the other 25 candidates, giving one positive per query. Folds
+the first 15 ticks are a warm-up excluded from all features. are episode-grouped and family-stratified, so no window from
+Seven fault families are injected after tick 120: spike, bias and an evaluation episode appears in training. The primary metric
+drift perturb the origin’s observation; loss holds the origin’s is pooled top-1: the fraction of faulted episodes whose highest-
+sensor sample at its previous value and condemns held parts; scoring candidate is the root. For selective prediction we use
+delay adds cycle steps; breakdown forces the origin DOWN; the teacher-share margin, defined as the difference between the
+quality raises the origin’s reject rate. Two severity rungs top two per-machine probability shares. are used: incipient at 0.5σ and caricature at 4.0σ, where σ
+ E. What is fixed and what varies
+is the machine class’s clean noise standard deviation. The
+measurement battery contains 300 episodes per family and Holding the detector, the teacher, the candidate set, folds
+rung (4,200 fault episodes) plus 600 clean episodes. Fault and metric fixed lets us vary one thing at a time: the ranker’s
+origins are drawn uniformly over the 26 machines and onsets features, the evidence window, or the observability of the plant. uniformly over the feasible window, so no machine or clock The baseline is the ranker without accounting features and
+position is over-represented. without the 26 identity columns (0.4595); the deployed ranker
+ with identity scores 0.4579, within noise. We use the 0.4595
+ arm because it shares the harness with the station and attribution
+B. Observations
+ arms. At every tick the exporter records, for each machine, the The pipeline is deterministic: a second model seed repro-
+process observation obs, the discrete state, throughput, dwell, duces the same top-1 exactly (0.4595 sensor-only, 0.6638
+lagged throughput, current, wear state and down-run length, with accounting), so the uncertainty we report is sampling
+plus 26 buffer occupancies. The observation is a clamped, uncertainty over episodes, estimated by a paired bootstrap
+state-offset signal: blocked, starved and down states shift the with 4,000 resamples. All numbers come from seed 0 unless
+mean. The discrete state is exported separately, which is why stated.
