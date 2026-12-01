@@ -71,7 +71,7 @@ probability shares.
 \node[proc] (det) at (5.0,1.55) {Frozen detector\\0.800 retrieval @ 0.032};
 \node[proc] (teach) at (5.0,0) {Stage-1 teacher\\per-machine vote shares};
 \node[proc] (onset) at (5.0,-1.55) {Onsets and state\\direction evidence};
-\node[proc] (rank) at (10.1,0) {Stage-2 ranker\\26-way LambdaRank};
+\node[proc] (rank) at (10.1,0) {Stage-2 ranker\\26-way LambdaRank\\{\scriptsize delay $\to$ opt-in head}};
 \node[proc] (gate) at (14.4,0) {Margin gate\\serve or abstain};
 \node[obs] (acct) at (10.1,-1.75) {Per-station accounting\\lost $\cdot$ reject $\cdot$ defect};
 
@@ -89,7 +89,9 @@ probability shares.
 \end{tikzpicture}
 \caption{The diagnostic pipeline. Detection is frozen; traceback combines three
 evidence sources. The per-station accounting channels (orange) are the only
-component that changes between the sensor-only and traceability conditions.}
+component that changes between the sensor-only and traceability conditions.
+Delay faults can route to an opt-in per-family head; the default ranker is
+unchanged.}
 \label{fig:pipeline}
 \end{figure*}
 
