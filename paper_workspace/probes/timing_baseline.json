@@ -1,0 +1,9 @@
+{
+ "n_episodes": 600,
+ "top1": {
+  "max_score": 0.045,
+  "earliest_strong": 0.0367,
+  "discounted": 0.0417
+ },
+ "note": "max-t change point on dwell/tput/tputlag/obs, 180-tick window"
+}

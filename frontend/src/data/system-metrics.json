@@ -181,6 +181,18 @@
    "source": "/tmp/sota-benchmark/SOTA_REPORT.md (Kaggle mirror v3, 26-channel stage-order mapping, frozen hyperparams)",
    "status": "recall transfers, operating point does NOT (F1 0.11 vs 0.725, clean-fire 1.00 vs 0.032)",
    "value": "35/35"
+  },
+  {
+   "label": "delay specialist top-1 (served 7-channel window)",
+   "value": 0.87,
+   "n": 600,
+   "lineage": "models/delay_head.json; scripts/train_delay_head.py"
+  },
+  {
+   "label": "second-configuration station replication (pooled top-1)",
+   "value": 0.6631,
+   "n": 4200,
+   "lineage": "paper_workspace/probes/seed2_summary.json"
   }
  ]
 }

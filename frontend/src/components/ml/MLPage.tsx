@@ -59,10 +59,18 @@ export function MLPage(): React.JSX.Element {
         <ModelCard
           name="station-accounting ranker"
           status="SCOPED"
-          numbers="pooled 0.5607 at 50% attribution / 0.6952 at perfect (baseline 0.4595); loss 0.472/0.770, quality 0.417/0.952; n=4200 seed=0"
+          numbers="pooled 0.5607 at 50% attribution / 0.6952 at perfect (baseline 0.4595); second config 0.4645 -> 0.6631; loss 0.472/0.770, quality 0.417/0.952; n=4200 seed=0"
           consumes="per-family LambdaRank + lost/reject/defect_by_machine accounting"
           emits="ranked root candidate per family"
-          verdict="Weak families solved by observability: loss 0.138 -> 0.472 realistic, quality 0.140 -> 0.417. Degrades to baseline below ~25% attribution; station identity (not magnitude) carries it. Delay 0.433 is the last weak family."
+          verdict="Weak families solved by observability: loss 0.138 -> 0.472 realistic, quality 0.140 -> 0.417. Degrades to baseline below ~25% attribution; station identity (not magnitude) carries it. The effect replicates on a second configuration."
+        />
+        <ModelCard
+          name="delay specialist"
+          status="SCOPED"
+          numbers="delay top-1 0.875 offline (180 bins) / 0.87 served (7 ch, 60 bins); deployed ranker 0.323; n=600 seed=0"
+          consumes="180-tick window: obs, tput, tputlag, dwell, current, downrun, state"
+          emits="opt-in delay root; default ranker unchanged"
+          verdict="Delay is a modelling gap, not observability: a per-family window model recovers 0.87; a simple change-point baseline reaches only 0.045."
         />
         <ModelCard
           name="teacher-share margin gate"

@@ -1,0 +1,13 @@
+{
+ "n_episodes": 4200,
+ "top1": 0.0771,
+ "per_family": {
+  "bias": 0.0467,
+  "breakdown": 0.1733,
+  "delay": 0.1233,
+  "drift": 0.06,
+  "loss": 0.0267,
+  "quality": 0.04,
+  "spike": 0.07
+ }
+}

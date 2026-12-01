@@ -126,7 +126,26 @@ def record_to_frame(record: dict[str, Any]) -> tuple[pd.DataFrame, list[str]]:
         col = f"obs_{m}"
         obs_cols.append(col)
         data[col] = [float(v) for v in record["obs"][idx[m]]]
-        data[f"state_{m}"] = [str(v) for v in record["states"][idx[m]]]
+        states = [str(v) for v in record["states"][idx[m]]]
+        data[f"state_{m}"] = states
+        tput = np.asarray(record["throughput"][idx[m]], dtype=float)
+        data[f"tput_{m}"] = tput
+        data[f"current_{m}"] = [float(v) for v in record["currents"][idx[m]]]
+        data[f"tputlag_{m}"] = np.concatenate(([0.0], tput[:-1]))
+        down = (np.asarray(states) == "DOWN").astype(float)
+        run = 0.0
+        downrun = np.empty(len(down), dtype=float)
+        for i, v in enumerate(down):
+            run = run + 1.0 if v else 0.0
+            downrun[i] = run
+        data[f"downrun_{m}"] = downrun
+        dwell = np.empty(len(states), dtype=float)
+        run, prev = 0.0, None
+        for i, v in enumerate(states):
+            run = run + 1.0 if v == prev else 1.0
+            dwell[i] = run
+            prev = v
+        data[f"dwell_{m}"] = dwell
     return pd.DataFrame(data), obs_cols
 
 

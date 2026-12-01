@@ -1,0 +1,3 @@
+topo50 {'pooled': 0.5571, 'per': {'bias': 0.58, 'breakdown': 0.9617, 'delay': 0.3983, 'drift': 0.5633, 'loss': 0.445, 'quality': 0.3817, 'spike': 0.57}}
+topo_worst {'pooled': 0.5414, 'per': {'bias': 0.5783, 'breakdown': 0.95, 'delay': 0.34, 'drift': 0.5633, 'loss': 0.4017, 'quality': 0.3783, 'spike': 0.5783}}
+wrote paper_workspace/probes/topo_misattrib.json

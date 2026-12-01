@@ -1,0 +1,79 @@
+{
+ "baseline_s0": {
+  "pooled": 0.4595,
+  "per_family": {
+   "bias": 0.5883,
+   "breakdown": 0.8867,
+   "delay": 0.3233,
+   "drift": 0.5617,
+   "loss": 0.1383,
+   "quality": 0.14,
+   "spike": 0.5783
+  }
+ },
+ "station_s0": {
+  "pooled": 0.6638,
+  "per_family": {
+   "bias": 0.585,
+   "breakdown": 0.9117,
+   "delay": 0.335,
+   "drift": 0.5717,
+   "loss": 0.75,
+   "quality": 0.9133,
+   "spike": 0.58
+  }
+ },
+ "baseline_s1": {
+  "pooled": 0.4595,
+  "per_family": {
+   "bias": 0.5883,
+   "breakdown": 0.8867,
+   "delay": 0.3233,
+   "drift": 0.5617,
+   "loss": 0.1383,
+   "quality": 0.14,
+   "spike": 0.5783
+  }
+ },
+ "station_s1": {
+  "pooled": 0.6638,
+  "per_family": {
+   "bias": 0.585,
+   "breakdown": 0.9117,
+   "delay": 0.335,
+   "drift": 0.5717,
+   "loss": 0.75,
+   "quality": 0.9133,
+   "spike": 0.58
+  }
+ },
+ "station_perfamily_s0": {
+  "pooled": 0.6952,
+  "per_family": {
+   "bias": 0.58,
+   "breakdown": 0.975,
+   "delay": 0.4333,
+   "drift": 0.5817,
+   "loss": 0.77,
+   "quality": 0.9517,
+   "spike": 0.575
+  }
+ },
+ "severity": {
+  "caricature": {
+   "n": 2100,
+   "top1": 0.6319
+  },
+  "incipient": {
+   "n": 2100,
+   "top1": 0.2838
+  }
+ },
+ "gate_sensor_only": {
+  "coverage": 0.6114,
+  "accuracy": 0.697,
+  "risk": 0.303,
+  "n_fit": 2100,
+  "n_eval": 2100
+ }
+}

@@ -1,0 +1,29 @@
+[
+ {
+  "seed": 70001,
+  "root_id": null,
+  "root_ids": [
+   "A0",
+   "B2"
+  ],
+  "n_faults": 2
+ },
+ {
+  "seed": 70002,
+  "root_id": null,
+  "root_ids": [
+   "A0",
+   "B2"
+  ],
+  "n_faults": 2
+ },
+ {
+  "seed": 70003,
+  "root_id": null,
+  "root_ids": [
+   "A0",
+   "B2"
+  ],
+  "n_faults": 2
+ }
+]

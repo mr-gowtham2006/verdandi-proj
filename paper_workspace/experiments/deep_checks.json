@@ -1,0 +1,29 @@
+{
+ "baselines": {
+  "n_episodes": 4200,
+  "random": 0.0385,
+  "most_dev": 0.3676,
+  "most_down": 0.1793,
+  "last_alarm": 0.0964,
+  "family_prior": 0.0419,
+  "teacher": 0.451
+ },
+ "delay": {
+  "n": 600,
+  "most_deviant_hit": 0.0583,
+  "median_dev_rank": 13,
+  "last_alarm_hit": 0.025
+ },
+ "realistic_delta": {
+  "baseline": 0.4595,
+  "attrib50": 0.5607,
+  "delta": 0.1012,
+  "ci95": [
+   0.09,
+   0.1124
+  ],
+  "n_episodes": 4200,
+  "improved": 525,
+  "worsened": 100
+ }
+}

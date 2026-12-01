@@ -1,0 +1,37 @@
+\section{Discussion and Conclusion}
+
+Factory diagnosis is usually framed as a modelling problem: better features,
+better rankers, better causal graphs. On this twin that framing has a low
+ceiling. Six ablation arms moved pooled top-1 by at most 0.002, and the whole
+stack beat a one-line deviation heuristic by 0.092. The families that held the
+pooled number down were not hard to model. They were not recorded. For loss and
+quality faults the root was the most deviant machine in 4--6\% of episodes, and
+separability was 0.55--0.57, at chance. No model can recover a distinction the
+telemetry does not contain.
+
+Three per-station counters changed that. Under perfect attribution they raise
+pooled top-1 from 0.4595 to 0.6638; under a realistic 50\% attribution they
+reach 0.5607 (+0.1012, 95\% CI [0.0900, 0.1124]) and lift the two failing families
+from 0.138/0.140 to 0.472/0.417. The gain depends on station identity, not
+magnitude: aggregating to the line level recovers 0.5169, and binary presence
+matches exact counts. The ceiling was observability for loss and quality, the fix was data
+engineering, and the honest number is 0.5607. For delay the ceiling was the
+model, and a per-family head recovers it.
+
+The practical lesson is a three-test observability audit.
+First, train a classifier to separate the root from the other candidates on the
+telemetry; if the AUC is at chance, no ranker will fix it. Second, count
+how often the root is the most deviant machine; if it is at chance, the
+deviation features are not evidence. That test is a screen: delay is not
+most-deviant, yet a window model recovers it; a timing family needs the third
+test. Third, add the observable you believe is
+missing and re-run the ablation; if the ceiling does not move, the observable is
+not the constraint. The audit takes hours and decides whether to buy a model or a sensor.
+
+Two problems remain: delay's head is not yet the default, and the plant is
+simulated. The result should be repeated on a plant that records scrap, reject
+and quarantine at station granularity; traceability-aware benchmarks would let
+that comparison happen, because a benchmark without attribution coverage
+cannot separate method from data.
+
+The ceiling was not the model. It was the column the plant never wrote.

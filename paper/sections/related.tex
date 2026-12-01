@@ -1,0 +1,83 @@
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Diagnosis as search and ranking}
+Model-based diagnosis treats fault isolation as a generate-and-test search over
+components and their models \cite{dekleer1987diagnosing}. Data-driven diagnosis
+keeps the search shape but replaces the model with a scorer: retrieve a
+candidate set, then rank it. The decomposition matters because the two stages
+fail differently. A recent audit of root-cause analysis separates retrieval
+from reranking and finds that a statistical baseline mis-ranks the true cause in
+79--100\% of industrial cyber-physical cases, while retrieval in microservice
+benchmarks is nearly solved at 98--100\% \cite{muhammad2026where}. A propagation-aware
+benchmark re-evaluates eleven models on a harder task and finds a mean top-1 of
+0.21 and a best of 0.37 \cite{fang2026rethinking}. Evaluation
+protocols can inflate anomaly-detection scores without changing the underlying
+detector \cite{kim2022rigorous,fourure2021anomaly}. Benchmark critiques make the
+same point at the dataset level \cite{wu2021flawed,liu2024elephant,
+wenig2022timeeval}.
+
+Our candidate set is dense (all 26 machines are scored for every episode), so
+the retrieval stage is not the constraint we study. The constraint is whether
+the correct machine can be separated at all. That question is prior to
+reranking, and it is the one this paper measures.
+
+\subsection{Industrial root-cause analysis}
+Plant-wide fault-propagation analysis has long treated the process graph as the
+object that carries a disturbance from its origin to its symptoms
+\cite{yang2012progress}. Recent work learns that graph or its hierarchy
+\cite{dong2023hierarchical,jiang2024plantwide}, or attributes defects
+counterfactually through a manufacturing environment
+\cite{srivastava2026counterfactual}. Causal primitives such as Granger
+predictability and transfer entropy are natural tools for the same job
+\cite{granger1969investigating,schreiber2000measuring}. Their empirical record
+is mixed: causal inference helps microservice RCA only up to a point
+\cite{pham2024causal}, and the assumptions behind causal discovery are often
+violated on real data \cite{jonnalagedda2026where,reisach2021beware}.
+
+We tested the causal route directly. Onset-derived propagation features and
+raw-signal lagged transfer-entropy features each changed pooled top-1 by
+exactly zero. We report that as a bound on our implementation, not as evidence
+against the field: the onset set we used summarises the same information as the
+direction features already in the ranker, and a stronger causal estimator
+remains untested here.
+
+\subsection{Observability, traceability and data work}
+A separate literature argues that data work, not model work, dominates failures
+in high-stakes systems \cite{sambasivan2021data}, and that data dependencies
+carry more hidden cost than the model itself \cite{sculley2015hidden}.
+Manufacturing has the records that this argument calls for: yield-monitoring
+systems already join process history to die-level outcomes
+\cite{nakata2017bigdata}, potential-loss analysis attributes defects to process
+steps \cite{ide2025crossprocess}, wafer maps support trajectory-aware
+attribution under variable routes \cite{miyaguchi2025wafer}, and traceability
+has a graph data model \cite{kuhn2021traceability}. Observability of machine
+learning systems is studied as a practice with gaps \cite{leest2025observability}.
+
+What this literature does not do is treat traceability as an experimental
+variable. The records are assumed to exist, or their absence is discussed
+qualitatively. We vary the fraction of events that are correctly attributed and
+measure what survives. That is the experiment this paper contributes.
+
+\subsection{Digital twins and simulation-based evaluation}
+Simulation twins are validated instruments when their modelling cycle and
+verification are documented \cite{reed2021modelling,friederich2023validating,
+bitencourt2024verification}. The closest benchmark is HSU
+TwinFlow, a living digital-twin benchmark for anomaly detection and diagnosis in
+cyber-physical production systems \cite{hranisavljevic2026twinflow}. It ships a
+material-flow graph as context for a diagnosis method; we found no
+traceability-coverage variable to ablate. Classical testbeds such as
+Tennessee Eastman \cite{downs1993plantwide} and the Secure Water Treatment
+(SWaT) testbed \cite{goh2017dataset} have
+the same limitation: the recorded variables are fixed by the dataset, and
+their labels are the injected fault or attack window, not a culprit asset.
+
+\subsection{Selective prediction and learned explainers}
+Selective classification trades coverage for risk \cite{geifman2017selective,
+geifman2019selectivenet}, and conformal risk control can certify the accepted
+set under exchangeability \cite{angelopoulos2024conformal}. We use a simple
+margin gate and report one operating point, not a guarantee.
+
+LLMs reach 99.4\% on localised faults but 76.5\% when faults propagate
+\cite{westermann2026contextualizing}; they address a different task and data,
+and are not a baseline.

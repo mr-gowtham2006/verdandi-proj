@@ -1,0 +1,82 @@
+{
+ "note": "window 120-300, z-scored per channel within window; no clean prefix, no fault interval",
+ "families": {
+  "loss": {
+   "n_episodes": 600,
+   "n_features": 1440,
+   "auc": 0.4973,
+   "auc_ci": [
+    0.4746,
+    0.5211
+   ],
+   "top1": 0.04,
+   "seconds": 21.7
+  },
+  "quality": {
+   "n_episodes": 600,
+   "n_features": 1440,
+   "auc": 0.4842,
+   "auc_ci": [
+    0.4614,
+    0.5085
+   ],
+   "top1": 0.0517,
+   "seconds": 75.8
+  },
+  "breakdown": {
+   "n_episodes": 600,
+   "n_features": 480,
+   "auc": 1.0,
+   "auc_ci": [
+    1.0,
+    1.0
+   ],
+   "top1": 1.0,
+   "seconds": 11.9
+  },
+  "bias": {
+   "n_episodes": 600,
+   "n_features": 480,
+   "auc": 0.7442,
+   "auc_ci": [
+    0.7166,
+    0.7718
+   ],
+   "top1": 0.5067,
+   "seconds": 14.7
+  },
+  "drift": {
+   "n_episodes": 600,
+   "n_features": 480,
+   "auc": 0.7342,
+   "auc_ci": [
+    0.7073,
+    0.7583
+   ],
+   "top1": 0.32,
+   "seconds": 14.8
+  },
+  "spike": {
+   "n_episodes": 600,
+   "n_features": 480,
+   "auc": 0.7559,
+   "auc_ci": [
+    0.73,
+    0.7803
+   ],
+   "top1": 0.495,
+   "seconds": 13.6
+  },
+  "delay": {
+   "n_episodes": 600,
+   "n_features": 480,
+   "auc": 0.9819,
+   "auc_ci": [
+    0.9777,
+    0.9861
+   ],
+   "top1": 0.865,
+   "seconds": 13.4
+  }
+ }
+}

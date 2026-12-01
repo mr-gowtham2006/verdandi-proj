@@ -1,0 +1,115 @@
+\section{Factory Twin and Diagnostic Pipeline}
+\label{sec:testbed}
+
+\subsection{Plant and episodes}
+The twin is a hand-written SimPy discrete-event model of a 26-machine plant.
+Three lines (6, 7 and 5 machines) feed a packaging fork (3 machines), an
+assembly cell (ASM0, ASM1, INSP0, ASM2) and a rework loop (RWK0). Every
+inter-machine gap is a finite first-in, first-out (FIFO) buffer, and transfers from the line tails to
+the assembly cell share a three-vehicle automated guided vehicle (AGV) pool. Each episode runs for
+$T=300$ ticks; the first 120 ticks are a clean calibration window, and the first
+15 ticks are a warm-up excluded from all features. Seven fault families are
+injected after tick 120: spike, bias and drift perturb the origin's observation;
+loss drops sensor samples and condemns held parts; delay adds cycle steps;
+breakdown forces the origin \textsc{down}; quality raises the origin's reject
+rate. Two severity rungs are used: incipient at $0.5\sigma$ and caricature at
+$4.0\sigma$. The measurement battery contains 300 episodes per family and rung
+(4,200 fault episodes) plus 600 clean episodes. Fault origins are drawn
+uniformly over the 26 machines and onsets uniformly over the feasible window, so
+no machine or clock position is over-represented.
+
+\subsection{Observations}
+At every tick the exporter records, for each machine, the process observation
+\texttt{obs}, the discrete state, throughput, dwell, lagged throughput, current,
+wear state and down-run length, plus 26 buffer occupancies. The observation is a
+clamped, state-offset signal: blocked, starved and down states shift the mean.
+The discrete state is exported separately, which is why breakdown has a
+categorical signature and the other families do not. Normalisation is fold-local and uses clean training rows only.
+
+\subsection{Detection}
+The sentinel is a histogram gradient-boosted classifier over 128-tick windows at
+stride 8, with 23 origin-invariant features and three episode-grouped folds. An
+episode is \emph{retrieved} when two of its last three windows exceed the
+operating threshold. At threshold 0.6, retrieval is 0.800 and the clean-fire
+rate is 0.032, measured over the 4,200 fault and 600 clean episodes. Fig.~\ref{fig:pipeline} summarises the pipeline. Detection is frozen for the rest of the paper; every diagnosis number below
+is \emph{stage-2}: it is computed over the 4,200 fault episodes and does not
+apply the detector's gate. It is not end-to-end. An end-to-end run that composes
+the detector with the ranker scores 0.432--0.436 pooled top-1 across two seeds. We report
+stage-2 numbers because this paper studies traceback, not detection, and we
+state the deployment figure here so the two are not conflated.
+
+\subsection{Traceback}
+Stage one is a multiclass histogram gradient-boosted teacher trained on
+identity-carrying window features. For each episode it produces a per-machine
+probability share by averaging the teacher's output over the episode's windows.
+Stage two is a LightGBM LambdaRank model over the 26 machine candidates, with
+truncation level 5, 7 leaves, at least 20 rows per leaf, 200 rounds and
+20-round early stopping. Each candidate row carries its teacher share, maximum
+share, rank, standardised share, the gaps to the top two shares, direction and
+onset evidence. The deployed model adds a machine identity indicator; the
+ablation arm removes it. The label is 1 for the
+ground-truth root and 0 for the other 25 candidates, giving one positive per
+query. Folds are episode-grouped and family-stratified, so no window from an
+evaluation episode appears in training. The primary metric is pooled top-1: the
+fraction of faulted episodes whose highest-scoring candidate is the root. For selective prediction we use the
+teacher-share margin, defined as the difference between the top two per-machine
+probability shares.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=1.5pt, align=center, inner sep=3pt,
+              minimum height=9mm, text width=2.55cm},
+  src/.style={box, fill=black!4},
+  proc/.style={box, fill=blue!6},
+  obs/.style={box, fill=orange!16, draw=orange!65!black},
+  arr/.style={-{Latex[length=1.7mm]}, semithick},
+  lbl/.style={font=\scriptsize, text=black!65}
+]
+\node[src] (twin) at (0,0) {Factory twin\\26 machines, 7 families\\4,200 fault + 600 clean};
+\node[proc] (det) at (5.0,1.55) {Frozen detector\\0.800 retrieval @ 0.032};
+\node[proc] (teach) at (5.0,0) {Stage-1 teacher\\per-machine vote shares};
+\node[proc] (onset) at (5.0,-1.55) {Onsets and state\\direction evidence};
+\node[proc] (rank) at (10.1,0) {Stage-2 ranker\\26-way LambdaRank};
+\node[proc] (gate) at (14.4,0) {Margin gate\\serve or abstain};
+\node[obs] (acct) at (10.1,-1.75) {Per-station accounting\\lost $\cdot$ reject $\cdot$ defect};
+
+\draw[arr] (twin.east) -- (det.west);
+\draw[arr] (twin.east) -- (teach.west);
+\draw[arr] (twin.east) -- (onset.west);
+\draw[arr] (det.east) -- (rank.west);
+\draw[arr] (teach.east) -- (rank.west);
+\draw[arr] (onset.east) -- (rank.west);
+\draw[arr] (acct.north) -- (rank.south);
+\draw[arr] (rank.east) -- (gate.west);
+
+\node[lbl, above=1mm of twin] {recorded by the plant};
+\node[lbl, below=1mm of acct] {the missing column};
+\end{tikzpicture}
+\caption{The diagnostic pipeline. Detection is frozen; traceback combines three
+evidence sources. The per-station accounting channels (orange) are the only
+component that changes between the sensor-only and traceability conditions.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{What is fixed and what varies}
+Holding the detector, the teacher, the candidate set, the folds and the metric
+fixed lets us vary one thing at a time: the ranker's features, the evidence
+window, or the observability of the plant. The baseline throughout is the
+ranker without accounting features and without the 26 identity columns, which
+scores 0.4595; the deployed ranker with the identity columns scores 0.4579. The
+difference is 0.0016, within noise. We use the 0.4595 arm because it is the same
+harness as the station and attribution arms, and we report the deployed number
+here so the two are not conflated.
+
+The pipeline is deterministic. A second model seed reproduces the same top-1
+exactly (0.4595 sensor-only, 0.6638 with accounting), because the folds and the
+data are fixed and LightGBM is run deterministically; the uncertainty we report
+is therefore sampling uncertainty over episodes, estimated by a paired bootstrap
+with 4,000 resamples. All numbers come from seed 0 unless stated otherwise. The
+full chain (battery generation, window cache, teacher, onsets and ranker) runs
+in about 30 minutes on one CPU. The battery generator, the out-of-fold
+predictions and the scripts that regenerate every table and figure are in the
+project repository at tag \texttt{paper-v1.0.0},
+\url{https://github.com/BlackPool25/Verdandi}.

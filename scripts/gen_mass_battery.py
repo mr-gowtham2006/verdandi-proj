@@ -95,6 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--n-per-cell", type=int, default=100)
     ap.add_argument("--n-clean", type=int, default=600)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--variant", default="baseline")
     ap.add_argument("--manifest", default=MANIFEST_OUT)
     ap.add_argument("--out", default=PARQUET_OUT)
     ap.add_argument("--shard-eps", type=int, default=400)
@@ -133,6 +134,7 @@ def main(argv: list[str] | None = None) -> int:
             # Empty dict trips export's int-key lookup ({} is not None) — pass None.
             faults=shard_faults or None,
             enable_natural_breakdown=args.natural_breakdowns,
+            variant=args.variant,
         )
         shards.append(shard_out)
     battery_id = args.battery_id or (

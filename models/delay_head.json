@@ -1,0 +1,17 @@
+{
+ "path": "models/delay_head.joblib",
+ "auc": 0.9815,
+ "top1": 0.87,
+ "n_episodes": 600,
+ "n_features": 420,
+ "channels": [
+  "obs",
+  "tput",
+  "tputlag",
+  "dwell",
+  "current",
+  "downrun",
+  "state"
+ ],
+ "bins": 60
+}

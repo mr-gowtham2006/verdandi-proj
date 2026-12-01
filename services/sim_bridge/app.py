@@ -125,6 +125,24 @@ def episode_diagnosis(episode_id: str) -> JSONResponse:
         "episode_id": episode_id, **_json_safe(entry["diagnosis"])})
 
 
+@app.get("/episode/{episode_id}/delay_head")
+def episode_delay_head(episode_id: str) -> JSONResponse:
+    """Opt-in delay specialist: 26-way raw-window head, no GT, no fault interval."""
+    from services.sim_bridge.diagnosis import record_to_frame
+    from src.delay_head import predict
+
+    entry = EPISODES.get(episode_id)
+    if entry is None or "record" not in entry:
+        return JSONResponse(status_code=404, content={"detail": "unknown episode_id"})
+    if "delay_head" not in entry:
+        g, _ = record_to_frame(entry["record"])
+        entry["delay_head"] = predict(g)
+    dh = entry["delay_head"]
+    return JSONResponse(status_code=200, content={
+        "episode_id": episode_id, "status": "ok" if dh else "model-missing",
+        "delay_head": _json_safe(dh)})
+
+
 @app.get("/stream", response_model=None)
 def stream_episode(episode_id: str, from_step: int = 0):
     """Replay the cached record as header + 300 tick SSE frames.

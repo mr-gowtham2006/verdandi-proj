@@ -1,0 +1,63 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{flushend}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={From Alarms to Origins: Detection, Traceback, and the Traceability Ceiling in a Factory Twin},
+  pdfauthor={Shreyas S. Joshi, Athmabhiram S. J., Gowtham M. R., P. Navadeep Reddy, Vani Krishnaswamy},
+  pdfkeywords={fault diagnosis, root-cause analysis, digital twin, observability, traceability}
+}
+
+\sisetup{detect-weight=true}
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\upbound}{\textit{upper bound}}
+
+\title{From Alarms to Origins: Detection, Traceback,\\ and the Traceability Ceiling in a Factory Twin}
+
+\author{
+\IEEEauthorblockN{Shreyas S. Joshi, Athmabhiram S. J., Gowtham M. R., P. Navadeep Reddy}
+\IEEEauthorblockA{Department of Artificial Intelligence and Machine Learning\\
+BMS Institute of Technology and Management, Bengaluru, India}
+\and
+\IEEEauthorblockN{Vani Krishnaswamy}
+\IEEEauthorblockA{Associate Professor, Department of AI and ML\\
+BMS Institute of Technology and Management, Bengaluru, India}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+fault diagnosis, root-cause analysis, digital twin, observability,
+traceability, selective prediction
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/testbed}
+\input{sections/regimes}
+\input{sections/traceability}
+\input{sections/selective}
+\input{sections/threats}
+\input{sections/conclusion}
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

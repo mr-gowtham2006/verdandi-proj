@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "title": "From Alarms to Origins: Detection, Traceback, and the Traceability Ceiling in a Factory Twin — Artifact",
+    "upload_type": "software",
+    "publication_date": "2026-12-01",
+    "version": "1.0.0",
+    "license": "MIT",
+    "creators": [
+      {"name": "Joshi, Shreyas S."},
+      {"name": "J., Athmabhiram S."},
+      {"name": "R., Gowtham M."},
+      {"name": "Reddy, P. Navadeep"},
+      {"name": "Krishnaswamy, Vani"}
+    ],
+    "description": "Code, vector figures, out-of-fold predictions and reproduction scripts for the paper. The battery generator is included; the 4,200-episode battery can be regenerated in about 27 minutes on one CPU.",
+    "keywords": ["fault diagnosis", "root-cause analysis", "digital twin", "observability", "traceability", "selective prediction"],
+    "related_identifiers": [
+      {"relation": "isSupplementTo", "identifier": "https://github.com/BlackPool25/Verdandi", "scheme": "url"}
+    ]
+  }
+}

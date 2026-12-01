@@ -1,0 +1,47 @@
+\section{Threats to Validity}
+\label{sec:threats}
+
+\emph{The plant is simulated.} Every number comes from a twin. The twin is
+validated internally (mass conservation, deterministic replay, pinned digests,
+seeded faults) but it is not a real factory, and no claim is about one. The twin
+buys control: detection fixed, observability varied, every origin known.
+
+\emph{The features assume a known clean prefix.} The separability probe and the
+deviation baselines normalise each machine against its own clean prefix, which
+is known in the battery but not at serve time; the 0.368 most-deviant baseline
+is therefore optimistic. The deployed ranker uses onset-based evidence and does
+not assume it, but a rolling baseline would be the realistic deployment condition.
+The separability probe uses 24 summaries, but a raw-window probe gives the same
+answer for loss and quality (Section IV-C), so the conclusion does not depend on
+the summary.
+
+\emph{The accounting channels are close to a station-level fault indicator.}
+Binary presence matches exact counts (Section V); we do not claim inference from
+magnitudes, and the line-level condition shows that station identity is what
+matters.
+
+\emph{Single topology, one fault, one seed.} A second seed reproduces the same
+numbers; the intervals are episode bootstrap intervals, not run-to-run variance.
+The topology, cycle times and fault parameters are fixed. The twin accepts
+multi-root specs (we verified two origins), but the battery and ranker assume
+one root; a multi-root evaluation needs a new generator and an any-root metric. We also do not train
+a topology-aware graph model; a simple topology heuristic scores 0.077
+(Table I), but a learned message-passing model remains a missing comparison.
+
+\emph{Delay is unresolved.} It is separable with the fault interval (AUC 0.981)
+but the sensor-only ranker reaches 0.323 (Section IV-D). This is a timing and
+ranking failure, not an observability failure, and the accounting fix does not
+address it.
+
+\emph{The causal-feature result is implementation-bounded.} Onset-derived and
+raw-signal transfer-entropy features added exactly zero. That is evidence about
+our features, not a refutation of causal discovery; stronger estimators remain
+untested.
+
+\emph{Evaluation is in-distribution.} Held-out episodes come from the same
+generator. We do not claim transfer of diagnosis. As an external check on
+detection, the frozen detector on the December 2015 SWaT release
+\cite{goh2017dataset} fired on all 35 reconstructed attack segments (median
+latency 0 s) but at point-wise F1 0.113 (precision 0.060, recall 0.999) and a
+clean-fire rate of 1.000 against 0.032. Recall transfers; calibration does
+not.
