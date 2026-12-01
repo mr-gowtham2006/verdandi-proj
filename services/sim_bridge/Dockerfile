@@ -8,6 +8,7 @@ COPY requirements.txt ./
 COPY services/sim_bridge/requirements.txt ./services/sim_bridge/requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt -r services/sim_bridge/requirements.txt
 COPY src/ ./src/
+COPY models/ ./models/
 COPY services/ ./services/
 EXPOSE 8000
 CMD ["uvicorn","services.sim_bridge.app:app","--host","0.0.0.0","--port","8000"]
@@ -17,6 +18,7 @@ COPY requirements.txt ./
 COPY services/sim_bridge/requirements.txt ./services/sim_bridge/requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt -r services/sim_bridge/requirements.txt
 COPY src/ ./src/
+COPY models/ ./models/
 COPY services/ ./services/
 EXPOSE 8000
 CMD ["uvicorn","services.sim_bridge.app:app","--host","0.0.0.0","--port","8000","--reload"]
