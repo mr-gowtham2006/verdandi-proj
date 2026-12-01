@@ -59,10 +59,10 @@ export function MLPage(): React.JSX.Element {
         <ModelCard
           name="station-accounting ranker"
           status="SCOPED"
-          numbers="pooled top-1 0.6952 (baseline 0.4595); breakdown 0.975, quality 0.952, loss 0.770; n=4200 seed=0"
+          numbers="pooled 0.5607 at 50% attribution / 0.6952 at perfect (baseline 0.4595); loss 0.472/0.770, quality 0.417/0.952; n=4200 seed=0"
           consumes="per-family LambdaRank + lost/reject/defect_by_machine accounting"
           emits="ranked root candidate per family"
-          verdict="Weak families solved by observability, not modelling: loss 0.138 -> 0.770, quality 0.140 -> 0.952. Delay 0.433 is the last weak family."
+          verdict="Weak families solved by observability: loss 0.138 -> 0.472 realistic, quality 0.140 -> 0.417. Degrades to baseline below ~25% attribution; station identity (not magnitude) carries it. Delay 0.433 is the last weak family."
         />
         <ModelCard
           name="teacher-share margin gate"

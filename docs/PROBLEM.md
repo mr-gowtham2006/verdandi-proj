@@ -90,4 +90,4 @@ the 20-fault battery (ground truth free in sim) → fresh-chat `/crucible` (this
 | §2 metrics/NFRs | README bars + SCORECARD + SPEC FR-1–FR-9 |
 | §3 assumptions + RAT + outcome tree | RQ1–RQ5 → spikes (SPIKES.md) + RESEARCH.md |
 | §4 graveyard + 10x | RESEARCH.md + SCORECARD Q15 |
-| §5 kills/picks/reuse + commitment | DECISIONS ADR-0001–0012 + BUILD_BACKLOG + battery |
+| §5 kills/picks/reuse + commitment | DECISIONS ADR-0001–0012 + docs/RESULTS_LEDGER.md + battery |

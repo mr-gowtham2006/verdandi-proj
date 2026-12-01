@@ -11,7 +11,6 @@ had no machine-level root signal for loss (AUC 0.558) or quality (AUC 0.446).
 from __future__ import annotations
 
 import pandas as pd
-import pytest
 
 from src import dataset_export
 

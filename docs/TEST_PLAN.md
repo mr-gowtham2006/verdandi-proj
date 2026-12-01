@@ -3,7 +3,7 @@
 ## 1. Test Plan Identifier
 ATT-TP-001 v1.0 / 2026-09-11
 ## 2. References
-SRS.md (REQ-001–010), SDD.md, ELENCHUS_DISCOVERY.md V1-§§1–5, BUILD_BACKLOG.md M0b–M5, SPIKES.md.
+SRS.md (REQ-001–010), SDD.md, ELENCHUS_DISCOVERY.md V1-§§1–5, PLAN.md M0b–M5, SPIKES.md.
 ## 3. Introduction
 Prove viva-defensible trace over the entire factory flow: ranked cause + why-explanation per alarm. CONDITIONAL GO (line-scale baselines: AC@1 0.80–0.8125, flip 14.4–30.3%, 17.7s, grounding 1.00, 0-diverge 5×5; F1 gap → M0b).
 ## 4. Test items

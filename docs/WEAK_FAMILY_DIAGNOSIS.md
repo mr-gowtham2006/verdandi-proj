@@ -258,3 +258,52 @@ incipient rung.
    behaviour is unchanged.
 
 
+
+---
+
+# Addendum 3 — leakage-robustness ablation (MEASURED)
+
+The obvious objection to Addendum 2 is that per-station accounting
+encodes the answer. This measures how much survives when attribution is
+degraded, by perturbing the counts offline before feature building
+(`scripts/eval_leakage_robustness.py`). No battery regeneration.
+
+| Attribution mode | pooled | loss | quality |
+|---|---|---|---|
+| exact (every event → true station) | 0.6638 | 0.750 | 0.913 |
+| 50% correct, 50% scattered | **0.5607** | **0.472** | **0.417** |
+| 25% correct | 0.4760 | 0.205 | 0.148 |
+| line-level aggregation (station identity lost) | 0.5169 | 0.253 | 0.305 |
+| binary (presence only, no magnitude) | 0.6636 | 0.750 | 0.917 |
+
+## What this means
+
+1. **The gain degrades gracefully but genuinely needs attribution.**
+   At 50% correct attribution — a realistic imperfect-traceability regime —
+   loss is still 0.472 (3.4x the 0.138 no-observable baseline) and quality
+   0.417 (3.0x the 0.140 baseline). The finding is not fragile, but it is
+   not free either.
+2. **Station identity is the whole signal.** Line-level aggregation drops
+   loss to 0.253 and quality to 0.305. Traceability must be per station,
+   not per line.
+3. **Magnitude is irrelevant — presence is everything.** Binary presence
+   (0.6636) matches exact counts (0.6638) to within noise. The ranker is
+   reading *which station had any event*, not how many. This is the honest
+   characterisation: the observable is close to a station-level fault
+   indicator, and the paper must say so rather than imply the model infers
+   the fault from magnitudes.
+4. **Below ~25% attribution the advantage disappears** (0.205 / 0.148,
+   statistically indistinguishable from the no-observable baseline).
+
+## Reporting guidance
+
+Present three numbers, never one:
+
+| Claim | Number |
+|---|---|
+| sensor-only ceiling (no accounting) | 0.4595 pooled |
+| realistic traceability ceiling (~50% attribution) | **0.5607** |
+| perfect traceability ceiling | 0.6952 |
+
+Do not lead with 0.6952. Lead with 0.5607 and show the exact-attribution
+number as the upper bound.

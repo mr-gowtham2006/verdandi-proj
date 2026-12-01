@@ -119,7 +119,7 @@ bash demo/run.sh
 python -m pytest tests/ -m "adversarial or mutation" -q
 
 # 6. docs-links
-! grep -rnE "VETO_M5|6/6 machines|TODO\(owner\)" docs/SRS.md docs/SDD.md docs/SIM_SPEC.md docs/TEST_PLAN.md docs/TEST_CASES.md docs/CHARTER.md docs/REGISTERS.md docs/SPRINT_PACK.md docs/BACKLOG_DETAIL.md src/ README.md
+! grep -rnE "VETO_M5|6/6 machines|TODO\(owner\)" docs/SRS.md docs/SDD.md docs/SIM_SPEC.md docs/TEST_PLAN.md docs/TEST_CASES.md docs/CHARTER.md docs/REGISTERS.md src/ README.md
 ! grep -rnE "bearing[- ]frequency|waveform[- ]level" docs/SRS.md docs/SDD.md docs/SIM_SPEC.md README.md 2>/dev/null
 grep -n "episode_id\|wear_endpoint\|maint_flag\|root_id" docs/SIM_SPEC.md || echo "SKIP: §5.4 keys live in MINIPRO-25 scope, spec unamended"
 ! grep -rnE "CURRENT|WEAR|AIR|THERMAL|IMPULSE" docs/SRS.md docs/SDD.md docs/SIM_SPEC.md 2>/dev/null

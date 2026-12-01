@@ -24,7 +24,7 @@ Method: librarian-defense (Context7 ≤3/query + academic) vs prosecutor (invers
   (archived Jun-2026) / EGADS / Twitter-AD → prod framing killed; semester inversion (free sim truth) transfers.
 - **KQs closed:** stable-n 800 · fan-out-5 · Kingman-80% · 95%-bar template-proven · AC@1 ceiling +60pts over MP.
 
-## Contradictions C1–C6 → resolutions (see CONTRADICTIONS.md)
+## Contradictions C1–C6 → resolutions (see archive/CONTRADICTIONS.md)
 C1 95% bar → template-proven, LLM open (M2) · C2 PCMCI → flip-gated tau-2 · C3 AC@1≥70% → 0.80–0.8125 real-path,
 F1 conditional (M0b) · C4 replay → 0-diverge · C5 walk → capped+flat-10× · C6 sim → hand-rolled pinned.
 

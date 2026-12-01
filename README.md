@@ -8,24 +8,23 @@
 
 A 26-machine factory twin where every alarm arrives with a ranked upstream cause, a why-explanation, and a seeded replay proving it, on one CPU laptop in under 10 minutes.
 
-**Status: CONDITIONAL GO** (Crucible stress-tested, pre-build). K1/K3/K4/K5 survive. F1 ~0.73 sits below the 0.85 bar, so M0b detector-sensitivity is the one open item. See `PLAN.md` addendum 2026-09-11.
+**Status: measured, scoped.** Detection ships (retrieval 0.800 @ clean-fire 0.032).
+Diagnosis was rewritten this wave: most of the failure was **observability, not
+modelling** — see `docs/RESULTS_LEDGER.md` and `docs/WEAK_FAMILY_DIAGNOSIS.md`.
 
-## Ship bars
+Headline numbers (all MEASURED, lineage in `docs/RESULTS_LEDGER.md`):
 
-Thresholds from `scripts/check_gates.py` defaults. Never soften without L1 reclassification.
+| Layer | Number |
+|---|---|
+| Detection (frozen sentinel) | 0.800 retrieval @ 0.032 clean-fire |
+| Ranking, sensor-only | 0.4595 pooled top-1 |
+| Ranking, realistic traceability (~50% attribution) | **0.5607** |
+| Ranking, perfect traceability (upper bound) | 0.6952 |
+| Selective gate (teacher-share margin) | coverage 0.611 @ risk 0.298 |
+| Weak families | loss 0.138 -> 0.472, quality 0.140 -> 0.417 (realistic) |
 
-| Metric | Bar | Current | Gate |
-|---|---|---|---|
-| F1 | >= 0.85 | ~0.73 (32-fault totals 0.725, `PLAN.md`) | **M0b open** |
-| AC@1 | >= 70% intra+cross | 0.8125 (32-fault), 0.80 battery (`PLAN.md`) | pass |
-| Flip | < 40% per partition | 14.4-30.3% line-scale (`docs/ARCHITECTURE.md`) | pass |
-| Detection latency | <= 3 steps | per `ELENCHUS_DISCOVERY.md` bar | pass |
-| p99 | <= 3s (`check_gates.py` default) | 3.7ms/fault (`PLAN.md`) | pass |
-| Wall | < 600s | 17.7s battery (`PLAN.md`) | pass |
-| Grounding | >= 95% | 1.00 harness (`PLAN.md`) | pass |
-| Diverge | 0 (same-seed x5) | 0-diverge (K4 gate) | pass |
-
-Kill triggers: K1 AC@1<30%/flip>40% cuts learning. K2 F1-drop>30pts makes quantile mandatory. K3 >5% ungrounded falls back to chain-cards. K4 diverge forces subgraph-only replay. K5 ROCm>1wk keeps the CPU baseline. The twin never issues safety-restart clearance.
+The 0.6952 figure requires perfect per-station traceability and must never be
+quoted alone. `docs/RESULTS_LEDGER.md` is the single source of truth for numbers.
 
 ## Quickstart (CPU-only)
 
@@ -56,19 +55,38 @@ Schema v6, `CODE_VERSION=twin-2.5.0-topology-A` (`src/config.py`). 26 machines x
 
 ## Docs map
 
+**Start here**
+
 | Doc | One line |
 |---|---|
-| `docs/MDA.md` | CIM/PIM/PSM models with Mermaid |
-| `docs/ARCHITECTURE.md` | Pipeline, contracts, ATAM scenarios |
-| `docs/SIM_SPEC.md` | Normative 26-machine plant spec (topology-A) |
-| `docs/SDD.md` | IEEE 1016 design, 8 viewpoints |
-| `docs/SRS.md` | IEEE 29148 requirements REQ-001-010 |
-| `docs/TEST_PLAN.md` / `TEST_CASES.md` | IEEE 829 plan TST-001-010, cases TC-001-011 |
-| `ELENCHUS_DISCOVERY.md` | Validated problem brief |
-| `PLAN.md` | Build order M0-M5, stack, acceptance |
-| `docs/CI.md` | Pipeline gates |
-| `docs/FRONTEND.md` | Twin viewer spec |
-| `docs/CARRY_THROUGH.md` | ADR-0001-0012, RFC, PR/FAQ |
+| `docs/RESULTS_LEDGER.md` | **Every measured number**, with lineage and status. Single source of truth. |
+| `docs/PAPER_OUTLINE.md` | Claims mapped to evidence; the paper's skeleton. |
+| `docs/RELATED_WORK.md` | Citations grouped by the claim each supports. |
+| `docs/DIAGNOSIS_FLOW.md` | How the diagnosis layer works. |
+| `docs/ARCHITECTURE.md` | Pipeline, contracts, ATAM scenarios. |
+| `docs/SIM_SPEC.md` | Normative 26-machine plant spec (topology-A). |
+
+**Research records (this wave)**
+
+| Doc | One line |
+|---|---|
+| `docs/WEAK_FAMILY_DIAGNOSIS.md` | Why loss/quality failed, the accounting fix, and the leakage ablation. |
+| `docs/DECOMPOSITION_RESULTS.md` | Retrieval vs reranking decomposition (incl. a withdrawn tautology). |
+| `docs/CAUSAL_RANKER_RESULTS.md` | Six-arm feature ablation, per-family models. |
+
+**Specs and process**
+
+| Doc | One line |
+|---|---|
+| `docs/SRS.md` / `docs/SDD.md` | IEEE 29148 requirements / IEEE 1016 design. |
+| `docs/MDA.md` | CIM/PIM/PSM models with Mermaid. |
+| `docs/TEST_PLAN.md` / `TEST_CASES.md` | IEEE 829 plan, TC-001-011. |
+| `docs/SHIP_STATUS.md` | What ships, what abstains, what was struck. |
+| `docs/DIAGNOSIS_QUALITY.md` | Diagnosis quality history and lineage. |
+| `docs/CI.md` | Pipeline gates. |
+| `docs/FRONTEND.md` | Twin viewer spec. |
+| `docs/LOCAL_DOCKER.md` | How to build and run the stack. |
+| `docs/archive/` | **Frozen history.** Decisions, contraditions, superseded provenance. Never cite as current. |
 
 ## Roadmap
 

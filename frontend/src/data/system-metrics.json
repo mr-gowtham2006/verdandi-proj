@@ -27,21 +27,29 @@
  "metrics": [
   {
    "label": "station-accounting ranker, pooled top-1 (per-family LambdaRank + accounting)",
-   "value": 0.6952,
+   "value": 0.5607,
    "n": 4200,
    "seed": 0,
    "source": "docs/WEAK_FAMILY_DIAGNOSIS.md addendum 2; scripts/eval_station_features.py",
-   "status": "SCOPED (measured on regenerated battery, not yet wired to serving)",
-   "delta": "+0.2357 vs 0.4595 baseline",
+   "status": "SCOPED (realistic traceability ~50%; perfect-attribution upper bound 0.6952)",
+   "delta": "+0.1012 over 0.4595 baseline at 50% attribution (0.6952 at perfect)",
    "perFamily": {
-    "breakdown": 0.975,
-    "quality": 0.952,
-    "loss": 0.77,
-    "drift": 0.582,
-    "bias": 0.58,
-    "spike": 0.575,
-    "delay": 0.433
+    "breakdown": 0.965,
+    "quality": 0.417,
+    "loss": 0.472,
+    "drift": 0.575,
+    "bias": 0.583,
+    "spike": 0.578,
+    "delay": 0.32
    }
+  },
+  {
+   "label": "attribution robustness (50% correct traceability)",
+   "value": 0.5607,
+   "n": 4200,
+   "seed": 0,
+   "source": "scripts/eval_leakage_robustness.py",
+   "status": "MEASURED \u2014 25% attribution falls to baseline; line-level 0.5169; binary == exact"
   },
   {
    "label": "per-station accounting features, ablation delta",
