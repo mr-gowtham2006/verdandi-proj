@@ -376,6 +376,7 @@ INPUT /home/shreyas/.TinyTeX/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 INPUT /home/shreyas/.TinyTeX/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 INPUT /home/shreyas/.TinyTeX/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 INPUT /home/shreyas/.TinyTeX/texmf-dist/fonts/tfm/adobe/courier/pcrr7t.tfm
+INPUT /home/shreyas/.TinyTeX/texmf-dist/fonts/tfm/adobe/courier/pcrr7t.tfm
 INPUT ./sections/abstract.tex
 INPUT ./sections/abstract.tex
 INPUT ./sections/abstract.tex
@@ -428,6 +429,9 @@ INPUT /home/shreyas/.TinyTeX/texmf-dist/fonts/vf/adobe/times/ptmb7t.vf
 INPUT /home/shreyas/.TinyTeX/texmf-dist/fonts/tfm/adobe/times/ptmb8r.tfm
 INPUT /home/shreyas/.TinyTeX/texmf-dist/fonts/vf/adobe/times/ptmrc7t.vf
 INPUT /home/shreyas/.TinyTeX/texmf-dist/fonts/tfm/adobe/times/ptmr8r.tfm
+INPUT /home/shreyas/.TinyTeX/texmf-dist/fonts/vf/adobe/times/ptmr7t.vf
+INPUT /home/shreyas/.TinyTeX/texmf-dist/fonts/vf/adobe/courier/pcrr7t.vf
+INPUT /home/shreyas/.TinyTeX/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm
 INPUT ./sections/related.tex
 INPUT ./sections/related.tex
 INPUT ./sections/related.tex
@@ -467,7 +471,6 @@ INPUT ./figures/fig3_separability.pdf
 INPUT ./figures/fig3_separability.pdf
 INPUT ./figures/fig3_separability.pdf
 INPUT ./figures/fig3_separability.pdf
-INPUT /home/shreyas/.TinyTeX/texmf-dist/fonts/vf/adobe/times/ptmr7t.vf
 INPUT /home/shreyas/.TinyTeX/texmf-dist/fonts/vf/adobe/times/ptmr7t.vf
 INPUT /home/shreyas/.TinyTeX/texmf-dist/fonts/tfm/adobe/times/ptmr8r.tfm
 INPUT /home/shreyas/.TinyTeX/texmf-dist/fonts/vf/adobe/times/ptmrc7t.vf

@@ -285,7 +285,7 @@ The author asked for the valuable changes to be implemented, keeping the paper a
 | Change | Status |
 |---|---|
 | Gowtham email | Fixed to `gowthammr2006@gmail.com` everywhere (paper, PDF, check text). |
-| Author block | Rebuilt as a 2x2 per-author grid: name, department, institution, city/country, email. Advisor placeholder removed from the PDF; a LaTeX TODO remains. |
+| Author block | Rebuilt as a 2x2 per-author grid: name, department, institution, city/country, email. Faculty advisor added as a labeled footnote (Prof. Megha S, s.megha@bmsit.in), not as an author. |
 | Artifact authors | `zenodo.json` and `CITATION.cff` reduced to the four verified authors; name order corrected. Fifth creator removed. |
 | 0.875 delay | Labelled “family-conditioned” in the abstract and Table II caption. |
 | “Realistic attribution” | Renamed “Controlled partial attribution”. |
